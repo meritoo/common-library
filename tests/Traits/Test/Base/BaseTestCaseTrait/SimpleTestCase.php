@@ -26,7 +26,5 @@ class SimpleTestCase extends TestCase
         self::setTestsDataDirPath('just testing');
     }
 
-    private function thePrivateMethod(): void
-    {
-    }
+    private function thePrivateMethod(): void {}
 }

@@ -63,9 +63,6 @@ class BankAccountTest extends BaseTestCase
         static::assertSame('Bank of America, 1234567890', (string) $this->bankAccount);
     }
 
-    /**
-     * {@inheritdoc}
-     */
     protected function setUp(): void
     {
         parent::setUp();

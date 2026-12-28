@@ -10,7 +10,6 @@ namespace Meritoo\Test\Common\Utilities;
 
 use Meritoo\Common\Test\Base\BaseTestCase;
 use Meritoo\Common\Utilities\Xml;
-use SimpleXMLElement;
 
 /**
  * Test case of the useful XML-related methods (only static functions)
@@ -34,23 +33,20 @@ class XmlTest extends BaseTestCase
     public function testMergeNodes()
     {
         // An empty XMLs
-        $element1 = new SimpleXMLElement('<?xml version="1.0" encoding="UTF-8"?><cars />');
-        $element2 = new SimpleXMLElement('<?xml version="1.0" encoding="UTF-8"?><employees />');
+        $element1 = new \SimpleXMLElement('<?xml version="1.0" encoding="UTF-8"?><cars />');
+        $element2 = new \SimpleXMLElement('<?xml version="1.0" encoding="UTF-8"?><employees />');
 
         $merged = Xml::mergeNodes($element1, $element2);
         self::assertEquals('', (string) $merged);
 
         // XMLs with data
-        $element1 = new SimpleXMLElement($this->simpleXml);
-        $element2 = new SimpleXMLElement($this->advancedXml);
+        $element1 = new \SimpleXMLElement($this->simpleXml);
+        $element2 = new \SimpleXMLElement($this->advancedXml);
 
         $merged = Xml::mergeNodes($element1, $element2);
         self::assertEquals('John', (string) $merged->author[0]->first_name);
     }
 
-    /**
-     * {@inheritdoc}
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -82,9 +78,6 @@ class XmlTest extends BaseTestCase
         ';
     }
 
-    /**
-     * {@inheritdoc}
-     */
     protected function tearDown(): void
     {
         parent::tearDown();

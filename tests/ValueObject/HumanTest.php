@@ -10,7 +10,6 @@ declare(strict_types=1);
 
 namespace Meritoo\Test\Common\ValueObject;
 
-use DateTime;
 use Meritoo\Common\Enums\OopVisibility;
 use Meritoo\Common\Test\Base\BaseTestCase;
 use Meritoo\Common\ValueObject\Human;
@@ -51,7 +50,7 @@ class HumanTest extends BaseTestCase
 
         yield [
             'With whole/complete data',
-            new Human('John', 'Scott', 'john@scott.com', new DateTime('2001-01-01')),
+            new Human('John', 'Scott', 'john@scott.com', new \DateTime('2001-01-01')),
             'John Scott <john@scott.com>',
         ];
     }
@@ -69,7 +68,7 @@ class HumanTest extends BaseTestCase
     public function testGetBirthDate()
     {
         static::assertNull($this->emptyHuman->getBirthDate());
-        static::assertEquals(new DateTime('2001-01-01'), $this->human->getBirthDate());
+        static::assertEquals(new \DateTime('2001-01-01'), $this->human->getBirthDate());
     }
 
     public function testGetEmail()
@@ -114,6 +113,6 @@ class HumanTest extends BaseTestCase
         parent::setUp();
 
         $this->emptyHuman = new Human('', '');
-        $this->human = new Human('John', 'Scott', 'john@scott.com', new DateTime('2001-01-01'));
+        $this->human = new Human('John', 'Scott', 'john@scott.com', new \DateTime('2001-01-01'));
     }
 }

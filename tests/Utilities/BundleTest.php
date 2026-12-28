@@ -8,7 +8,6 @@
 
 namespace Meritoo\Test\Common\Utilities;
 
-use Generator;
 use Meritoo\Common\Exception\Bundle\IncorrectBundleNameException;
 use Meritoo\Common\Test\Base\BaseTestCase;
 use Meritoo\Common\Utilities\Bundle;
@@ -27,7 +26,7 @@ class BundleTest extends BaseTestCase
     /**
      * Provides empty path of the view / template and/or name of bundle
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideEmptyViewPathAndBundle()
     {
@@ -50,7 +49,7 @@ class BundleTest extends BaseTestCase
     /**
      * Provides full and short name of bundle
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideFullAndShortBundleName()
     {
@@ -68,7 +67,7 @@ class BundleTest extends BaseTestCase
     /**
      * Provides incorrect name of bundle
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideIncorrectBundleName()
     {
@@ -88,7 +87,7 @@ class BundleTest extends BaseTestCase
     /**
      * Provides path of the view / template and name of bundle
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideViewPathAndBundle()
     {
@@ -114,7 +113,7 @@ class BundleTest extends BaseTestCase
     /**
      * Provides path of the view / template, name of bundle and extension of the view / template
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideViewPathAndBundleAndExtension()
     {
@@ -136,7 +135,7 @@ class BundleTest extends BaseTestCase
     /**
      * Provides path of the view / template and incorrect name of bundle
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideViewPathAndIncorrectBundleName()
     {
@@ -209,7 +208,7 @@ class BundleTest extends BaseTestCase
     public function testGetBundleViewPathUsingIncorrectBundleName($viewPath, $bundleName)
     {
         $template = 'Name of bundle \'%s\' is incorrect. It should start with big letter and end with "Bundle". Is'
-            .' there everything ok?';
+            . ' there everything ok?';
 
         $this->expectException(IncorrectBundleNameException::class);
         $this->expectExceptionMessage(sprintf($template, $bundleName));

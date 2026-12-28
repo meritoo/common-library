@@ -12,7 +12,6 @@ use Meritoo\Common\Exception\Regex\IncorrectColorHexLengthException;
 use Meritoo\Common\Exception\Regex\InvalidColorHexValueException;
 use Meritoo\Common\Test\Base\BaseTestCase;
 use Meritoo\Common\Utilities\Regex;
-use stdClass;
 
 /**
  * Test case of the useful regular expressions methods
@@ -30,8 +29,6 @@ class RegexTest extends BaseTestCase
 
     /**
      * Provides value to verify if it is a binary value
-     *
-     * @return \Generator
      */
     public function provideBinaryValue(): \Generator
     {
@@ -76,8 +73,6 @@ class RegexTest extends BaseTestCase
 
     /**
      * Provides name of bundle and information if it's valid name
-     *
-     * @return \Generator
      */
     public function provideBundleName(): \Generator
     {
@@ -119,8 +114,6 @@ class RegexTest extends BaseTestCase
 
     /**
      * Provides value of color
-     *
-     * @return \Generator
      */
     public function provideColor(): \Generator
     {
@@ -152,8 +145,6 @@ class RegexTest extends BaseTestCase
 
     /**
      * Provides empty non color-related value
-     *
-     * @return \Generator
      */
     public function provideColorEmptyValue(): \Generator
     {
@@ -176,8 +167,6 @@ class RegexTest extends BaseTestCase
 
     /**
      * Provides value of color with incorrect length
-     *
-     * @return \Generator
      */
     public function provideColorIncorrectLength(): \Generator
     {
@@ -208,8 +197,6 @@ class RegexTest extends BaseTestCase
 
     /**
      * Provides invalid value of color
-     *
-     * @return \Generator
      */
     public function provideColorInvalidValue(): \Generator
     {
@@ -224,8 +211,6 @@ class RegexTest extends BaseTestCase
 
     /**
      * Provides e-mail and information if it's valid
-     *
-     * @return \Generator
      */
     public function provideEmail(): \Generator
     {
@@ -262,8 +247,6 @@ class RegexTest extends BaseTestCase
 
     /**
      * Provides empty non money-related value
-     *
-     * @return \Generator
      */
     public function provideEmptyNonMoneyValue(): \Generator
     {
@@ -309,8 +292,6 @@ class RegexTest extends BaseTestCase
 
     /**
      * Provides html attribute and information if it's valid
-     *
-     * @return \Generator
      */
     public function provideHtmlAttribute(): \Generator
     {
@@ -347,8 +328,6 @@ class RegexTest extends BaseTestCase
 
     /**
      * Provides html attribute and information if attributes are valid
-     *
-     * @return \Generator
      */
     public function provideHtmlAttributes(): \Generator
     {
@@ -395,8 +374,6 @@ class RegexTest extends BaseTestCase
 
     /**
      * Provides money-related value and information if the value is valid
-     *
-     * @return \Generator
      */
     public function provideMoneyValue(): \Generator
     {
@@ -493,8 +470,6 @@ class RegexTest extends BaseTestCase
 
     /**
      * Provides pattern and array with keys that should match that pattern
-     *
-     * @return \Generator
      */
     public function providePatternForArrayKeys(): \Generator
     {
@@ -535,8 +510,6 @@ class RegexTest extends BaseTestCase
 
     /**
      * Provides pattern and array with values that should match that pattern
-     *
-     * @return \Generator
      */
     public function providePatternForArrayValues(): \Generator
     {
@@ -578,8 +551,6 @@ class RegexTest extends BaseTestCase
 
     /**
      * Provides patterns and subject for the pregMultiMatch() method
-     *
-     * @return \Generator
      */
     public function providePatternsAndSubjectForPregMultiMatch(): \Generator
     {
@@ -628,8 +599,6 @@ class RegexTest extends BaseTestCase
 
     /**
      * Provides patterns and subject for the pregMultiMatch() method when must match all patterns
-     *
-     * @return \Generator
      */
     public function providePatternsAndSubjectForPregMultiMatchWhenMustMatchAllPatterns(): \Generator
     {
@@ -678,8 +647,6 @@ class RegexTest extends BaseTestCase
 
     /**
      * Provides phone number and information if it's valid
-     *
-     * @return \Generator
      */
     public function providePhoneNumber(): \Generator
     {
@@ -711,8 +678,6 @@ class RegexTest extends BaseTestCase
 
     /**
      * Provides regular expression for array filtering
-     *
-     * @return \Generator
      */
     public function provideRegularExpressionForArrayFiltering(): \Generator
     {
@@ -876,15 +841,13 @@ class RegexTest extends BaseTestCase
 
     /**
      * Provides Closure for array filtering
-     *
-     * @return \Generator
      */
     public function provideClosureForArrayFiltering(): \Generator
     {
         yield 'an empty array' => [
             [],
             'id',
-            fn($value) => $value == 2,
+            fn ($value) => 2 == $value,
             [],
         ];
 
@@ -910,7 +873,7 @@ class RegexTest extends BaseTestCase
                 ],
             ],
             'birth_date',
-            fn($value) => $value == 2,
+            fn ($value) => 2 == $value,
             [
                 [
                     'id' => 1,
@@ -961,7 +924,7 @@ class RegexTest extends BaseTestCase
                 ],
             ],
             'id',
-            fn($value) => $value == 2,
+            fn ($value) => 2 == $value,
             [
                 1 => [
                     'id' => '2',
@@ -1006,7 +969,7 @@ class RegexTest extends BaseTestCase
                 ],
             ],
             'id',
-            fn($value) => $value === 2,
+            fn ($value) => 2 === $value,
             [
                 3 => [
                     'id' => 2,
@@ -1039,7 +1002,7 @@ class RegexTest extends BaseTestCase
                 ],
             ],
             'id',
-            fn($value) => $value >= 2,
+            fn ($value) => $value >= 2,
             [
                 1 => [
                     'id' => 2,
@@ -1078,7 +1041,7 @@ class RegexTest extends BaseTestCase
                 ],
             ],
             'is_active',
-            fn($value) => $value !== true,
+            fn ($value) => true !== $value,
             [
                 2 => [
                     'id' => 3,
@@ -1111,7 +1074,7 @@ class RegexTest extends BaseTestCase
                 ],
             ],
             'is_active',
-            fn($value) => !$value,
+            fn ($value) => !$value,
             [
                 2 => [
                     'id' => 3,
@@ -1144,7 +1107,7 @@ class RegexTest extends BaseTestCase
                 ],
             ],
             'first_name',
-            fn($value) => $value === 'Mike',
+            fn ($value) => 'Mike' === $value,
             [
                 2 => [
                     'id' => 3,
@@ -1549,8 +1512,6 @@ class RegexTest extends BaseTestCase
 
     /**
      * Provides tax ID and information if it's valid
-     *
-     * @return \Generator
      */
     public function provideTaxId(): \Generator
     {
@@ -1594,8 +1555,6 @@ class RegexTest extends BaseTestCase
 
     /**
      * Provide value to create slug
-     *
-     * @return \Generator
      */
     public function provideValueSlug(): \Generator
     {
@@ -1724,9 +1683,6 @@ class RegexTest extends BaseTestCase
     }
 
     /**
-     * @param string $string
-     * @param string $expected
-     *
      * @dataProvider provideStringToClearBeginningSlash
      */
     public function testClearBeginningSlash(string $string, string $expected): void
@@ -1735,9 +1691,6 @@ class RegexTest extends BaseTestCase
     }
 
     /**
-     * @param string $string
-     * @param string $expected
-     *
      * @dataProvider provideStringToClearEndingSlash
      */
     public function testClearEndingSlash(string $string, string $expected): void
@@ -1965,7 +1918,6 @@ class RegexTest extends BaseTestCase
 
     /**
      * @param string $description Description of test
-     * @param string $fileName
      * @param bool   $expected    Expected result
      *
      * @dataProvider provideFileName
@@ -1988,7 +1940,7 @@ class RegexTest extends BaseTestCase
         self::assertTrue(Regex::isQuoted('"lorem ipsum"'));
 
         self::assertFalse(Regex::isQuoted('lorem ipsum'));
-        self::assertFalse(Regex::isQuoted(new stdClass()));
+        self::assertFalse(Regex::isQuoted(new \stdClass()));
     }
 
     public function testIsSetUriParameter()
@@ -2290,9 +2242,6 @@ class RegexTest extends BaseTestCase
         self::assertFalse(Regex::startsWithDirectorySeparator('my\extra\directory', $separatorBackslash));
     }
 
-    /**
-     * {@inheritdoc}
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -2302,9 +2251,6 @@ class RegexTest extends BaseTestCase
         $this->camelCaseText = str_replace(' ', '', lcfirst($simpleUppercase)); // 'loremIpsumDolorSit'
     }
 
-    /**
-     * {@inheritdoc}
-     */
     protected function tearDown(): void
     {
         parent::tearDown();

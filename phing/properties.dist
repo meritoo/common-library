@@ -61,7 +61,7 @@ dir.data.temporary = ${dir.data}/tmp
 # Paths of frameworks used to run analysis:
 # - PHPStan
 #
-check.phpstan.command = ./vendor/bin/phpstan analyse
+check.phpstan.command = ./vendor/bin/phpstan analyse --memory-limit 256M
 check.psalm.command = ./vendor/bin/psalm --report=build/reports/psalm.json
 check.php_coveralls.command = ./vendor/bin/php-coveralls --ansi -v
 

@@ -21,7 +21,6 @@ trait FormCssSelector
      *
      * @param string $formName      Name of form (value of the "name" attribute)
      * @param int    $fieldSetIndex Index/Position of the field-set
-     * @return string
      */
     public static function getFieldSetByIndexSelector(string $formName, int $fieldSetIndex): string
     {
@@ -38,7 +37,6 @@ trait FormCssSelector
      * Returns selector of form based on its name
      *
      * @param string $formName Name of form (value of the "name" attribute)
-     * @return string
      */
     public static function getFormByNameSelector(string $formName): string
     {
@@ -56,7 +54,6 @@ trait FormCssSelector
      *
      * @param string $formName Name of form (value of the "name" attribute)
      * @param string $fieldId  ID of field (value of the "id" attribute)
-     * @return string
      */
     public static function getInputByIdSelector(string $formName, string $fieldId): string
     {
@@ -75,7 +72,6 @@ trait FormCssSelector
      *
      * @param string $formName  Name of form (value of the "name" attribute)
      * @param string $fieldName Name of field (value of the "name" attribute)
-     * @return string
      */
     public static function getInputByNameSelector(string $formName, string $fieldName): string
     {
@@ -94,7 +90,6 @@ trait FormCssSelector
      *
      * @param string $formName Name of form (value of the "name" attribute)
      * @param string $fieldId  ID of field (value of the "id" attribute)
-     * @return string
      */
     public static function getLabelSelector(string $formName, string $fieldId): string
     {

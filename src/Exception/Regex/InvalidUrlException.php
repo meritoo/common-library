@@ -16,13 +16,12 @@ use Exception;
  * @author    Meritoo <github@meritoo.pl>
  * @copyright Meritoo <http://www.meritoo.pl>
  */
-class InvalidUrlException extends Exception
+class InvalidUrlException extends \Exception
 {
     /**
      * Creates exception
      *
      * @param string $url Invalid url
-     * @return InvalidUrlException
      */
     public static function create(string $url): InvalidUrlException
     {

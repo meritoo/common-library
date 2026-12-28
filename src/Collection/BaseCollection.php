@@ -10,7 +10,6 @@ declare(strict_types=1);
 
 namespace Meritoo\Common\Collection;
 
-use ArrayIterator;
 use Meritoo\Common\Contract\Collection\CollectionInterface;
 use Meritoo\Common\Utilities\Arrays;
 
@@ -24,8 +23,6 @@ abstract class BaseCollection implements CollectionInterface
 {
     /**
      * The elements of collection
-     *
-     * @var array
      */
     private array $elements;
 
@@ -40,9 +37,6 @@ abstract class BaseCollection implements CollectionInterface
         $this->elements = $this->prepareElements($validated);
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function add($element, $index = null): void
     {
         if (!$this->isValidType($element)) {
@@ -58,9 +52,6 @@ abstract class BaseCollection implements CollectionInterface
         $this->elements[$index] = $element;
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function addMultiple($elements, bool $useIndexes = false): void
     {
         if (empty($elements)) {
@@ -80,81 +71,51 @@ abstract class BaseCollection implements CollectionInterface
         }
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function append($element): void
     {
         $this->elements[] = $element;
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function clear(): void
     {
         $this->elements = [];
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function count(): int
     {
         return count($this->elements);
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function getByIndex($index)
     {
         return $this->elements[$index] ?? null;
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function getFirst()
     {
         return Arrays::getFirstElement($this->elements);
     }
 
-    /**
-     * {@inheritdoc}
-     */
-    public function getIterator(): ArrayIterator
+    public function getIterator(): \ArrayIterator
     {
-        return new ArrayIterator($this->elements);
+        return new \ArrayIterator($this->elements);
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function getLast()
     {
         return Arrays::getLastElement($this->elements);
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function getNext($element)
     {
         return Arrays::getNextElement($this->elements, $element);
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function getPrevious($element)
     {
         return Arrays::getPreviousElement($this->elements, $element);
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function has($element): bool
     {
         $index = Arrays::getIndexOf($this->elements, $element);
@@ -162,33 +123,21 @@ abstract class BaseCollection implements CollectionInterface
         return null !== $index && false !== $index;
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function isEmpty(): bool
     {
         return empty($this->elements);
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function isFirst($element): bool
     {
         return reset($this->elements) === $element;
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function isLast($element): bool
     {
         return end($this->elements) === $element;
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function limit(int $max, int $offset = 0): self
     {
         $result = clone $this;
@@ -207,7 +156,7 @@ abstract class BaseCollection implements CollectionInterface
         $iteration = -1;
 
         foreach ($result as $index => $element) {
-            $iteration++;
+            ++$iteration;
 
             if ($iteration >= $offset && $iteration < $offset + $max) {
                 continue;
@@ -219,17 +168,11 @@ abstract class BaseCollection implements CollectionInterface
         return $result;
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function offsetExists($offset): bool
     {
         return $this->exists($offset);
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function offsetGet($offset): mixed
     {
         if ($this->exists($offset)) {
@@ -239,17 +182,11 @@ abstract class BaseCollection implements CollectionInterface
         return null;
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function offsetSet($offset, $value): void
     {
         $this->elements[$offset] = $value;
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function offsetUnset($offset): void
     {
         if ($this->exists($offset)) {
@@ -257,17 +194,11 @@ abstract class BaseCollection implements CollectionInterface
         }
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function prepend($element): void
     {
         array_unshift($this->elements, $element);
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function remove($element): void
     {
         if (0 === $this->count()) {
@@ -283,9 +214,6 @@ abstract class BaseCollection implements CollectionInterface
         }
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function toArray(): array
     {
         return $this->elements;
@@ -295,7 +223,6 @@ abstract class BaseCollection implements CollectionInterface
      * Returns information if given element has valid type
      *
      * @param mixed $element Element of collection
-     * @return bool
      */
     abstract protected function isValidType($element): bool;
 
@@ -304,7 +231,6 @@ abstract class BaseCollection implements CollectionInterface
      * Feel free to override and prepare elements in your way.
      *
      * @param array $elements The elements of collection to prepare
-     * @return array
      */
     protected function prepareElements(array $elements): array
     {
@@ -315,7 +241,6 @@ abstract class BaseCollection implements CollectionInterface
      * Returns information if element with given index/key exists
      *
      * @param int|string $index The index/key of element
-     * @return bool
      */
     private function exists($index): bool
     {
@@ -326,7 +251,6 @@ abstract class BaseCollection implements CollectionInterface
      * Returns elements of collection with valid types
      *
      * @param array $elements The elements of collection to verify
-     * @return array
      */
     private function getElementsWithValidType(array $elements): array
     {

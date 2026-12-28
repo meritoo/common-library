@@ -10,7 +10,6 @@ declare(strict_types=1);
 
 namespace Meritoo\Test\Common\Collection;
 
-use Generator;
 use Meritoo\Common\Collection\StringCollection;
 use Meritoo\Common\Enums\OopVisibility;
 use Meritoo\Common\Test\Base\BaseTestCase;
@@ -26,7 +25,7 @@ use Meritoo\Common\Test\Base\BaseTestCase;
  */
 class StringCollectionTest extends BaseTestCase
 {
-    public function provideDifferentTypesOfElements(): ?Generator
+    public function provideDifferentTypesOfElements(): ?\Generator
     {
         yield [
             'An empty array',

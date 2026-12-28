@@ -16,12 +16,10 @@ use Exception;
  * @author    Meritoo <github@meritoo.pl>
  * @copyright Meritoo <http://www.meritoo.pl>
  */
-class EmptyFilePathException extends Exception
+class EmptyFilePathException extends \Exception
 {
     /**
      * Creates exception
-     *
-     * @return EmptyFilePathException
      */
     public static function create(): EmptyFilePathException
     {

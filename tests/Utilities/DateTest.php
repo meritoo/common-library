@@ -8,9 +8,7 @@
 
 namespace Meritoo\Test\Common\Utilities;
 
-use DateInterval;
 use DateTime;
-use Generator;
 use Meritoo\Common\Enums\Date\DatePeriod as DatePeriodEnum;
 use Meritoo\Common\Exception\Date\InvalidDatePartException;
 use Meritoo\Common\Test\Base\BaseTestCase;
@@ -32,32 +30,32 @@ class DateTest extends BaseTestCase
     /**
      * Provides correct period
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideCorrectPeriod()
     {
         yield [
             DatePeriodEnum::LastWeek,
             new DatePeriod(
-                (new DateTime('this week'))->sub(new DateInterval('P7D'))->setTime(0, 0, 0),
-                (new DateTime('this week'))->sub(new DateInterval('P1D'))->setTime(23, 59, 59)
+                (new \DateTime('this week'))->sub(new \DateInterval('P7D'))->setTime(0, 0, 0),
+                (new \DateTime('this week'))->sub(new \DateInterval('P1D'))->setTime(23, 59, 59)
             ),
         ];
 
         yield [
             DatePeriodEnum::ThisWeek,
             new DatePeriod(
-                (new DateTime('this week'))->setTime(0, 0, 0),
-                (new DateTime('this week'))->add(new DateInterval('P6D'))->setTime(23, 59, 59)
+                (new \DateTime('this week'))->setTime(0, 0, 0),
+                (new \DateTime('this week'))->add(new \DateInterval('P6D'))->setTime(23, 59, 59)
             ),
         ];
 
         yield [
             DatePeriodEnum::NextWeek,
             new DatePeriod(
-                (new DateTime('this week'))->add(new DateInterval('P7D'))->setTime(0, 0, 0),
-                (new DateTime('this week'))->add(new DateInterval('P7D'))
-                    ->add(new DateInterval('P6D'))
+                (new \DateTime('this week'))->add(new \DateInterval('P7D'))->setTime(0, 0, 0),
+                (new \DateTime('this week'))->add(new \DateInterval('P7D'))
+                    ->add(new \DateInterval('P6D'))
                     ->setTime(23, 59, 59)
             ),
         ];
@@ -65,8 +63,8 @@ class DateTest extends BaseTestCase
         yield [
             DatePeriodEnum::LastMonth,
             new DatePeriod(
-                (new DateTime('first day of last month'))->setTime(0, 0, 0),
-                (new DateTime('last day of last month'))->setTime(23, 59, 59)
+                (new \DateTime('first day of last month'))->setTime(0, 0, 0),
+                (new \DateTime('last day of last month'))->setTime(23, 59, 59)
             ),
         ];
 
@@ -75,11 +73,11 @@ class DateTest extends BaseTestCase
             new DatePeriod(
                 Date::getDatesForPeriod(DatePeriodEnum::LastMonth)
                     ->getEndDate()
-                    ->add(new DateInterval('P1D'))
+                    ->add(new \DateInterval('P1D'))
                     ->setTime(0, 0, 0),
                 Date::getDatesForPeriod(DatePeriodEnum::NextMonth)
                     ->getStartDate()
-                    ->sub(new DateInterval('P1D'))
+                    ->sub(new \DateInterval('P1D'))
                     ->setTime(23, 59, 59)
             ),
         ];
@@ -87,13 +85,13 @@ class DateTest extends BaseTestCase
         yield [
             DatePeriodEnum::NextMonth,
             new DatePeriod(
-                (new DateTime('first day of next month'))->setTime(0, 0, 0),
-                (new DateTime('last day of next month'))->setTime(23, 59, 59)
+                (new \DateTime('first day of next month'))->setTime(0, 0, 0),
+                (new \DateTime('last day of next month'))->setTime(23, 59, 59)
             ),
         ];
 
-        $lastYearStart = (new DateTime())->modify('-1 year');
-        $lastYearEnd = (new DateTime())->modify('-1 year');
+        $lastYearStart = (new \DateTime())->modify('-1 year');
+        $lastYearEnd = (new \DateTime())->modify('-1 year');
         $year = $lastYearStart->format('Y');
 
         yield [
@@ -104,18 +102,18 @@ class DateTest extends BaseTestCase
             ),
         ];
 
-        $year = (new DateTime())->format('Y');
+        $year = (new \DateTime())->format('Y');
 
         yield [
             DatePeriodEnum::ThisYear,
             new DatePeriod(
-                (new DateTime())->setDate($year, 1, 1)->setTime(0, 0, 0),
-                (new DateTime())->setDate($year, 12, 31)->setTime(23, 59, 59)
+                (new \DateTime())->setDate($year, 1, 1)->setTime(0, 0, 0),
+                (new \DateTime())->setDate($year, 12, 31)->setTime(23, 59, 59)
             ),
         ];
 
-        $nextYearStart = (new DateTime())->modify('1 year');
-        $nextYearEnd = (new DateTime())->modify('1 year');
+        $nextYearStart = (new \DateTime())->modify('1 year');
+        $nextYearEnd = (new \DateTime())->modify('1 year');
         $year = $nextYearStart->format('Y');
 
         yield [
@@ -130,41 +128,41 @@ class DateTest extends BaseTestCase
     /**
      * Provides data for the random date
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideDataOfRandomDate()
     {
         yield [
-            new DateTime('2000-01-01'),
+            new \DateTime('2000-01-01'),
             1,
             100,
         ];
 
         yield [
-            new DateTime('2000-12-01'),
+            new \DateTime('2000-12-01'),
             1,
             100,
         ];
         yield [
-            new DateTime('2000-01-01'),
+            new \DateTime('2000-01-01'),
             '1',
             '100',
         ];
 
         yield [
-            new DateTime('2000-12-01'),
+            new \DateTime('2000-12-01'),
             '1',
             '100',
         ];
 
         yield [
-            new DateTime('2000-01-01'),
+            new \DateTime('2000-01-01'),
             10,
             50,
         ];
 
         yield [
-            new DateTime('2000-12-01'),
+            new \DateTime('2000-12-01'),
             10,
             50,
         ];
@@ -173,12 +171,12 @@ class DateTest extends BaseTestCase
     /**
      * Provides data for the random date with incorrect end of random partition
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideDataOfRandomDateIncorrectEnd()
     {
         yield [
-            new DateTime('2000-01-01'),
+            new \DateTime('2000-01-01'),
             100,
             1,
         ];
@@ -187,7 +185,7 @@ class DateTest extends BaseTestCase
     /**
      * Provide empty dates for date difference
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideEmptyDatesForDateDifference()
     {
@@ -203,11 +201,11 @@ class DateTest extends BaseTestCase
 
         yield [
             null,
-            new DateTime(),
+            new \DateTime(),
         ];
 
         yield [
-            new DateTime(),
+            new \DateTime(),
             null,
         ];
     }
@@ -215,7 +213,7 @@ class DateTest extends BaseTestCase
     /**
      * Provides incorrect invalidCount of DateTime
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideIncorrectDateTimeValue()
     {
@@ -254,10 +252,8 @@ class DateTest extends BaseTestCase
 
     /**
      * Provides incorrect values of year, month and day
-     *
-     * @return Generator
      */
-    public function provideIncorrectYearMonthDay(): Generator
+    public function provideIncorrectYearMonthDay(): \Generator
     {
         yield [
             0,
@@ -303,7 +299,7 @@ class DateTest extends BaseTestCase
     /**
      * Provides invalid format of date
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideInvalidDateFormats()
     {
@@ -321,7 +317,7 @@ class DateTest extends BaseTestCase
     /**
      * Provides values of year, month and day
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideYearMonthDay()
     {
@@ -434,8 +430,8 @@ class DateTest extends BaseTestCase
     }
 
     /**
-     * @param DateTime|string $dateStart The start date
-     * @param DateTime|string $dateEnd   The end date
+     * @param \DateTime|string $dateStart The start date
+     * @param \DateTime|string $dateEnd   The end date
      *
      * @dataProvider provideEmptyDatesForDateDifference
      */
@@ -458,22 +454,22 @@ class DateTest extends BaseTestCase
         ];
 
         self::assertEquals($effect, Date::getDateDifference($dateStart, $dateEnd));
-        self::assertEquals($effect, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd)));
+        self::assertEquals($effect, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd)));
 
         self::assertEquals(0, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_YEARS));
-        self::assertEquals(0, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_YEARS));
+        self::assertEquals(0, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_YEARS));
 
         self::assertEquals(0, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_MONTHS));
-        self::assertEquals(0, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_MONTHS));
+        self::assertEquals(0, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_MONTHS));
 
         self::assertEquals(1, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_DAYS));
-        self::assertEquals(1, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_DAYS));
+        self::assertEquals(1, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_DAYS));
 
         self::assertEquals(0, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_HOURS));
-        self::assertEquals(0, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_HOURS));
+        self::assertEquals(0, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_HOURS));
 
         self::assertEquals(0, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_MINUTES));
-        self::assertEquals(0, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_MINUTES));
+        self::assertEquals(0, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_MINUTES));
     }
 
     public function testGetDateDifferenceInvalidDates(): void
@@ -496,22 +492,22 @@ class DateTest extends BaseTestCase
         ];
 
         self::assertEquals($effect, Date::getDateDifference($dateStart, $dateEnd));
-        self::assertEquals($effect, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd)));
+        self::assertEquals($effect, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd)));
 
         self::assertEquals(0, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_YEARS));
-        self::assertEquals(0, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_YEARS));
+        self::assertEquals(0, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_YEARS));
 
         self::assertEquals(0, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_MONTHS));
-        self::assertEquals(0, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_MONTHS));
+        self::assertEquals(0, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_MONTHS));
 
         self::assertEquals(-1, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_DAYS));
-        self::assertEquals(-1, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_DAYS));
+        self::assertEquals(-1, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_DAYS));
 
         self::assertEquals(6, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_HOURS));
-        self::assertEquals(6, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_HOURS));
+        self::assertEquals(6, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_HOURS));
 
         self::assertEquals(0, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_MINUTES));
-        self::assertEquals(0, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_MINUTES));
+        self::assertEquals(0, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_MINUTES));
     }
 
     public function testGetDateDifferenceLessThan24Hours(): void
@@ -528,22 +524,22 @@ class DateTest extends BaseTestCase
         ];
 
         self::assertEquals($effect, Date::getDateDifference($dateStart, $dateEnd));
-        self::assertEquals($effect, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd)));
+        self::assertEquals($effect, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd)));
 
         self::assertEquals(0, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_YEARS));
-        self::assertEquals(0, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_YEARS));
+        self::assertEquals(0, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_YEARS));
 
         self::assertEquals(0, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_MONTHS));
-        self::assertEquals(0, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_MONTHS));
+        self::assertEquals(0, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_MONTHS));
 
         self::assertEquals(0, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_DAYS));
-        self::assertEquals(0, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_DAYS));
+        self::assertEquals(0, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_DAYS));
 
         self::assertEquals(18, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_HOURS));
-        self::assertEquals(18, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_HOURS));
+        self::assertEquals(18, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_HOURS));
 
         self::assertEquals(0, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_MINUTES));
-        self::assertEquals(0, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_MINUTES));
+        self::assertEquals(0, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_MINUTES));
     }
 
     public function testGetDateDifferenceNewYear(): void
@@ -560,22 +556,22 @@ class DateTest extends BaseTestCase
         ];
 
         self::assertEquals($effect, Date::getDateDifference($dateStart, $dateEnd));
-        self::assertEquals($effect, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd)));
+        self::assertEquals($effect, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd)));
 
         self::assertEquals(0, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_YEARS));
-        self::assertEquals(0, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_YEARS));
+        self::assertEquals(0, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_YEARS));
 
         self::assertEquals(0, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_MONTHS));
-        self::assertEquals(0, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_MONTHS));
+        self::assertEquals(0, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_MONTHS));
 
         self::assertEquals(0, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_DAYS));
-        self::assertEquals(0, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_DAYS));
+        self::assertEquals(0, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_DAYS));
 
         self::assertEquals(0, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_HOURS));
-        self::assertEquals(0, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_HOURS));
+        self::assertEquals(0, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_HOURS));
 
         self::assertEquals(1, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_MINUTES));
-        self::assertEquals(1, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_MINUTES));
+        self::assertEquals(1, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_MINUTES));
     }
 
     public function testGetDateDifferenceNoDifference(): void
@@ -593,22 +589,22 @@ class DateTest extends BaseTestCase
         ];
 
         self::assertEquals($effect, Date::getDateDifference($dateStart, $dateEnd));
-        self::assertEquals($effect, Date::getDateDifference(new DateTime(), new DateTime()));
+        self::assertEquals($effect, Date::getDateDifference(new \DateTime(), new \DateTime()));
 
         self::assertEquals(0, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_YEARS));
-        self::assertEquals(0, Date::getDateDifference(new DateTime(), new DateTime(), Date::DATE_DIFFERENCE_UNIT_YEARS));
+        self::assertEquals(0, Date::getDateDifference(new \DateTime(), new \DateTime(), Date::DATE_DIFFERENCE_UNIT_YEARS));
 
         self::assertEquals(0, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_MONTHS));
-        self::assertEquals(0, Date::getDateDifference(new DateTime(), new DateTime(), Date::DATE_DIFFERENCE_UNIT_MONTHS));
+        self::assertEquals(0, Date::getDateDifference(new \DateTime(), new \DateTime(), Date::DATE_DIFFERENCE_UNIT_MONTHS));
 
         self::assertEquals(0, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_DAYS));
-        self::assertEquals(0, Date::getDateDifference(new DateTime(), new DateTime(), Date::DATE_DIFFERENCE_UNIT_DAYS));
+        self::assertEquals(0, Date::getDateDifference(new \DateTime(), new \DateTime(), Date::DATE_DIFFERENCE_UNIT_DAYS));
 
         self::assertEquals(0, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_HOURS));
-        self::assertEquals(0, Date::getDateDifference(new DateTime(), new DateTime(), Date::DATE_DIFFERENCE_UNIT_HOURS));
+        self::assertEquals(0, Date::getDateDifference(new \DateTime(), new \DateTime(), Date::DATE_DIFFERENCE_UNIT_HOURS));
 
         self::assertEquals(0, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_MINUTES));
-        self::assertEquals(0, Date::getDateDifference(new DateTime(), new DateTime(), Date::DATE_DIFFERENCE_UNIT_MINUTES));
+        self::assertEquals(0, Date::getDateDifference(new \DateTime(), new \DateTime(), Date::DATE_DIFFERENCE_UNIT_MINUTES));
     }
 
     public function testGetDateDifferenceOneDay(): void
@@ -626,22 +622,22 @@ class DateTest extends BaseTestCase
         ];
 
         self::assertEquals($effect, Date::getDateDifference($dateStart, $dateEnd));
-        self::assertEquals($effect, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd)));
+        self::assertEquals($effect, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd)));
 
         self::assertEquals(0, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_YEARS));
-        self::assertEquals(0, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_YEARS));
+        self::assertEquals(0, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_YEARS));
 
         self::assertEquals(0, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_MONTHS));
-        self::assertEquals(0, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_MONTHS));
+        self::assertEquals(0, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_MONTHS));
 
         self::assertEquals(1, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_DAYS));
-        self::assertEquals(1, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_DAYS));
+        self::assertEquals(1, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_DAYS));
 
         self::assertEquals(0, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_HOURS));
-        self::assertEquals(0, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_HOURS));
+        self::assertEquals(0, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_HOURS));
 
         self::assertEquals(0, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_MINUTES));
-        self::assertEquals(0, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_MINUTES));
+        self::assertEquals(0, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_MINUTES));
 
         // Difference of 1 day (using the relative date format)
         $effect = [
@@ -652,11 +648,11 @@ class DateTest extends BaseTestCase
             Date::DATE_DIFFERENCE_UNIT_MINUTES => 0,
         ];
 
-        self::assertEquals($effect, Date::getDateDifference(new DateTime('yesterday'), new DateTime('midnight')));
-        self::assertEquals(0, Date::getDateDifference(new DateTime('yesterday'), new DateTime('midnight'), Date::DATE_DIFFERENCE_UNIT_MONTHS));
-        self::assertEquals(1, Date::getDateDifference(new DateTime('yesterday'), new DateTime('midnight'), Date::DATE_DIFFERENCE_UNIT_DAYS));
-        self::assertEquals(0, Date::getDateDifference(new DateTime('yesterday'), new DateTime('midnight'), Date::DATE_DIFFERENCE_UNIT_HOURS));
-        self::assertEquals(0, Date::getDateDifference(new DateTime('yesterday'), new DateTime('midnight'), Date::DATE_DIFFERENCE_UNIT_MINUTES));
+        self::assertEquals($effect, Date::getDateDifference(new \DateTime('yesterday'), new \DateTime('midnight')));
+        self::assertEquals(0, Date::getDateDifference(new \DateTime('yesterday'), new \DateTime('midnight'), Date::DATE_DIFFERENCE_UNIT_MONTHS));
+        self::assertEquals(1, Date::getDateDifference(new \DateTime('yesterday'), new \DateTime('midnight'), Date::DATE_DIFFERENCE_UNIT_DAYS));
+        self::assertEquals(0, Date::getDateDifference(new \DateTime('yesterday'), new \DateTime('midnight'), Date::DATE_DIFFERENCE_UNIT_HOURS));
+        self::assertEquals(0, Date::getDateDifference(new \DateTime('yesterday'), new \DateTime('midnight'), Date::DATE_DIFFERENCE_UNIT_MINUTES));
     }
 
     public function testGetDateDifferenceOneDayTwoHours(): void
@@ -674,22 +670,22 @@ class DateTest extends BaseTestCase
         ];
 
         self::assertEquals($effect, Date::getDateDifference($dateStart, $dateEnd));
-        self::assertEquals($effect, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd)));
+        self::assertEquals($effect, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd)));
 
         self::assertEquals(0, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_YEARS));
-        self::assertEquals(0, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_YEARS));
+        self::assertEquals(0, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_YEARS));
 
         self::assertEquals(0, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_MONTHS));
-        self::assertEquals(0, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_MONTHS));
+        self::assertEquals(0, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_MONTHS));
 
         self::assertEquals(1, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_DAYS));
-        self::assertEquals(1, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_DAYS));
+        self::assertEquals(1, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_DAYS));
 
         self::assertEquals(2, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_HOURS));
-        self::assertEquals(2, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_HOURS));
+        self::assertEquals(2, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_HOURS));
 
         self::assertEquals(15, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_MINUTES));
-        self::assertEquals(15, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_MINUTES));
+        self::assertEquals(15, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_MINUTES));
     }
 
     public function testGetDateDifferenceOneMonthFortyOneDays(): void
@@ -707,22 +703,22 @@ class DateTest extends BaseTestCase
         ];
 
         self::assertEquals($effect, Date::getDateDifference($dateStart, $dateEnd));
-        self::assertEquals($effect, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd)));
+        self::assertEquals($effect, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd)));
 
         self::assertEquals(0, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_YEARS));
-        self::assertEquals(0, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_YEARS));
+        self::assertEquals(0, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_YEARS));
 
         self::assertEquals(1, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_MONTHS));
-        self::assertEquals(1, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_MONTHS));
+        self::assertEquals(1, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_MONTHS));
 
         self::assertEquals(41, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_DAYS));
-        self::assertEquals(41, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_DAYS));
+        self::assertEquals(41, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_DAYS));
 
         self::assertEquals(4, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_HOURS));
-        self::assertEquals(4, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_HOURS));
+        self::assertEquals(4, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_HOURS));
 
         self::assertEquals(30, Date::getDateDifference($dateStart, $dateEnd, Date::DATE_DIFFERENCE_UNIT_MINUTES));
-        self::assertEquals(30, Date::getDateDifference(new DateTime($dateStart), new DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_MINUTES));
+        self::assertEquals(30, Date::getDateDifference(new \DateTime($dateStart), new \DateTime($dateEnd), Date::DATE_DIFFERENCE_UNIT_MINUTES));
     }
 
     /**
@@ -737,11 +733,11 @@ class DateTest extends BaseTestCase
     public function testGetDateTimeConcreteDates(): void
     {
         // Using the standard date format provided by the tested method
-        self::assertInstanceOf(DateTime::class, Date::getDateTime('2015-03-20'));
+        self::assertInstanceOf(\DateTime::class, Date::getDateTime('2015-03-20'));
 
         // Using custom date format
-        self::assertInstanceOf(DateTime::class, Date::getDateTime('2015-03-20 11:30', false, 'Y-m-d H:i'));
-        self::assertInstanceOf(DateTime::class, Date::getDateTime('20.03.2015', false, 'd.m.Y'));
+        self::assertInstanceOf(\DateTime::class, Date::getDateTime('2015-03-20 11:30', false, 'Y-m-d H:i'));
+        self::assertInstanceOf(\DateTime::class, Date::getDateTime('20.03.2015', false, 'd.m.Y'));
     }
 
     /**
@@ -763,12 +759,12 @@ class DateTest extends BaseTestCase
     }
 
     /**
-     * @param DateTime $dateTime Instance of DateTime class
+     * @param \DateTime $dateTime Instance of DateTime class
      * @dataProvider provideDateTimeInstance
      */
-    public function testGetDateTimeInstanceDateTime(DateTime $dateTime): void
+    public function testGetDateTimeInstanceDateTime(\DateTime $dateTime): void
     {
-        self::assertInstanceOf(DateTime::class, Date::getDateTime($dateTime));
+        self::assertInstanceOf(\DateTime::class, Date::getDateTime($dateTime));
     }
 
     /**
@@ -789,49 +785,49 @@ class DateTest extends BaseTestCase
          * Values based on relative / compound formats
          * http://php.net/manual/en/datetime.formats.compound.php
          */
-        self::assertInstanceOf(DateTime::class, Date::getDateTime($relativeFormat, true));
+        self::assertInstanceOf(\DateTime::class, Date::getDateTime($relativeFormat, true));
     }
 
     public function testGetDatesCollection(): void
     {
         // 1 date only
         $effect = [
-            1 => new DateTime('2017-01-02'),
+            1 => new \DateTime('2017-01-02'),
         ];
 
-        self::assertEquals($effect, Date::getDatesCollection(new DateTime('2017-01-01'), 1));
+        self::assertEquals($effect, Date::getDatesCollection(new \DateTime('2017-01-01'), 1));
 
         // 3 dates with default date interval (days)
         $effect = [
-            1 => new DateTime('2017-01-02'),
-            2 => new DateTime('2017-01-03'),
-            3 => new DateTime('2017-01-04'),
+            1 => new \DateTime('2017-01-02'),
+            2 => new \DateTime('2017-01-03'),
+            3 => new \DateTime('2017-01-04'),
         ];
 
-        self::assertEquals($effect, Date::getDatesCollection(new DateTime('2017-01-01'), 3));
+        self::assertEquals($effect, Date::getDatesCollection(new \DateTime('2017-01-01'), 3));
 
         // 3 dates with custom date interval (hours)
         $effect = [
-            1 => new DateTime('2017-01-01 10:30'),
-            2 => new DateTime('2017-01-01 11:30'),
-            3 => new DateTime('2017-01-01 12:30'),
+            1 => new \DateTime('2017-01-01 10:30'),
+            2 => new \DateTime('2017-01-01 11:30'),
+            3 => new \DateTime('2017-01-01 12:30'),
         ];
 
-        self::assertEquals($effect, Date::getDatesCollection(new DateTime('2017-01-01 09:30'), 3, 'PT%dH'));
+        self::assertEquals($effect, Date::getDatesCollection(new \DateTime('2017-01-01 09:30'), 3, 'PT%dH'));
 
         // 3 dates with custom date interval (months)
         $effect = [
-            1 => new DateTime('2017-02-01'),
-            2 => new DateTime('2017-03-01'),
-            3 => new DateTime('2017-04-01'),
+            1 => new \DateTime('2017-02-01'),
+            2 => new \DateTime('2017-03-01'),
+            3 => new \DateTime('2017-04-01'),
         ];
 
-        self::assertEquals($effect, Date::getDatesCollection(new DateTime('2017-01-01'), 3, 'P%dM'));
+        self::assertEquals($effect, Date::getDatesCollection(new \DateTime('2017-01-01'), 3, 'P%dM'));
     }
 
     public function testGetDatesCollectionInvalidCount(): void
     {
-        self::assertEquals([], Date::getDatesCollection(new DateTime(), -1));
+        self::assertEquals([], Date::getDatesCollection(new \DateTime(), -1));
     }
 
     /**
@@ -840,9 +836,9 @@ class DateTest extends BaseTestCase
      */
     public function testGetDatesCollectionInvalidInterval($invalidInterval): void
     {
-        self::assertEquals([], Date::getDatesCollection(new DateTime(), 2, $invalidInterval));
-        self::assertEquals([], Date::getDatesCollection(new DateTime(), 2, 'lorem'));
-        self::assertEquals([], Date::getDatesCollection(new DateTime(), 2, '%d'));
+        self::assertEquals([], Date::getDatesCollection(new \DateTime(), 2, $invalidInterval));
+        self::assertEquals([], Date::getDatesCollection(new \DateTime(), 2, 'lorem'));
+        self::assertEquals([], Date::getDatesCollection(new \DateTime(), 2, '%d'));
     }
 
     /** @dataProvider provideCorrectPeriod */
@@ -872,59 +868,59 @@ class DateTest extends BaseTestCase
         int $invalidValue,
     ): void {
         $this->expectException(InvalidDatePartException::class);
-        $this->expectExceptionMessage('Value of the \''.$invalidDatePart.'\' date part is invalid: '.$invalidValue);
+        $this->expectExceptionMessage('Value of the \'' . $invalidDatePart . '\' date part is invalid: ' . $invalidValue);
 
         self::assertEmpty(Date::getDayOfWeek($year, $month, $day));
     }
 
     /**
-     * @param DateTime $startDate The start date. Start of the random date.
+     * @param \DateTime $startDate The start date. Start of the random date.
      * @param int      $start     Start of random partition
      * @param int      $end       End of random partition
      *
      * @dataProvider provideDataOfRandomDate
      */
-    public function testGetRandomDate(DateTime $startDate, $start, $end): void
+    public function testGetRandomDate(\DateTime $startDate, $start, $end): void
     {
         $randomDate = Date::getRandomDate($startDate, $start, $end);
 
         $minDate = clone $startDate;
         $maxDate = clone $startDate;
 
-        $intervalMinDate = $minDate->add(new DateInterval(sprintf('P%dD', $start)));
-        $intervalMaxDate = $maxDate->add(new DateInterval(sprintf('P%dD', $end)));
+        $intervalMinDate = $minDate->add(new \DateInterval(sprintf('P%dD', $start)));
+        $intervalMaxDate = $maxDate->add(new \DateInterval(sprintf('P%dD', $end)));
 
         self::assertTrue($randomDate >= $intervalMinDate && $randomDate <= $intervalMaxDate);
     }
 
     /**
-     * @param DateTime $startDate The start date. Start of the random date.
+     * @param \DateTime $startDate The start date. Start of the random date.
      * @param int      $start     Start of random partition
      * @param int      $end       End of random partition
      *
      * @dataProvider provideDataOfRandomDateIncorrectEnd
      */
-    public function testGetRandomDateIncorrectEnd(DateTime $startDate, $start, $end): void
+    public function testGetRandomDateIncorrectEnd(\DateTime $startDate, $start, $end): void
     {
         $randomDate = Date::getRandomDate($startDate, $start, $end);
 
         $cloned = clone $startDate;
-        $intervalDate = $cloned->add(new DateInterval(sprintf('P%dD', $start)));
+        $intervalDate = $cloned->add(new \DateInterval(sprintf('P%dD', $start)));
 
         self::assertTrue($randomDate >= $intervalDate && $randomDate <= $intervalDate);
     }
 
     public function testGetRandomDateUsingDefaults(): void
     {
-        $startDate = new DateTime();
+        $startDate = new \DateTime();
         $start = 1;
         $end = 100;
 
         $minDate = clone $startDate;
         $maxDate = clone $startDate;
 
-        $intervalMinDate = $minDate->add(new DateInterval(sprintf('P%dD', $start)));
-        $intervalMaxDate = $maxDate->add(new DateInterval(sprintf('P%dD', $end)));
+        $intervalMinDate = $minDate->add(new \DateInterval(sprintf('P%dD', $start)));
+        $intervalMaxDate = $maxDate->add(new \DateInterval(sprintf('P%dD', $end)));
 
         $randomDate = Date::getRandomDate();
         self::assertTrue($randomDate >= $intervalMinDate && $randomDate <= $intervalMaxDate);
@@ -985,9 +981,9 @@ class DateTest extends BaseTestCase
         self::assertTrue(Date::isValidDate('2017-01-01 10:30', true));
         self::assertTrue(Date::isValidDate('2017-01-01 14:00', true));
 
-        self::assertTrue(Date::isValidDate(new DateTime()));
-        self::assertTrue(Date::isValidDate(new DateTime('now')));
-        self::assertTrue(Date::isValidDate(new DateTime('tomorrow')));
-        self::assertTrue(Date::isValidDate(new DateTime('m')));
+        self::assertTrue(Date::isValidDate(new \DateTime()));
+        self::assertTrue(Date::isValidDate(new \DateTime('now')));
+        self::assertTrue(Date::isValidDate(new \DateTime('tomorrow')));
+        self::assertTrue(Date::isValidDate(new \DateTime('m')));
     }
 }

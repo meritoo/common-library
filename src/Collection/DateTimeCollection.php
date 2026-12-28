@@ -22,6 +22,6 @@ class DateTimeCollection extends BaseCollection
 {
     protected function isValidType($element): bool
     {
-        return $element instanceof DateTime;
+        return $element instanceof \DateTime;
     }
 }

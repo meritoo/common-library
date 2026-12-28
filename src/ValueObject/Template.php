@@ -37,7 +37,6 @@ class Template
      * Returns content of the template filled with given values (by replacing placeholders with their proper values)
      *
      * @param array $values Pairs of key-value where: key - name of placeholder, value - value of the placeholder
-     * @return string
      * @throws MissingPlaceholdersInValuesException
      */
     public function fill(array $values): string
@@ -84,8 +83,6 @@ class Template
      * - %another-test%
      * - %anotherTest%
      * - %another test%
-     *
-     * @return string
      */
     private static function getPlaceholderPattern(): string
     {
@@ -101,7 +98,6 @@ class Template
      * Returns placeholders of given template
      *
      * @param string $content Content of template
-     * @return array
      */
     private static function getPlaceholders(string $content): array
     {
@@ -121,7 +117,6 @@ class Template
      * Returns information if given template is valid
      *
      * @param string $content Raw string with placeholders to validate (content of the template)
-     * @return bool
      */
     private static function isValid(string $content): bool
     {

@@ -8,7 +8,6 @@
 
 namespace Meritoo\Test\Common\Utilities;
 
-use Generator;
 use Meritoo\Common\Test\Base\BaseTestCase;
 use Meritoo\Common\Utilities\Uri;
 
@@ -26,7 +25,7 @@ class UriTest extends BaseTestCase
     /**
      * Provides data used to build secured url
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideDataForSecuredUrl()
     {
@@ -73,7 +72,7 @@ class UriTest extends BaseTestCase
         ];
     }
 
-    public function provideRootUrlAndUrlParts(): ?Generator
+    public function provideRootUrlAndUrlParts(): ?\Generator
     {
         yield [
             '',
@@ -128,7 +127,7 @@ class UriTest extends BaseTestCase
     /**
      * Provides url to replenish protocol
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideUrlToReplenishProtocol()
     {
@@ -148,7 +147,7 @@ class UriTest extends BaseTestCase
     /**
      * Provides url used to verify if it's external, from another server / domain
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideUrlToVerifyIfIsExternal()
     {
@@ -210,10 +209,6 @@ class UriTest extends BaseTestCase
     }
 
     /**
-     * @param string $expected
-     * @param string $rootUrl
-     * @param string ...$urlParts
-     *
      * @dataProvider provideRootUrlAndUrlParts
      */
     public function testBuildUrl(string $expected, string $rootUrl, string ...$urlParts): void
@@ -341,7 +336,7 @@ class UriTest extends BaseTestCase
         self::assertEquals('', Uri::getUserOperatingSystemName());
 
         $_SERVER['HTTP_USER_AGENT'] = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_10_1) AppleWebKit/600.2.5 (KHTML, like'
-            .' Gecko) Version/8.0.2 Safari/600.2.5';
+            . ' Gecko) Version/8.0.2 Safari/600.2.5';
 
         self::assertEquals('Mac OS', Uri::getUserOperatingSystemName());
     }
@@ -352,7 +347,7 @@ class UriTest extends BaseTestCase
         self::assertEquals('', Uri::getUserWebBrowserInfo());
 
         $browserInfo = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_10_1) AppleWebKit/600.2.5 (KHTML, like Gecko)'
-            .' Version/8.0.2 Safari/600.2.5';
+            . ' Version/8.0.2 Safari/600.2.5';
 
         $_SERVER['HTTP_USER_AGENT'] = $browserInfo;
         self::assertEquals($browserInfo, Uri::getUserWebBrowserInfo());
@@ -364,7 +359,7 @@ class UriTest extends BaseTestCase
         self::assertEquals('', Uri::getUserWebBrowserName(true));
 
         $_SERVER['HTTP_USER_AGENT'] = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_10_1) AppleWebKit/600.2.5 (KHTML, like'
-            .' Gecko) Version/8.0.2 Safari/600.2.5';
+            . ' Gecko) Version/8.0.2 Safari/600.2.5';
 
         self::assertEquals('Apple Safari 600.2.5', Uri::getUserWebBrowserName(true));
     }
@@ -375,7 +370,7 @@ class UriTest extends BaseTestCase
         self::assertEquals('', Uri::getUserWebBrowserName());
 
         $_SERVER['HTTP_USER_AGENT'] = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_10_1) AppleWebKit/600.2.5 (KHTML, like'
-            .' Gecko) Version/8.0.2 Safari/600.2.5';
+            . ' Gecko) Version/8.0.2 Safari/600.2.5';
 
         self::assertEquals('Apple Safari', Uri::getUserWebBrowserName());
     }

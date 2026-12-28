@@ -18,13 +18,12 @@ use Exception;
  * @author    Meritoo <github@meritoo.pl>
  * @copyright Meritoo <http://www.meritoo.pl>
  */
-class TemplateNotFoundException extends Exception
+class TemplateNotFoundException extends \Exception
 {
     /**
      * Creates the exception
      *
      * @param string $index Index that should contain template, but it was not found
-     * @return TemplateNotFoundException
      */
     public static function create(string $index): TemplateNotFoundException
     {

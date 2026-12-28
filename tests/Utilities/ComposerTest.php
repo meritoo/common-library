@@ -8,7 +8,6 @@
 
 namespace Meritoo\Test\Common\Utilities;
 
-use Generator;
 use Meritoo\Common\Test\Base\BaseTestCase;
 use Meritoo\Common\Utilities\Composer;
 
@@ -32,10 +31,8 @@ class ComposerTest extends BaseTestCase
 
     /**
      * Provides names and values of existing nodes
-     *
-     * @return Generator
      */
-    public function getExistingNode(): Generator
+    public function getExistingNode(): \Generator
     {
         yield [
             'name',
@@ -76,9 +73,6 @@ class ComposerTest extends BaseTestCase
         self::assertNull(Composer::getValue($this->composerJsonPath, 'not_existing_node'));
     }
 
-    /**
-     * {@inheritdoc}
-     */
     protected function setUp(): void
     {
         parent::setUp();

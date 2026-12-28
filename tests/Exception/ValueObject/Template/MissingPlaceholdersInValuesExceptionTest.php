@@ -10,7 +10,6 @@ declare(strict_types=1);
 
 namespace Meritoo\Test\Common\Exception\ValueObject\Template;
 
-use Generator;
 use Meritoo\Common\Enums\OopVisibility;
 use Meritoo\Common\Exception\ValueObject\Template\MissingPlaceholdersInValuesException;
 use Meritoo\Common\Test\Base\BaseTestCase;
@@ -26,10 +25,10 @@ use Meritoo\Common\Test\Base\BaseTestCase;
  */
 class MissingPlaceholdersInValuesExceptionTest extends BaseTestCase
 {
-    public function provideContentAndMissingPlaceholders(): ?Generator
+    public function provideContentAndMissingPlaceholders(): ?\Generator
     {
         $template = 'Cannot fill template \'%s\', because of missing values for placeholder(s): %s. Did you provide all'
-            .' required values?';
+            . ' required values?';
 
         yield [
             'Missing 2nd placeholder',

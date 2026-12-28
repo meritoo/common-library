@@ -10,8 +10,6 @@ declare(strict_types=1);
 
 namespace Meritoo\Test\Common\ValueObject;
 
-use DateTime;
-use Generator;
 use Meritoo\Common\Enums\OopVisibility;
 use Meritoo\Common\Test\Base\BaseTestCase;
 use Meritoo\Common\ValueObject\DatePeriod;
@@ -29,13 +27,11 @@ class DatePeriodTest extends BaseTestCase
 {
     /**
      * Provides the start and end date of date period
-     *
-     * @return Generator
      */
-    public function provideDatePeriod(): Generator
+    public function provideDatePeriod(): \Generator
     {
-        $startDate = new DateTime('2001-01-01');
-        $endDate = new DateTime('2002-02-02');
+        $startDate = new \DateTime('2001-01-01');
+        $endDate = new \DateTime('2002-02-02');
 
         yield [
             null,
@@ -62,13 +58,11 @@ class DatePeriodTest extends BaseTestCase
 
     /**
      * Provides period and format of date to verify
-     *
-     * @return Generator
      */
-    public function provideDatePeriodAndDateFormat(): Generator
+    public function provideDatePeriodAndDateFormat(): \Generator
     {
-        $startDate = new DateTime('2001-01-01');
-        $endDate = new DateTime('2002-02-02');
+        $startDate = new \DateTime('2001-01-01');
+        $endDate = new \DateTime('2002-02-02');
 
         // For start date
         yield [
@@ -131,13 +125,11 @@ class DatePeriodTest extends BaseTestCase
 
     /**
      * Provides period and format of date to verify using the start date
-     *
-     * @return Generator
      */
-    public function provideDatePeriodAndDateFormatUsingStartDateOnly(): Generator
+    public function provideDatePeriodAndDateFormatUsingStartDateOnly(): \Generator
     {
-        $startDate = new DateTime('2001-01-01');
-        $endDate = new DateTime('2002-02-02');
+        $startDate = new \DateTime('2001-01-01');
+        $endDate = new \DateTime('2002-02-02');
 
         yield [
             new DatePeriod($startDate, $endDate),
@@ -164,10 +156,10 @@ class DatePeriodTest extends BaseTestCase
         ];
     }
 
-    public function provideDatePeriodAndIncorrectDateFormat(): Generator
+    public function provideDatePeriodAndIncorrectDateFormat(): \Generator
     {
-        $startDate = new DateTime('2001-01-01');
-        $endDate = new DateTime('2002-02-02');
+        $startDate = new \DateTime('2001-01-01');
+        $endDate = new \DateTime('2002-02-02');
 
         yield [
             new DatePeriod($startDate, $endDate),
@@ -185,9 +177,9 @@ class DatePeriodTest extends BaseTestCase
         ];
     }
 
-    public function provideDatePeriodAndUnknownDate(): ?Generator
+    public function provideDatePeriodAndUnknownDate(): ?\Generator
     {
-        $date = new DateTime('2001-01-01');
+        $date = new \DateTime('2001-01-01');
 
         yield [
             new DatePeriod(),
@@ -215,12 +207,12 @@ class DatePeriodTest extends BaseTestCase
     }
 
     /**
-     * @param DateTime $startDate (optional) Start date of period
-     * @param DateTime $endDate   (optional) End date of period
+     * @param \DateTime $startDate (optional) Start date of period
+     * @param \DateTime $endDate   (optional) End date of period
      *
      * @dataProvider provideDatePeriod
      */
-    public function testConstruct(DateTime $startDate = null, DateTime $endDate = null): void
+    public function testConstruct(?\DateTime $startDate = null, ?\DateTime $endDate = null): void
     {
         $period = new DatePeriod($startDate, $endDate);
 
@@ -281,7 +273,7 @@ class DatePeriodTest extends BaseTestCase
     }
 
     /** @dataProvider provideDatePeriod */
-    public function testGettersAndSetters(DateTime $startDate = null, DateTime $endDate = null): void
+    public function testGettersAndSetters(?\DateTime $startDate = null, ?\DateTime $endDate = null): void
     {
         $period = new DatePeriod();
 

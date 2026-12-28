@@ -8,8 +8,6 @@
 
 namespace Meritoo\Common\Utilities;
 
-use DOMDocument;
-use DOMXPath;
 use SimpleXMLElement;
 
 /**
@@ -24,19 +22,18 @@ class Xml
      * Merges nodes of given elements.
      * Returns merged instance of SimpleXMLElement.
      *
-     * @param SimpleXMLElement $element1 First element to merge
-     * @param SimpleXMLElement $element2 Second element to merge
-     * @return SimpleXMLElement
+     * @param \SimpleXMLElement $element1 First element to merge
+     * @param \SimpleXMLElement $element2 Second element to merge
      */
-    public static function mergeNodes(SimpleXMLElement $element1, SimpleXMLElement $element2): SimpleXMLElement
+    public static function mergeNodes(\SimpleXMLElement $element1, \SimpleXMLElement $element2): \SimpleXMLElement
     {
-        $document1 = new DOMDocument();
-        $document2 = new DOMDocument();
+        $document1 = new \DOMDocument();
+        $document2 = new \DOMDocument();
 
         $document1->loadXML($element1->asXML());
         $document2->loadXML($element2->asXML());
 
-        $path = new DOMXPath($document2);
+        $path = new \DOMXPath($document2);
         $query = $path->query('/*/*');
         $nodesCount = $query->length;
 

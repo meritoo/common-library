@@ -41,7 +41,6 @@ class Version
      * [10, 4, 0];
      *
      * @param array $version The version
-     * @return null|Version
      */
     public static function fromArray(array $version): ?Version
     {
@@ -79,7 +78,6 @@ class Version
      * "10.4.0";
      *
      * @param string $version The version
-     * @return null|Version
      */
     public static function fromString(string $version): ?Version
     {

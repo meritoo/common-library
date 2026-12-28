@@ -10,14 +10,11 @@ declare(strict_types=1);
 
 namespace Meritoo\Test\Common\Traits\Test\Base;
 
-use DateTime;
 use Meritoo\Common\Enums\OopVisibility;
 use Meritoo\Common\Test\Base\BaseTestCase;
 use Meritoo\Common\Traits\Test\Base\BaseTestCaseTrait;
 use Meritoo\Common\Utilities\Reflection;
 use Meritoo\Test\Common\Traits\Test\Base\BaseTestCaseTrait\SimpleTestCase;
-use ReflectionMethod;
-use stdClass;
 
 /**
  * Test case of the trait for the base test case
@@ -41,13 +38,13 @@ class BaseTestCaseTraitTest extends BaseTestCase
 
     public function testAssertMethodVisibility(): void
     {
-        $method = new ReflectionMethod(SimpleTestCase::class, 'assertMethodVisibility');
+        $method = new \ReflectionMethod(SimpleTestCase::class, 'assertMethodVisibility');
         static::assertMethodVisibility($method, OopVisibility::Protected);
     }
 
     public function testAssertMethodVisibilityUsingPrivate(): void
     {
-        $method = new ReflectionMethod(SimpleTestCase::class, 'thePrivateMethod');
+        $method = new \ReflectionMethod(SimpleTestCase::class, 'thePrivateMethod');
         static::assertMethodVisibility($method, OopVisibility::Private);
     }
 
@@ -78,20 +75,20 @@ class BaseTestCaseTraitTest extends BaseTestCase
         $instances = $this->instance->provideDateTimeInstance();
 
         $expected = [
-            [new DateTime()],
-            [new DateTime('yesterday')],
-            [new DateTime('now')],
-            [new DateTime('tomorrow')],
+            [new \DateTime()],
+            [new \DateTime('yesterday')],
+            [new \DateTime('now')],
+            [new \DateTime('tomorrow')],
         ];
 
         foreach ($instances as $index => $instance) {
-            /** @var DateTime $expectedInstance */
+            /** @var \DateTime $expectedInstance */
             $expectedInstance = $expected[$index][0];
 
-            /** @var DateTime $instance */
+            /** @var \DateTime $instance */
             $instance = $instance[0];
 
-            static::assertInstanceOf(DateTime::class, $instance);
+            static::assertInstanceOf(\DateTime::class, $instance);
             static::assertEquals($expectedInstance->getTimestamp(), $instance->getTimestamp());
         }
     }
@@ -162,7 +159,7 @@ class BaseTestCaseTraitTest extends BaseTestCase
         $expected = [
             [[]],
             [null],
-            [new stdClass()],
+            [new \stdClass()],
         ];
 
         foreach ($values as $index => $value) {

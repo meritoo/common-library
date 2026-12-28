@@ -10,14 +10,10 @@ declare(strict_types=1);
 
 namespace Meritoo\Common\Contract\Collection;
 
-use Countable;
-
 /**
  * Contract for collection that may count its elements
  *
  * @author    Meritoo <github@meritoo.pl>
  * @copyright Meritoo <http://www.meritoo.pl>
  */
-interface CountableCollectionInterface extends Countable
-{
-}
+interface CountableCollectionInterface extends \Countable {}

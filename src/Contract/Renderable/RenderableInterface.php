@@ -25,7 +25,6 @@ interface RenderableInterface
      *
      * @param Templates $templates Collection/storage of templates that will be required while rendering this and
      *                             related objects, e.g. children of this object
-     * @return string
      */
     public function render(Templates $templates): string;
 }

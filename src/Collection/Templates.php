@@ -25,7 +25,6 @@ class Templates extends BaseCollection
      * Finds and returns template with given index
      *
      * @param string $index Index that contains required template
-     * @return Template
      * @throws TemplateNotFoundException
      */
     public function findTemplate(string $index): Template
@@ -44,7 +43,6 @@ class Templates extends BaseCollection
      * Creates and returns the collection from given array
      *
      * @param array $templates Pairs of key-value where: key - template's index, value - template's content
-     * @return Templates
      */
     public static function fromArray(array $templates): Templates
     {
@@ -62,9 +60,6 @@ class Templates extends BaseCollection
         return $result;
     }
 
-    /**
-     * {@inheritdoc}
-     */
     protected function isValidType($element): bool
     {
         return $element instanceof Template;

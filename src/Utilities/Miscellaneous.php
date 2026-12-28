@@ -8,10 +8,8 @@
 
 namespace Meritoo\Common\Utilities;
 
-use Gedmo\Sluggable\Util\Urlizer;
 use Meritoo\Common\Exception\Regex\IncorrectColorHexLengthException;
 use Meritoo\Common\Exception\Regex\InvalidColorHexValueException;
-use Transliterator;
 
 /**
  * Miscellaneous methods (only static functions)
@@ -34,7 +32,6 @@ class Miscellaneous
      * @param string $separator              (optional) Separator that is placed between lines. Default: "<br>".
      * @param string $encoding               (optional) Character encoding. Used by mb_substr(). Default: "UTF-8".
      * @param int    $proportionalAberration (optional) Proportional aberration for chars (percent value). Default: 20.
-     * @return string
      */
     public static function breakLongText(
         string $text,
@@ -52,7 +49,7 @@ class Miscellaneous
              * on string that contains only special characters the string is divided
              * incorrectly, e.g. "<<<<<" -> "&lt;&lt;&lt;&lt;&<br />lt;".
              */
-            //$text = htmlspecialchars_decode($text);
+            // $text = htmlspecialchars_decode($text);
             $text = html_entity_decode($text, ENT_QUOTES);
 
             $effect = '';
@@ -98,7 +95,7 @@ class Miscellaneous
                  */
 
                 $effect .= htmlspecialchars($charsOneLine);
-                //$effect .= $charsOneLine;
+                // $effect .= $charsOneLine;
 
                 $currentPosition += $perLine;
                 $oneLineContainsSpace = Regex::contains($charsOneLine, ' ');
@@ -127,7 +124,6 @@ class Miscellaneous
      * Converts checkbox value to boolean
      *
      * @param string $checkboxValue Checkbox value
-     * @return bool
      */
     public static function checkboxValue2Boolean(string $checkboxValue): bool
     {
@@ -145,7 +141,6 @@ class Miscellaneous
      * Converts checkbox value to integer
      *
      * @param string $checkboxValue Checkbox value
-     * @return int
      */
     public static function checkboxValue2Integer(string $checkboxValue): int
     {
@@ -156,8 +151,6 @@ class Miscellaneous
      * Returns given paths concatenated into one string
      *
      * @param string ...$paths Paths to concatenate
-     *
-     * @return string
      */
     public static function concatenatePaths(string ...$paths): string
     {
@@ -220,7 +213,6 @@ class Miscellaneous
      * @param mixed $number Number for whom the "0" characters should be inserted
      * @param int   $length Wanted length of final number
      * @param bool  $before (optional) If false, 0 characters will be inserted after given number
-     * @return string
      */
     public static function fillMissingZeros($number, int $length, bool $before = true): string
     {
@@ -241,7 +233,7 @@ class Miscellaneous
 
         for ($i = ($length - $textLength); 0 < $i; --$i) {
             if ($before) {
-                $text = '0'.$text;
+                $text = '0' . $text;
 
                 continue;
             }
@@ -257,7 +249,6 @@ class Miscellaneous
      *
      * @param string $string    The string to convert e.g. this-is-eXamplE (return: thisIsExample)
      * @param string $separator (optional) Separator used to find parts of the string, e.g. '-' or ','
-     * @return string
      */
     public static function getCamelCase(string $string, string $separator = ' '): string
     {
@@ -287,9 +278,8 @@ class Miscellaneous
      * @param string   $directoryPath Path of directory who content should be returned
      * @param bool     $recursive     (optional) If is set to true, subdirectories are also searched for content.
      *                                Otherwise - only content of given directory is returned.
-     * @param int|null $maxFilesCount (optional) Maximum files that will be returned. If it's null, all files are
+     * @param null|int $maxFilesCount (optional) Maximum files that will be returned. If it's null, all files are
      *                                returned.
-     * @return null|array
      */
     public static function getDirectoryContent(
         string $directoryPath,
@@ -340,8 +330,8 @@ class Miscellaneous
                         continue;
                     }
 
-                    if ($recursive && is_dir($directoryPath.$fileName)) {
-                        $content = self::getDirectoryContent($directoryPath.$fileName, true, $maxFilesCount - $count);
+                    if ($recursive && is_dir($directoryPath . $fileName)) {
+                        $content = self::getDirectoryContent($directoryPath . $fileName, true, $maxFilesCount - $count);
                     }
 
                     if (null !== $content) {
@@ -373,7 +363,6 @@ class Miscellaneous
      *
      * @param string $fileName    File name
      * @param bool   $asLowerCase (optional) if true extension is returned as lowercase string
-     * @return string
      */
     public static function getFileExtension(string $fileName, bool $asLowerCase = false): string
     {
@@ -395,7 +384,6 @@ class Miscellaneous
      * Returns file name from given path
      *
      * @param string $path A path that contains file name
-     * @return string
      */
     public static function getFileNameFromPath(string $path): string
     {
@@ -413,7 +401,6 @@ class Miscellaneous
      * Returns file name without extension
      *
      * @param string $fileName The file name
-     * @return string
      */
     public static function getFileNameWithoutExtension(string $fileName): string
     {
@@ -430,7 +417,6 @@ class Miscellaneous
      * Returns size (of file or directory) in human-readable format
      *
      * @param int $sizeInBytes The size in bytes
-     * @return string
      */
     public static function getHumanReadableSize(int $sizeInBytes): string
     {
@@ -454,7 +440,6 @@ class Miscellaneous
      * Returns inverted value of color for given color
      *
      * @param string $color Hexadecimal value of color to invert (with or without hash), e.g. "dd244c" or "#22a5fe"
-     * @return string
      *
      * @throws IncorrectColorHexLengthException
      * @throws InvalidColorHexValueException
@@ -496,7 +481,6 @@ class Miscellaneous
      *
      * @param string $string    The string to check
      * @param string $separator The separator which divides elements of string
-     * @return null|string
      */
     public static function getLastElementOfString(string $string, string $separator): ?string
     {
@@ -515,7 +499,6 @@ class Miscellaneous
      * @param string $fileName The file name
      * @param string $prefix   File name prefix
      * @param string $suffix   File name suffix
-     * @return string
      */
     public static function getNewFileName(string $fileName, string $prefix, string $suffix): string
     {
@@ -533,8 +516,6 @@ class Miscellaneous
 
     /**
      * Returns operating system name PHP is running on
-     *
-     * @return string
      */
     public static function getOperatingSystemNameServer(): string
     {
@@ -548,8 +529,6 @@ class Miscellaneous
     /**
      * Returns project's root path.
      * Looks for directory that contains composer.json.
-     *
-     * @return string
      */
     public static function getProjectRootPath(): string
     {
@@ -627,7 +606,6 @@ class Miscellaneous
      *
      * @param string $string    The string to check
      * @param string $separator The separator which divides elements of string
-     * @return array
      */
     public static function getStringElements(string $string, string $separator): array
     {
@@ -652,7 +630,6 @@ class Miscellaneous
      *
      * @param string $string    The string to check
      * @param string $separator The separator which divides elements of string
-     * @return string
      */
     public static function getStringWithoutLastElement(string $string, string $separator): string
     {
@@ -669,7 +646,6 @@ class Miscellaneous
      * If it's an object, full class name is returned.
      *
      * @param mixed $variable Variable who type should be returned
-     * @return string
      */
     public static function getType($variable): string
     {
@@ -684,9 +660,8 @@ class Miscellaneous
      * Returns unique name for file based on given original name
      *
      * @param string   $originalFileName Original name of the file
-     * @param int|null $objectId         (optional) Object ID, the ID of database's row. May be included into the
+     * @param null|int $objectId         (optional) Object ID, the ID of database's row. May be included into the
      *                                   generated / unique name.
-     * @return string
      */
     public static function getUniqueFileName(string $originalFileName, ?int $objectId = null): string
     {
@@ -699,7 +674,7 @@ class Miscellaneous
          * Attention.
          * The name without extension should be cleared to avoid incorrect name by replacing "." with "-".
          */
-        $withoutExtension = Urlizer::urlize($withoutExtension);
+        $withoutExtension = self::slugify($withoutExtension);
 
         // Now I have to complete the template used to build / generate unique name
         $template = '%s-%s.%s'; // [file's name]-[unique key].[file's extension]
@@ -708,7 +683,7 @@ class Miscellaneous
         $unique = self::getUniqueString(mt_rand());
 
         // Finally build and return the unique name
-        if ($objectId !== null) {
+        if (null !== $objectId) {
             $template = '%s-%s-%s.%s'; // [file's name]-[unique key]-[object ID].[file's extension]
 
             return sprintf($template, $withoutExtension, $unique, $objectId, $extension);
@@ -723,7 +698,6 @@ class Miscellaneous
      * @param string $prefix (optional) Prefix of the unique string. May be used while generating the unique
      *                       string simultaneously on several hosts at the same microsecond.
      * @param bool   $hashed (optional) If is set to true, the unique string is hashed additionally. Otherwise - not.
-     * @return string
      */
     public static function getUniqueString(string $prefix = '', bool $hashed = false): string
     {
@@ -769,7 +743,6 @@ class Miscellaneous
      *
      * @param string $fileName  The file name to verify
      * @param string $extension The extension to verify and include
-     * @return string
      */
     public static function includeFileExtension(string $fileName, string $extension): string
     {
@@ -792,7 +765,6 @@ class Miscellaneous
      * @param float|int $value Value to verify
      * @param float|int $left  Left utmost value of interval
      * @param float|int $right Right utmost value of interval
-     * @return bool
      */
     public static function isBetween($value, $left, $right): bool
     {
@@ -803,7 +775,6 @@ class Miscellaneous
      * Returns information if value is decimal
      *
      * @param mixed $value The value to check
-     * @return bool
      */
     public static function isDecimal($value): bool
     {
@@ -814,7 +785,6 @@ class Miscellaneous
      * Returns information if given path it's a file's path, if the path contains file name
      *
      * @param string $path The path to check
-     * @return bool
      */
     public static function isFilePath(string $path): bool
     {
@@ -827,7 +797,6 @@ class Miscellaneous
      * Returns information if given PHP module is compiled and loaded
      *
      * @param string $phpModuleName PHP module name
-     * @return bool
      */
     public static function isPhpModuleLoaded(string $phpModuleName): bool
     {
@@ -840,7 +809,7 @@ class Miscellaneous
      * Make a string's first character lowercase
      *
      * @param string    $text          The text to get first character lowercase
-     * @param bool|null $restLowercase (optional) Information that to do with rest of given string
+     * @param null|bool $restLowercase (optional) Information that to do with rest of given string
      * @return string
      *
      * Values of the $restLowercase argument:
@@ -870,7 +839,6 @@ class Miscellaneous
      *
      * @param mixed $value         The value to quote
      * @param bool  $useApostrophe (optional) If is set to true, apostrophes are used. Otherwise - quotation marks.
-     * @return string
      */
     public static function quoteValue($value, bool $useApostrophe = true): string
     {
@@ -894,7 +862,6 @@ class Miscellaneous
      * @param string $directoryPath Directory path
      * @param bool   $contentOnly   (optional) If is set to true, only content of the directory is removed, not
      *                              directory itself. Otherwise - directory is removed too (default behaviour).
-     * @return null|bool
      */
     public static function removeDirectory(string $directoryPath, bool $contentOnly = false): ?bool
     {
@@ -919,7 +886,7 @@ class Miscellaneous
                 continue;
             }
 
-            if (!self::removeDirectory($directoryPath.DIRECTORY_SEPARATOR.$item)) {
+            if (!self::removeDirectory($directoryPath . DIRECTORY_SEPARATOR . $item)) {
                 return false;
             }
         }
@@ -938,7 +905,6 @@ class Miscellaneous
      * @param string $text      Text that may contain a directory's separator at the end
      * @param string $separator (optional) The directory's separator, e.g. "/". If is empty (not provided), system's
      *                          separator is used.
-     * @return string
      */
     public static function removeEndingDirectorySeparator(string $text, string $separator = ''): string
     {
@@ -961,7 +927,6 @@ class Miscellaneous
      * @param string $string The string which should be shortened
      * @param bool   $last   (optional) If is set to true, last element is removed (default behaviour). Otherwise -
      *                       first.
-     * @return null|string
      */
     public static function removeMarginalCharacter(string $string, bool $last = true): ?string
     {
@@ -982,7 +947,6 @@ class Miscellaneous
      * @param string $text      Text that may contain a directory's separator at the start / beginning
      * @param string $separator (optional) The directory's separator, e.g. "/". If is empty (not provided), separator
      *                          provided by operating system will be used.
-     * @return string
      */
     public static function removeStartingDirectorySeparator(string $text, string $separator = ''): string
     {
@@ -1005,7 +969,6 @@ class Miscellaneous
      * @param string $text      The string / text
      * @param int    $maxLength Maximum length of given string
      * @param string $suffix    (optional) The suffix to add at the end of string
-     * @return string
      */
     public static function substringToWord(string $text, int $maxLength, string $suffix = '...'): string
     {
@@ -1038,7 +1001,6 @@ class Miscellaneous
      *                                human-readable. Otherwise - as original.
      * @param string $replacementChar (optional) Replacement character for all non-latin characters and uppercase
      *                                letters, if 2nd argument is set to true
-     * @return string
      */
     public static function toLatin(string $string, bool $lowerCaseHuman = true, string $replacementChar = '-'): string
     {
@@ -1052,7 +1014,7 @@ class Miscellaneous
             return '';
         }
 
-        $converter = Transliterator::create('Latin-ASCII;');
+        $converter = \Transliterator::create('Latin-ASCII;');
 
         /*
          * Oops, cannot instantiate converter
@@ -1089,7 +1051,6 @@ class Miscellaneous
      * If the string is empty, contains only spaces, e.g. " ", nothing is done and the original string is returned.
      *
      * @param string $string The string to trim
-     * @return string
      */
     public static function trimSmart(string $string): string
     {
@@ -1106,7 +1067,7 @@ class Miscellaneous
      * Make a string's first character uppercase
      *
      * @param string    $text          The text to get uppercase
-     * @param bool|null $restLowercase (optional) Information that to do with rest of given string
+     * @param null|bool $restLowercase (optional) Information that to do with rest of given string
      * @return string
      *
      * Values of the $restLowercase argument:
@@ -1136,7 +1097,6 @@ class Miscellaneous
      *
      * @param mixed $value               Value to convert
      * @param int   $negativeReplacement (optional) Replacement for negative value
-     * @return int
      */
     public static function value2NonNegativeInteger($value, int $negativeReplacement = 0): int
     {
@@ -1147,5 +1107,17 @@ class Miscellaneous
         }
 
         return $effect;
+    }
+
+    /**
+     * Returns slug of given string: lowercase, ASCII letters and digits only, with words separated by "-"
+     *
+     * @param string $string String to convert
+     */
+    private static function slugify(string $string): string
+    {
+        $latin = (string) \Transliterator::create('Any-Latin; Latin-ASCII; Lower()')->transliterate($string);
+
+        return trim(preg_replace('/[^a-z0-9]+/', '-', $latin), '-');
     }
 }
