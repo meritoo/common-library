@@ -10,16 +10,13 @@ $finder = PhpCsFixer\Finder::create()
         'tests/Resources/var/',
     ]);
 
-return PhpCsFixer\Config::create()
+return (new PhpCsFixer\Config())
     ->setRules([
         '@Symfony' => true,
         '@PhpCsFixer' => true,
         '@PHP71Migration' => true,
         'array_syntax' => ['syntax' => 'short'],
-        'binary_operator_spaces' => [
-            'align_double_arrow' => true,
-        ],
-        'blank_line_before_return' => false,
+        'blank_line_before_statement' => false,
         'cast_spaces' => false,
         'concat_space' => [
             'spacing' => 'one',
