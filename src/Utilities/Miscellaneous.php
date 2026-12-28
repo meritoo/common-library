@@ -8,7 +8,6 @@
 
 namespace Meritoo\Common\Utilities;
 
-use Gedmo\Sluggable\Util\Urlizer;
 use Meritoo\Common\Exception\Regex\IncorrectColorHexLengthException;
 use Meritoo\Common\Exception\Regex\InvalidColorHexValueException;
 
@@ -675,7 +674,7 @@ class Miscellaneous
          * Attention.
          * The name without extension should be cleared to avoid incorrect name by replacing "." with "-".
          */
-        $withoutExtension = Urlizer::urlize($withoutExtension);
+        $withoutExtension = self::slugify($withoutExtension);
 
         // Now I have to complete the template used to build / generate unique name
         $template = '%s-%s.%s'; // [file's name]-[unique key].[file's extension]
@@ -1108,5 +1107,17 @@ class Miscellaneous
         }
 
         return $effect;
+    }
+
+    /**
+     * Returns slug of given string: lowercase, ASCII letters and digits only, with words separated by "-"
+     *
+     * @param string $string String to convert
+     */
+    private static function slugify(string $string): string
+    {
+        $latin = (string) \Transliterator::create('Any-Latin; Latin-ASCII; Lower()')->transliterate($string);
+
+        return trim(preg_replace('/[^a-z0-9]+/', '-', $latin), '-');
     }
 }

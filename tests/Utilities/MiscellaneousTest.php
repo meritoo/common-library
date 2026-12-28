@@ -205,6 +205,18 @@ class MiscellaneousTest extends BaseTestCase
         ];
     }
 
+    public function provideFileNameToSlugify(): iterable
+    {
+        yield 'Spaces and parentheses' => ['My File (1).jpg', 'my-file-1'];
+        yield 'Camel case' => ['CamelCase.jpg', 'camelcase'];
+        yield 'Underscore and dot' => ['a_b.c.jpg', 'a-b-c'];
+        yield 'Repeated and marginal special characters' => ['--100% & more!.jpg', '100-more'];
+        yield 'Apostrophe' => ["it's me.jpg", 'it-s-me'];
+        yield 'Polish characters' => ['Zażółć gęślą jaźń.jpg', 'zazolc-gesla-jazn'];
+        yield 'German characters' => ['Größe Übung.jpg', 'grosse-ubung'];
+        yield 'Cyrillic characters' => ['Привет мир.jpg', 'privet-mir'];
+    }
+
     /**
      * Provides names of files
      *
@@ -1333,6 +1345,15 @@ class MiscellaneousTest extends BaseTestCase
 
         self::assertTrue($isCorrect1);
         self::assertTrue($isCorrect2);
+    }
+
+    /**
+     * @dataProvider provideFileNameToSlugify
+     */
+    public function testGetUniqueFileNameUsingSlug(string $originalFileName, string $expectedSlug): void
+    {
+        $pattern = sprintf('|^%s-[a-z0-9.]+-123\.jpg$|', $expectedSlug);
+        self::assertMatchesRegularExpression($pattern, Miscellaneous::getUniqueFileName($originalFileName, 123));
     }
 
     public function testGetUniqueString()
