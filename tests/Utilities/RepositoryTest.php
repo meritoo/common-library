@@ -539,7 +539,7 @@ class RepositoryTest extends BaseTestCase
         yield [
             'first_name',
             'asc',
-            'qb.first_name asc',
+            'qb.first_name ASC',
         ];
 
         yield [
@@ -551,7 +551,7 @@ class RepositoryTest extends BaseTestCase
         yield [
             'first_name',
             'desc',
-            'qb.first_name desc',
+            'qb.first_name DESC',
         ];
 
         yield [

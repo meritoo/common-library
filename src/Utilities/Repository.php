@@ -35,7 +35,8 @@ class Repository
      *
      * @param EntityRepository $repository Repository of the entity
      * @param string           $property   (optional) Name of property used by the ORDER BY clause
-     * @param string           $direction  (optional) Direction used by the ORDER BY clause ("ASC" or "DESC")
+     * @param string           $direction  (optional) Direction used by the ORDER BY clause ("ASC" or "DESC",
+     *                                     case-insensitive). If empty, "ASC" is used.
      */
     public static function getEntityOrderedQueryBuilder(
         EntityRepository $repository,
@@ -48,6 +49,9 @@ class Repository
         if (empty($property)) {
             return $queryBuilder;
         }
+
+        // Doctrine ORM may reject an empty direction, so the default one should be used instead
+        $direction = strtoupper($direction ?: self::ORDER_BY_ASCENDING);
 
         return $queryBuilder->orderBy(sprintf('%s.%s', $alias, $property), $direction);
     }

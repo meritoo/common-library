@@ -15,6 +15,10 @@ Common and useful classes, methods, exceptions etc.
    | `it's me`     | `its-me`         | `it-s-me`      |
    | `Привет мир`  | (empty)          | `privet-mir`   |
 
+3. The `Meritoo\Common\Utilities\Repository::getEntityOrderedQueryBuilder()` method always passes uppercase direction to
+   Doctrine, and uses `ASC` if the direction is empty. Fixes the `Invalid sort direction` exception thrown by newer
+   versions of Doctrine ORM.
+
 # 1.3.2
 
 1. All the `*Type` classes, that extend `Meritoo\Common\Type\Base\BaseType` class, have been replaced by enumerations
