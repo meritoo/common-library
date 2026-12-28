@@ -10,8 +10,6 @@ declare(strict_types=1);
 
 namespace Meritoo\Common\Traits\ValueObject;
 
-use DateTime;
-
 /**
  * Methods and properties related to human
  *
@@ -23,9 +21,9 @@ trait HumanTrait
     protected string $firstName;
     protected string $lastName;
     protected ?string $email;
-    protected ?DateTime $birthDate;
+    protected ?\DateTime $birthDate;
 
-    public function __construct(string $firstName, string $lastName, ?string $email = null, ?DateTime $birthDate = null)
+    public function __construct(string $firstName, string $lastName, ?string $email = null, ?\DateTime $birthDate = null)
     {
         $this->firstName = $firstName;
         $this->lastName = $lastName;
@@ -46,7 +44,7 @@ trait HumanTrait
         return sprintf($template, $this->getFullName(), $email);
     }
 
-    public function getBirthDate(): ?DateTime
+    public function getBirthDate(): ?\DateTime
     {
         return $this->birthDate;
     }

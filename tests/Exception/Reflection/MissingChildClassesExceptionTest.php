@@ -10,11 +10,9 @@ declare(strict_types=1);
 
 namespace Meritoo\Test\Common\Exception\Reflection;
 
-use Generator;
 use Meritoo\Common\Enums\OopVisibility;
 use Meritoo\Common\Exception\Reflection\MissingChildClassesException;
 use Meritoo\Common\Test\Base\BaseTestCase;
-use stdClass;
 
 /**
  * Test case of an exception used while given class has no child classes
@@ -27,10 +25,10 @@ use stdClass;
  */
 class MissingChildClassesExceptionTest extends BaseTestCase
 {
-    public function provideParentClass(): ?Generator
+    public function provideParentClass(): ?\Generator
     {
         $template = 'The \'%s\' class requires one child class at least who will extend her (maybe is an abstract'
-            .' class), but the child classes are missing. Did you forget to extend this class?';
+            . ' class), but the child classes are missing. Did you forget to extend this class?';
 
         yield [
             MissingChildClassesException::class,
@@ -38,8 +36,8 @@ class MissingChildClassesExceptionTest extends BaseTestCase
         ];
 
         yield [
-            new stdClass(),
-            sprintf($template, stdClass::class),
+            new \stdClass(),
+            sprintf($template, \stdClass::class),
         ];
     }
 
@@ -54,6 +52,7 @@ class MissingChildClassesExceptionTest extends BaseTestCase
 
     /**
      * @dataProvider provideParentClass
+     * @param mixed $parentClass
      */
     public function testCreate($parentClass, string $expectedMessage): void
     {

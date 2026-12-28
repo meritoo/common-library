@@ -16,13 +16,12 @@ use Exception;
  * @author    Meritoo <github@meritoo.pl>
  * @copyright Meritoo <http://www.meritoo.pl>
  */
-class InvalidColorHexValueException extends Exception
+class InvalidColorHexValueException extends \Exception
 {
     /**
      * Creates exception
      *
      * @param string $color Invalid hexadecimal value of color
-     * @return InvalidColorHexValueException
      */
     public static function create(string $color): InvalidColorHexValueException
     {

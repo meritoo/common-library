@@ -11,14 +11,9 @@ declare(strict_types=1);
 namespace Meritoo\Common\Traits\Test\Base;
 
 use DateTime;
-use Generator;
 use Meritoo\Common\Enums\OopVisibility;
 use Meritoo\Common\Exception\Reflection\ClassWithoutConstructorException;
 use Meritoo\Common\Utilities\Miscellaneous;
-use ReflectionClass;
-use ReflectionMethod;
-use RuntimeException;
-use stdClass;
 
 /**
  * Trait for the base test case
@@ -30,17 +25,13 @@ trait BaseTestCaseTrait
 {
     /**
      * Path of directory with data used by test cases
-     *
-     * @var string
      */
     private static string $testsDataDirPath = 'data/tests';
 
     /**
      * Provides boolean value
-     *
-     * @return Generator
      */
-    public function provideBooleanValue(): ?Generator
+    public function provideBooleanValue(): ?\Generator
     {
         yield [false];
         yield [true];
@@ -48,23 +39,19 @@ trait BaseTestCaseTrait
 
     /**
      * Provides instance of DateTime class
-     *
-     * @return Generator
      */
-    public function provideDateTimeInstance(): ?Generator
+    public function provideDateTimeInstance(): ?\Generator
     {
-        yield [new DateTime()];
-        yield [new DateTime('yesterday')];
-        yield [new DateTime('now')];
-        yield [new DateTime('tomorrow')];
+        yield [new \DateTime()];
+        yield [new \DateTime('yesterday')];
+        yield [new \DateTime('now')];
+        yield [new \DateTime('tomorrow')];
     }
 
     /**
      * Provides relative / compound format of DateTime
-     *
-     * @return Generator
      */
-    public function provideDateTimeRelativeFormat(): ?Generator
+    public function provideDateTimeRelativeFormat(): ?\Generator
     {
         yield ['now'];
         yield ['yesterday'];
@@ -81,10 +68,8 @@ trait BaseTestCaseTrait
 
     /**
      * Provides an empty scalar value
-     *
-     * @return Generator
      */
-    public function provideEmptyScalarValue(): ?Generator
+    public function provideEmptyScalarValue(): ?\Generator
     {
         yield [''];
         yield ['   '];
@@ -95,10 +80,8 @@ trait BaseTestCaseTrait
 
     /**
      * Provides an empty value
-     *
-     * @return Generator
      */
-    public function provideEmptyValue(): ?Generator
+    public function provideEmptyValue(): ?\Generator
     {
         yield [''];
         yield ['   '];
@@ -111,22 +94,18 @@ trait BaseTestCaseTrait
 
     /**
      * Provides non scalar value, e.g. [] or null
-     *
-     * @return Generator
      */
-    public function provideNonScalarValue(): ?Generator
+    public function provideNonScalarValue(): ?\Generator
     {
         yield [[]];
         yield [null];
-        yield [new stdClass()];
+        yield [new \stdClass()];
     }
 
     /**
      * Provides path of not existing file, e.g. "lorem/ipsum.jpg"
-     *
-     * @return Generator
      */
-    public function provideNotExistingFilePath(): ?Generator
+    public function provideNotExistingFilePath(): ?\Generator
     {
         yield ['lets-test.doc'];
         yield ['lorem/ipsum.jpg'];
@@ -150,7 +129,7 @@ trait BaseTestCaseTrait
         int $argumentsCount = 0,
         int $requiredArgumentsCount = 0
     ): void {
-        $reflection = new ReflectionClass($className);
+        $reflection = new \ReflectionClass($className);
         $method = $reflection->getConstructor();
 
         if (null === $method) {
@@ -168,7 +147,7 @@ trait BaseTestCaseTrait
      */
     protected static function assertHasNoConstructor(string $className): void
     {
-        $reflection = new ReflectionClass($className);
+        $reflection = new \ReflectionClass($className);
         $constructor = $reflection->getConstructor();
 
         static::assertNull($constructor);
@@ -177,14 +156,14 @@ trait BaseTestCaseTrait
     /**
      * Verifies count of method's arguments
      *
-     * @param ReflectionMethod $method         Name of method or just the method to verify
+     * @param \ReflectionMethod $method         Name of method or just the method to verify
      * @param int              $argumentsCount (optional) Expected count/amount of arguments of the verified method
      * @param int              $requiredCount  (optional) Expected count/amount of required arguments of the verified
      *                                         method
-     * @throws RuntimeException
+     * @throws \RuntimeException
      */
     protected static function assertMethodArgumentsCount(
-        ReflectionMethod $method,
+        \ReflectionMethod $method,
         int $argumentsCount = 0,
         int $requiredCount = 0
     ): void {
@@ -195,10 +174,10 @@ trait BaseTestCaseTrait
     /**
      * Verifies visibility of method
      *
-     * @param ReflectionMethod $method Name of method or just the method to verify
+     * @param \ReflectionMethod $method Name of method or just the method to verify
      * @param OopVisibility $visibilityType Expected visibility of verified method
      */
-    protected static function assertMethodVisibility(ReflectionMethod $method, OopVisibility $visibilityType): void
+    protected static function assertMethodVisibility(\ReflectionMethod $method, OopVisibility $visibilityType): void
     {
         switch ($visibilityType) {
             case OopVisibility::Public:
@@ -222,7 +201,6 @@ trait BaseTestCaseTrait
      *
      * @param string $fileName      Name of file
      * @param string $directoryPath (optional) Path of directory containing the file
-     * @return string
      */
     protected function getFilePathForTesting(string $fileName, string $directoryPath = ''): string
     {

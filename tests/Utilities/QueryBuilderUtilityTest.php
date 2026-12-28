@@ -14,10 +14,8 @@ use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Query\Expr;
 use Doctrine\ORM\Query\Parameter;
 use Doctrine\ORM\QueryBuilder;
-use Generator;
 use Meritoo\Common\Test\Base\BaseTestCase;
 use Meritoo\Common\Utilities\QueryBuilderUtility;
-use stdClass;
 
 /**
  * Test case of the useful methods for query builder (the Doctrine's QueryBuilder class)
@@ -35,7 +33,7 @@ class QueryBuilderUtilityTest extends BaseTestCase
     /**
      * Provides query builder and criteria used in WHERE clause
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideQueryBuilderAndCriteria()
     {
@@ -80,7 +78,7 @@ class QueryBuilderUtilityTest extends BaseTestCase
     /**
      * Provides query builder and parameters to add to given query builder
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideQueryBuilderAndParameters()
     {
@@ -132,7 +130,7 @@ class QueryBuilderUtilityTest extends BaseTestCase
     /**
      * Provides query builder, name of property and expected alias of given property
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideQueryBuilderAndPropertyAlias()
     {
@@ -195,7 +193,7 @@ class QueryBuilderUtilityTest extends BaseTestCase
     /**
      * Provides query builder to retrieve root alias and expected root alias
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideQueryBuilderAndRootAlias()
     {
@@ -256,7 +254,7 @@ class QueryBuilderUtilityTest extends BaseTestCase
         $entities1 = [];
 
         $entities2 = [
-            new stdClass(),
+            new \stdClass(),
         ];
 
         static::assertFalse(QueryBuilderUtility::deleteEntities($entityManager, $entities1));
@@ -280,7 +278,7 @@ class QueryBuilderUtilityTest extends BaseTestCase
         $entities1 = [];
 
         $entities2 = [
-            new stdClass(),
+            new \stdClass(),
         ];
 
         static::assertFalse(QueryBuilderUtility::deleteEntities($entityManager, $entities1, false));

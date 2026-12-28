@@ -15,11 +15,6 @@ use Meritoo\Common\Exception\Reflection\CannotResolveClassNameException;
 use Meritoo\Common\Exception\Reflection\MissingChildClassesException;
 use Meritoo\Common\Exception\Reflection\NotExistingPropertyException;
 use Meritoo\Common\Exception\Reflection\TooManyChildClassesException;
-use ReflectionClass;
-use ReflectionException;
-use ReflectionMethod;
-use ReflectionObject;
-use ReflectionProperty;
 
 /**
  * Useful reflection methods
@@ -35,7 +30,6 @@ class Reflection
      *
      * @param array|object|string $class Class who is a child classes should be returned. An array of objects, strings,
      *                                   object or string.
-     * @return null|array
      * @throws CannotResolveClassNameException
      */
     public static function getChildClasses($class): ?array
@@ -88,8 +82,6 @@ class Reflection
      * @param object|string $source Instance of a class or namespace of the class
      * @param bool $withoutNamespace (optional) If is set to true, namespace is omitted. Otherwise - Fully Qualified
      * Class Name (FQCN) is returned.
-     *
-     * @return null|string
      */
     public static function getClassName(object|string $source, bool $withoutNamespace = false): ?string
     {
@@ -120,8 +112,6 @@ class Reflection
      * Returns namespace of class for given source
      *
      * @param array|object|string $source An array of objects, namespaces, object or namespace
-     *
-     * @return string
      */
     public static function getClassNamespace($source): string
     {
@@ -145,12 +135,12 @@ class Reflection
      *
      * @param object|string $class    The object or name of object's class
      * @param string        $constant Name of the constant that contains a value
+     * @throws \ReflectionException
      * @return mixed
-     * @throws ReflectionException
      */
     public static function getConstantValue($class, string $constant)
     {
-        $reflection = new ReflectionClass($class);
+        $reflection = new \ReflectionClass($class);
 
         if (self::hasConstant($class, $constant)) {
             return $reflection->getConstant($constant);
@@ -163,12 +153,11 @@ class Reflection
      * Returns constants of given class / object
      *
      * @param object|string $class The object or name of object's class
-     * @return array
-     * @throws ReflectionException
+     * @throws \ReflectionException
      */
     public static function getConstants($class): array
     {
-        return (new ReflectionClass($class))->getConstants();
+        return (new \ReflectionClass($class))->getConstants();
     }
 
     /**
@@ -176,8 +165,7 @@ class Reflection
      * Constants whose values are integers are considered only.
      *
      * @param object|string $class The object or name of object's class
-     * @return null|int
-     * @throws ReflectionException
+     * @throws \ReflectionException
      */
     public static function getMaxNumberConstant($class): ?int
     {
@@ -204,21 +192,20 @@ class Reflection
      * @param object|string $class              The object or name of object's class
      * @param bool          $withoutInheritance (optional) If is set to true, only methods for given class are returned.
      *                                          Otherwise - all methods, with inherited methods too.
-     * @return array
-     * @throws ReflectionException
+     * @throws \ReflectionException
      */
     public static function getMethods($class, bool $withoutInheritance = false): array
     {
         $effect = [];
 
-        $reflection = new ReflectionClass($class);
+        $reflection = new \ReflectionClass($class);
         $methods = $reflection->getMethods();
 
         if (!empty($methods)) {
             $className = self::getClassName($class);
 
             foreach ($methods as $method) {
-                if ($method instanceof ReflectionMethod) {
+                if ($method instanceof \ReflectionMethod) {
                     if ($withoutInheritance && $className !== $method->class) {
                         continue;
                     }
@@ -237,8 +224,7 @@ class Reflection
      *
      * @param array|object|string $parentClass Class who is a child class should be returned. An array of objects,
      *                                         namespaces, object or namespace.
-     * @return string
-     * @throws TooManyChildClassesException|MissingChildClassesException|CannotResolveClassNameException
+     * @throws CannotResolveClassNameException|MissingChildClassesException|TooManyChildClassesException
      */
     public static function getOneChildClass($parentClass): string
     {
@@ -267,14 +253,14 @@ class Reflection
      * Returns a parent class or false if there is no parent class
      *
      * @param array|object|string $source An array of objects, namespaces, object or namespace
-     * @return false|ReflectionClass
-     * @throws ReflectionException
+     * @throws \ReflectionException
+     * @return false|\ReflectionClass
      */
     public static function getParentClass($source)
     {
         $className = self::getClassName($source);
 
-        return (new ReflectionClass($className))->getParentClass();
+        return (new \ReflectionClass($className))->getParentClass();
     }
 
     /**
@@ -282,13 +268,12 @@ class Reflection
      * If given class does not extend another, returns null.
      *
      * @param array|object|string $class An array of objects, namespaces, object or namespace
-     * @return null|string
-     * @throws ReflectionException
+     * @throws \ReflectionException
      */
     public static function getParentClassName($class): ?string
     {
         $className = self::getClassName($class);
-        $reflection = new ReflectionClass($className);
+        $reflection = new \ReflectionClass($className);
         $parentClass = $reflection->getParentClass();
 
         if (null === $parentClass || false === $parentClass) {
@@ -302,23 +287,22 @@ class Reflection
      * Returns given object properties
      *
      * @param array|object|string $source         An array of objects, namespaces, object or namespace
-     * @param int|null            $filter         (optional) Filter of properties. Uses \ReflectionProperty class
+     * @param null|int            $filter         (optional) Filter of properties. Uses \ReflectionProperty class
      *                                            constants. By default, all properties are returned.
      * @param bool                $includeParents (optional) If is set to true, properties of parent classes are
      *                                            included (recursively). Otherwise - not.
-     * @return array
-     * @throws ReflectionException
+     * @throws \ReflectionException
      */
-    public static function getProperties($source, int $filter = null, bool $includeParents = false): array
+    public static function getProperties($source, ?int $filter = null, bool $includeParents = false): array
     {
         $className = self::getClassName($source);
-        $reflection = new ReflectionClass($className);
+        $reflection = new \ReflectionClass($className);
 
         if (null === $filter) {
-            $filter = ReflectionProperty::IS_PRIVATE
-                + ReflectionProperty::IS_PROTECTED
-                + ReflectionProperty::IS_PUBLIC
-                + ReflectionProperty::IS_STATIC;
+            $filter = \ReflectionProperty::IS_PRIVATE
+                + \ReflectionProperty::IS_PROTECTED
+                + \ReflectionProperty::IS_PUBLIC
+                + \ReflectionProperty::IS_STATIC;
         }
 
         $properties = $reflection->getProperties($filter);
@@ -341,12 +325,11 @@ class Reflection
      *
      * @param array|object|string $class    An array of objects, namespaces, object or namespace
      * @param string              $property Name of the property
-     * @param int|null            $filter   (optional) Filter of properties. Uses \ReflectionProperty class constants.
+     * @param null|int            $filter   (optional) Filter of properties. Uses \ReflectionProperty class constants.
      *                                      By default, all properties are allowed / processed.
-     * @return null|ReflectionProperty
-     * @throws ReflectionException
+     * @throws \ReflectionException
      */
-    public static function getProperty($class, string $property, int $filter = null): ?ReflectionProperty
+    public static function getProperty($class, string $property, ?int $filter = null): ?\ReflectionProperty
     {
         $className = self::getClassName($class);
         $properties = self::getProperties($className, $filter);
@@ -370,8 +353,8 @@ class Reflection
      *                         dot-separated, e.g. "invoice.user.email".
      * @param bool   $force    (optional) If is set to true, try to retrieve value even if the object doesn't have
      *                         property. Otherwise - not.
+     * @throws \ReflectionException
      * @return mixed
-     * @throws ReflectionException
      */
     public static function getPropertyValue($source, string $property, bool $force = false)
     {
@@ -415,8 +398,7 @@ class Reflection
      * @param string                           $property Name of the property that contains a value
      * @param bool                             $force    (optional) If is set to true, try to retrieve value even if
      *                                                   the object does not have property. Otherwise - not.
-     * @return array
-     * @throws ReflectionException
+     * @throws \ReflectionException
      */
     public static function getPropertyValues($objects, string $property, bool $force = false): array
     {
@@ -451,12 +433,11 @@ class Reflection
      *
      * @param object|string $class    The object or name of object's class
      * @param string        $constant Name of the constant to find
-     * @return bool
-     * @throws ReflectionException
+     * @throws \ReflectionException
      */
     public static function hasConstant($class, string $constant): bool
     {
-        return (new ReflectionClass($class))->hasConstant($constant);
+        return (new \ReflectionClass($class))->hasConstant($constant);
     }
 
     /**
@@ -464,12 +445,11 @@ class Reflection
      *
      * @param object|string $class  The object or name of object's class
      * @param string        $method Name of the method to find
-     * @return bool
-     * @throws ReflectionException
+     * @throws \ReflectionException
      */
     public static function hasMethod($class, string $method): bool
     {
-        return (new ReflectionClass($class))->hasMethod($method);
+        return (new \ReflectionClass($class))->hasMethod($method);
     }
 
     /**
@@ -477,12 +457,11 @@ class Reflection
      *
      * @param object|string $class    The object or name of object's class
      * @param string        $property Name of the property to find
-     * @return bool
-     * @throws ReflectionException
+     * @throws \ReflectionException
      */
     public static function hasProperty($class, string $property): bool
     {
-        return (new ReflectionClass($class))->hasProperty($property);
+        return (new \ReflectionClass($class))->hasProperty($property);
     }
 
     /**
@@ -490,7 +469,6 @@ class Reflection
      *
      * @param array|object|string $childClass  The child class. An array of objects, namespaces, object or namespace.
      * @param array|object|string $parentClass The parent class. An array of objects, namespaces, object or namespace.
-     * @return bool
      */
     public static function isChildOfClass($childClass, $parentClass): bool
     {
@@ -511,7 +489,6 @@ class Reflection
      *
      * @param array|object|string $source    An array of objects, namespaces, object or namespace
      * @param string              $interface The interface that should be implemented
-     * @return bool
      */
     public static function isInterfaceImplemented($source, string $interface): bool
     {
@@ -526,7 +503,7 @@ class Reflection
      *
      * @param mixed $object           Object that should contain given property
      * @param array $propertiesValues Key-value pairs, where key - name of the property, value - value of the property
-     * @throws NotExistingPropertyException|ReflectionException
+     * @throws NotExistingPropertyException|\ReflectionException
      */
     public static function setPropertiesValues($object, array $propertiesValues): void
     {
@@ -550,7 +527,7 @@ class Reflection
      * @param string $property Name of the property
      * @param mixed  $value    Value of the property
      *
-     * @throws NotExistingPropertyException|ReflectionException
+     * @throws NotExistingPropertyException|\ReflectionException
      */
     public static function setPropertyValue($object, string $property, $value): void
     {
@@ -581,9 +558,8 @@ class Reflection
      * @param string $trait Trait which needs to be verified
      * @param bool $verifyParents (optional) If is set to true, parent classes are verified too. Otherwise - not.
      *
-     * @return null|bool
      * @throws CannotResolveClassNameException
-     * @throws ReflectionException
+     * @throws \ReflectionException
      */
     public static function usesTrait(object|string $class, string $trait, bool $verifyParents = false): ?bool
     {
@@ -600,7 +576,7 @@ class Reflection
             throw CannotResolveClassNameException::create('', false);
         }
 
-        $reflection = new ReflectionClass($className);
+        $reflection = new \ReflectionClass($className);
         $traits = $reflection->getTraitNames();
         $uses = in_array($traitName, $traits, true);
 
@@ -624,15 +600,14 @@ class Reflection
      *
      * @param mixed  $source   Object that should contain given property
      * @param string $property Name of the property that contains a value
-     * @return array
-     * @throws ReflectionException
+     * @throws \ReflectionException
      */
     private static function getPropertyValueByGetter($source, string $property): array
     {
         $value = null;
         $valueFound = false;
 
-        $reflectionObject = new ReflectionObject($source);
+        $reflectionObject = new \ReflectionObject($source);
         $inflector = InflectorFactory::create()->build();
         $property = $inflector->classify($property);
 
@@ -646,7 +621,7 @@ class Reflection
             $getter = sprintf('%s%s', $prefix, $property);
 
             if ($reflectionObject->hasMethod($getter)) {
-                $method = new ReflectionMethod($source, $getter);
+                $method = new \ReflectionMethod($source, $getter);
 
                 /*
                  * Getter is not accessible publicly?
@@ -676,8 +651,7 @@ class Reflection
      *
      * @param mixed  $source   Object that should contain given property
      * @param string $property Name of the property that contains a value
-     * @return array
-     * @throws ReflectionException
+     * @throws \ReflectionException
      */
     private static function getPropertyValueByParentClasses($source, string $property): array
     {
@@ -718,8 +692,8 @@ class Reflection
      * @param string $property Dot-separated properties, e.g. "invoice.user.email"
      * @param bool   $force    (optional) If is set to true, try to retrieve value even if the object doesn't have
      *                         property. Otherwise - not.
+     * @throws \ReflectionException
      * @return mixed
-     * @throws ReflectionException
      */
     private static function getPropertyValueByPropertiesChain($source, string $property, bool $force)
     {
@@ -761,13 +735,12 @@ class Reflection
      *
      * @param mixed                   $object             Object that should contain given property
      * @param string                  $property           Name of the property that contains a value
-     * @param null|ReflectionProperty $reflectionProperty (optional) Property represented by reflection
-     * @return array
+     * @param null|\ReflectionProperty $reflectionProperty (optional) Property represented by reflection
      */
     private static function getPropertyValueByReflectionProperty(
         $object,
         string $property,
-        ?ReflectionProperty $reflectionProperty = null
+        ?\ReflectionProperty $reflectionProperty = null
     ): array {
         $value = null;
         $valueFound = false;
@@ -775,12 +748,12 @@ class Reflection
 
         try {
             if (null === $reflectionProperty) {
-                $reflectionProperty = new ReflectionProperty($className, $property);
+                $reflectionProperty = new \ReflectionProperty($className, $property);
             }
 
             $value = $reflectionProperty->getValue($object);
             $valueFound = true;
-        } catch (ReflectionException $exception) {
+        } catch (\ReflectionException $exception) {
         }
 
         if (null !== $reflectionProperty) {
@@ -802,11 +775,10 @@ class Reflection
      * Returns the real class name of a class name that could be a proxy
      *
      * @param string $class Class to verify
-     * @return string
      */
     private static function getRealClass(string $class): string
     {
-        if (false === $pos = strrpos($class, '\\'.Proxy::MARKER.'\\')) {
+        if (false === $pos = strrpos($class, '\\' . Proxy::MARKER . '\\')) {
             return $class;
         }
 

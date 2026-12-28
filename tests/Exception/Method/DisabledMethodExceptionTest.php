@@ -10,7 +10,6 @@ declare(strict_types=1);
 
 namespace Meritoo\Test\Common\Exception\Method;
 
-use Generator;
 use Meritoo\Common\Enums\OopVisibility;
 use Meritoo\Common\Exception\Method\DisabledMethodException;
 use Meritoo\Common\Test\Base\BaseTestCase;
@@ -29,12 +28,12 @@ class DisabledMethodExceptionTest extends BaseTestCase
     /**
      * Provides name of the disabled method, name of the alternative method and expected exception's message
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideMethodsNames()
     {
         $templateShort = 'Method %s() cannot be called, because is disabled.';
-        $templateLong = $templateShort.' Use %s() instead.';
+        $templateLong = $templateShort . ' Use %s() instead.';
 
         yield [
             'FooBar::loremIpsum',

@@ -8,7 +8,6 @@
 
 namespace Meritoo\Test\Common\Utilities;
 
-use Generator;
 use Meritoo\Common\Test\Base\BaseTestCase;
 use Meritoo\Common\Utilities\MimeTypes;
 
@@ -26,7 +25,7 @@ class MimeTypesTest extends BaseTestCase
     /**
      * Provides real file path to get information if the file is an image
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideExistingFilePathToCheckIsImagePath()
     {
@@ -44,7 +43,7 @@ class MimeTypesTest extends BaseTestCase
     /**
      * Provides real file path to get mime type
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideFilePathToGetMimeTypeOfRealFile()
     {
@@ -62,7 +61,7 @@ class MimeTypesTest extends BaseTestCase
     /**
      * Provides mime type of image
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideImageMimeType()
     {
@@ -77,7 +76,7 @@ class MimeTypesTest extends BaseTestCase
     /**
      * Provides existing mime type used to get multiple, more than one extension
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideMimeTypeToGetMultipleExtension()
     {
@@ -144,7 +143,7 @@ class MimeTypesTest extends BaseTestCase
     /**
      * Provides existing mime type used to get single, one extension
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideMimeTypeToGetSingleExtension()
     {
@@ -167,7 +166,7 @@ class MimeTypesTest extends BaseTestCase
     /**
      * Provides mime types used to get extensions
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideMimesTypesToGetExtensions()
     {
@@ -213,7 +212,7 @@ class MimeTypesTest extends BaseTestCase
     /**
      * Provides mime types used to get extensions as upper case
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideMimesTypesToGetExtensionsUpperCase()
     {
@@ -258,7 +257,7 @@ class MimeTypesTest extends BaseTestCase
     /**
      * Provides mime type of non-image
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideNonImageMimeType()
     {
@@ -271,7 +270,7 @@ class MimeTypesTest extends BaseTestCase
     /**
      * Provides not existing mime type
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideNotExistingMimeType()
     {
@@ -283,7 +282,7 @@ class MimeTypesTest extends BaseTestCase
     /**
      * Provides not existing mime types
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideNotExistingMimeTypes()
     {

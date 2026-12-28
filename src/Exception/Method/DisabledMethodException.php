@@ -16,14 +16,13 @@ use Exception;
  * @author    Meritoo <github@meritoo.pl>
  * @copyright Meritoo <http://www.meritoo.pl>
  */
-class DisabledMethodException extends Exception
+class DisabledMethodException extends \Exception
 {
     /**
      * Creates exception
      *
      * @param string $disabledMethod    Name of the disabled method
      * @param string $alternativeMethod (optional) Name of the alternative method
-     * @return DisabledMethodException
      */
     public static function create(string $disabledMethod, string $alternativeMethod = ''): DisabledMethodException
     {

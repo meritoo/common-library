@@ -8,7 +8,6 @@
 
 namespace Meritoo\Test\Common\Utilities;
 
-use Generator;
 use Meritoo\Common\Test\Base\BaseTestCase;
 use Meritoo\Common\Utilities\Bootstrap4CssSelector;
 
@@ -26,7 +25,7 @@ class Bootstrap4CssSelectorTest extends BaseTestCase
     /**
      * Provides name of form and expected selector
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideFormNameAndSelector()
     {
@@ -49,7 +48,7 @@ class Bootstrap4CssSelectorTest extends BaseTestCase
     /**
      * Provides name of form, name of field and expected selector
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideFormNameFieldNameAndSelector()
     {
@@ -75,7 +74,7 @@ class Bootstrap4CssSelectorTest extends BaseTestCase
     /**
      * Provides name of form, index/position of the field-set and expected selector
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideFormNameFieldSetIndexAndSelector()
     {

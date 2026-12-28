@@ -10,7 +10,6 @@ namespace Meritoo\Common\Utilities;
 
 use Meritoo\Common\Exception\Regex\IncorrectColorHexLengthException;
 use Meritoo\Common\Exception\Regex\InvalidColorHexValueException;
-use Transliterator;
 
 /**
  * Useful methods related to regular expressions
@@ -22,44 +21,42 @@ class Regex
 {
     /**
      * Patterns used to validate / verify values
-     *
-     * @var array
      */
     private static array $patterns = [
         'email' => '/^'
-            .'[\w\-.]{2,}'          # username
-            .'@'                    # the "@" character
-            .'[\w\-]+\.[\w]{2,}+'   # domain
-            .'$/',
+            . '[\w\-.]{2,}'          // username
+            . '@'                    // the "@" character
+            . '[\w\-]+\.[\w]{2,}+'   // domain
+            . '$/',
 
         'phone' => '/^\+?[0-9 ]+$/',
         'camelCasePart' => '/([a-z]|[A-Z]){1}[a-z]*/',
         'urlProtocol' => '|^([a-z]+://)', // e.g. "http://"
 
-        'urlDomain' => '([\da-z.-]+)'   # website name, e.g. "youtube", "quora",
-            .'\.'                       # the "." character
-            .'([a-z.]{2,6})'            # domain name, e.g. "com", "net"
-            .'(/)?'                     # the "/" character after domain, e.g. "...com/"
-            .'([\w.\-]*)?'              # page name, e.g. "...com/about-us"
-            .'(\?)?'                    # optional "?" character, e.g. "...com/about-us?page=2"
-            .'([\w .\-/=&]*)'           # optional parameters after "?" character
-            .'/?'                       # optional "/" character at the end
-            .'$|i',
+        'urlDomain' => '([\da-z.-]+)'   // website name, e.g. "youtube", "quora",
+            . '\.'                       // the "." character
+            . '([a-z.]{2,6})'            // domain name, e.g. "com", "net"
+            . '(/)?'                     // the "/" character after domain, e.g. "...com/"
+            . '([\w.\-]*)?'              // page name, e.g. "...com/about-us"
+            . '(\?)?'                    // optional "?" character, e.g. "...com/about-us?page=2"
+            . '([\w .\-/=&]*)'           // optional parameters after "?" character
+            . '/?'                       // optional "/" character at the end
+            . '$|i',
 
         'letterOrDigit' => '/[a-zA-Z0-9]+/',
         'htmlEntity' => '/&[a-z0-9]+;/',
 
         'htmlAttribute' => '/'
-            .'([\w-]+)'     # name
-            .'='            # the "=" character
-            .'"([\w -]+)"'  # value
-            .'/',
+            . '([\w-]+)'     // name
+            . '='            // the "=" character
+            . '"([\w -]+)"'  // value
+            . '/',
 
         'fileName' => '/'
-            .'[\w.\- +=!@$&()?]+'   # name
-            .'\.'                   # the "." character
-            .'\w+'                  # extension
-            .'$/', // e.g. "this-1_2 3 & my! 4+file.jpg"
+            . '[\w.\- +=!@$&()?]+'   // name
+            . '\.'                   // the "." character
+            . '\w+'                  // extension
+            . '$/', // e.g. "this-1_2 3 & my! 4+file.jpg"
 
         'isQuoted' => '/^[\'"]{1}.+[\'"]{1}$/',
         'windowsBasedPath' => '/^[A-Z]{1}:\\\.*$/',
@@ -87,7 +84,6 @@ class Regex
      * Returns information if given html attributes are valid
      *
      * @param string $htmlAttributes The html attributes to verify
-     * @return bool
      */
     public static function areValidHtmlAttributes(string $htmlAttributes): bool
     {
@@ -105,7 +101,6 @@ class Regex
      * @param array $array The 2-dimensional array that should be filtered
      * @param string $arrayColumnKey Column name which value is verified by the filter
      * @param \Closure|string $filter A filter that might be regular expression (string) or anonymous function (closure)
-     * @return array
      */
     public static function arrayFilter(
         array $array,
@@ -151,7 +146,6 @@ class Regex
      * @param string $string              The string / text to convert
      * @param bool   $applyUpperCaseFirst (optional) If is set to true, first word / element from the converted
      *                                    string is uppercased. Otherwise - not.
-     * @return string
      */
     public static function camelCase2humanReadable(string $string, bool $applyUpperCaseFirst = false): string
     {
@@ -180,7 +174,6 @@ class Regex
      * @param string $string         The string / text to convert
      * @param string $separator      (optional) Separator used to concatenate parts of the string, e.g. '-' or '_'
      * @param bool   $applyLowercase (optional) If is set to true, returned string will be lowercased. Otherwise - not.
-     * @return string
      */
     public static function camelCase2simpleLowercase(
         string $string,
@@ -219,7 +212,6 @@ class Regex
      *
      * @param string $haystack The string to search in
      * @param string $needle   The string to be search for
-     * @return bool
      */
     public static function contains(string $haystack, string $needle): bool
     {
@@ -227,14 +219,13 @@ class Regex
             $needle = sprintf('%s%s', '\\', $needle);
         }
 
-        return (bool) preg_match('|.*'.$needle.'.*|', $haystack);
+        return (bool) preg_match('|.*' . $needle . '.*|', $haystack);
     }
 
     /**
      * Returns information if the string contains html entities
      *
      * @param string $string String to check
-     * @return bool
      */
     public static function containsEntities(string $string): bool
     {
@@ -260,9 +251,9 @@ class Regex
         }
 
         $id = 'Latin-ASCII; NFD; [:Nonspacing Mark:] Remove; NFC; [:Punctuation:] Remove; Lower();';
-        $transliterator = Transliterator::create($id);
+        $transliterator = \Transliterator::create($id);
 
-        if ($transliterator === null) {
+        if (null === $transliterator) {
             return false;
         }
 
@@ -277,7 +268,6 @@ class Regex
      *
      * @param string $string String to check
      * @param string $ending The ending of string, one or more characters
-     * @return bool
      */
     public static function endsWith(string $string, string $ending): bool
     {
@@ -285,7 +275,7 @@ class Regex
             $ending = sprintf('%s%s', '\\', $ending);
         }
 
-        return (bool) preg_match('|'.$ending.'$|', $string);
+        return (bool) preg_match('|' . $ending . '$|', $string);
     }
 
     /**
@@ -294,7 +284,6 @@ class Regex
      * @param string $text      String that may contain a directory's separator at the end
      * @param string $separator (optional) The directory's separator, e.g. "/". If is empty (not provided), system's
      *                          separator is used.
-     * @return bool
      */
     public static function endsWithDirectorySeparator(string $text, string $separator = ''): bool
     {
@@ -312,7 +301,6 @@ class Regex
      * @param array  $array         The array (scalar values only)
      * @param bool   $itsKeyPattern (optional) If is set to true, keys will be checked if they match pattern.
      *                              Otherwise - values will be checked (default behaviour).
-     * @return array
      */
     public static function getArrayValuesByPattern(string $pattern, array $array, bool $itsKeyPattern = false): array
     {
@@ -341,8 +329,6 @@ class Regex
 
     /**
      * Returns pattern used to validate / verify name of bundle
-     *
-     * @return string
      */
     public static function getBundleNamePattern(): string
     {
@@ -351,8 +337,6 @@ class Regex
 
     /**
      * Returns pattern used to validate / verify or get camel case parts of string
-     *
-     * @return string
      */
     public static function getCamelCasePartPattern(): string
     {
@@ -363,7 +347,6 @@ class Regex
      * Returns parts of given camel case string / text
      *
      * @param string $string The string / text to retrieve parts
-     * @return array
      */
     public static function getCamelCaseParts(string $string): array
     {
@@ -376,8 +359,6 @@ class Regex
 
     /**
      * Returns pattern used to validate / verify or get e-mail address
-     *
-     * @return string
      */
     public static function getEmailPattern(): string
     {
@@ -386,8 +367,6 @@ class Regex
 
     /**
      * Returns pattern used to validate / verify name of file
-     *
-     * @return string
      */
     public static function getFileNamePattern(): string
     {
@@ -396,8 +375,6 @@ class Regex
 
     /**
      * Returns pattern used to validate / verify html attribute
-     *
-     * @return string
      */
     public static function getHtmlAttributePattern(): string
     {
@@ -406,8 +383,6 @@ class Regex
 
     /**
      * Returns pattern used to validate / verify html entity
-     *
-     * @return string
      */
     public static function getHtmlEntityPattern(): string
     {
@@ -416,8 +391,6 @@ class Regex
 
     /**
      * Returns pattern used to validate / verify if value is quoted (by apostrophes or quotation marks)
-     *
-     * @return string
      */
     public static function getIsQuotedPattern(): string
     {
@@ -426,8 +399,6 @@ class Regex
 
     /**
      * Returns pattern used to validate / verify letter or digit
-     *
-     * @return string
      */
     public static function getLetterOrDigitPattern(): string
     {
@@ -436,8 +407,6 @@ class Regex
 
     /**
      * Returns pattern used to validate / verify if given value is money-related value
-     *
-     * @return string
      */
     public static function getMoneyPattern(): string
     {
@@ -446,8 +415,6 @@ class Regex
 
     /**
      * Returns pattern used to validate / verify or get phone number
-     *
-     * @return string
      */
     public static function getPhoneNumberPattern(): string
     {
@@ -458,7 +425,6 @@ class Regex
      * Returns pattern used to validate / verify size
      *
      * @param string $separator (optional) Separator used to split width and height. Default: " x ".
-     * @return string
      */
     public static function getSizePattern(string $separator = ' x '): string
     {
@@ -476,7 +442,7 @@ class Regex
 
         if (in_array($cleanSeparator, $escapeMe, true)) {
             // I have to escape special character of  regular expression that may be used as separator
-            $separator = str_replace($cleanSeparator, '\\'.$cleanSeparator, $separator);
+            $separator = str_replace($cleanSeparator, '\\' . $cleanSeparator, $separator);
         }
 
         return sprintf(self::$patterns['size'], $separator);
@@ -487,7 +453,6 @@ class Regex
      *
      * @param bool $requireProtocol (optional) If is set to true, the protocol is required to be passed in the url.
      *                              Otherwise - not.
-     * @return string
      */
     public static function getUrlPattern(bool $requireProtocol = false): string
     {
@@ -509,9 +474,9 @@ class Regex
      * @param string $color          Color to verify
      * @param bool   $throwException (optional) If is set to true, throws an exception if given color is invalid
      *                               (default behaviour). Otherwise - not.
-     * @return bool|string
      * @throws InvalidColorHexValueException
      * @throws IncorrectColorHexLengthException
+     * @return bool|string
      */
     public static function getValidColorHexValue(string $color, bool $throwException = true)
     {
@@ -549,8 +514,6 @@ class Regex
 
     /**
      * Returns pattern used to validate / verify if given path is a Windows-based path, e.g. "C:\path\to\file.jpg"
-     *
-     * @return string
      */
     public static function getWindowsBasedPathPattern(): string
     {
@@ -561,7 +524,6 @@ class Regex
      * Returns information if given value is a binary value
      *
      * @param string $value Value to verify
-     * @return bool
      */
     public static function isBinaryValue(string $value): bool
     {
@@ -575,7 +537,6 @@ class Regex
      * Verifies if given name contains a dot and an extension, e.g. "My File 001.jpg".
      *
      * @param string $fileName Name of file to check. It may be path of file also.
-     * @return bool
      */
     public static function isFileName(string $fileName): bool
     {
@@ -588,7 +549,6 @@ class Regex
      * Returns information if given character is a letter or digit
      *
      * @param string $char Character to check
-     * @return bool
      */
     public static function isLetterOrDigit(string $char): bool
     {
@@ -601,7 +561,6 @@ class Regex
      * Returns information if given value is quoted (by apostrophes or quotation marks)
      *
      * @param mixed $value The value to check
-     * @return bool
      */
     public static function isQuoted($value): bool
     {
@@ -615,11 +574,10 @@ class Regex
      *
      * @param string $uri           Uri string (e.g. $_SERVER['REQUEST_URI'])
      * @param string $parameterName Uri parameter name
-     * @return bool
      */
     public static function isSetUriParameter(string $uri, string $parameterName): bool
     {
-        return (bool) preg_match('|[?&]'.$parameterName.'=|', $uri); // e.g. ?name=phil&type=4 -> '$type='
+        return (bool) preg_match('|[?&]' . $parameterName . '=|', $uri); // e.g. ?name=phil&type=4 -> '$type='
     }
 
     /**
@@ -627,7 +585,6 @@ class Regex
      *
      * @param string $value     Value to verify
      * @param string $separator (optional) Separator used to split width and height. Default: " x ".
-     * @return bool
      */
     public static function isSizeValue(string $value, string $separator = ' x '): bool
     {
@@ -641,7 +598,6 @@ class Regex
      *
      * @param string $subPath Path to verify, probably sub-path
      * @param string $path    Main / parent path
-     * @return bool
      */
     public static function isSubPathOf(string $subPath, string $path): bool
     {
@@ -667,7 +623,6 @@ class Regex
      * Returns information if given name of bundle is valid
      *
      * @param string $bundleName Full name of bundle to verify, e.g. "MyExtraBundle"
-     * @return bool
      */
     public static function isValidBundleName(string $bundleName): bool
     {
@@ -702,7 +657,6 @@ class Regex
      * Returns information if given html attribute is valid
      *
      * @param string $htmlAttribute The html attribute to verify
-     * @return bool
      */
     public static function isValidHtmlAttribute(string $htmlAttribute): bool
     {
@@ -715,7 +669,6 @@ class Regex
      * Returns information if given value is valid money-related value
      *
      * @param mixed $value Value to verify
-     * @return bool
      */
     public static function isValidMoneyValue($value): bool
     {
@@ -736,7 +689,6 @@ class Regex
      * Returns information if given NIP number is valid
      *
      * @param string $nip A given NIP number
-     * @return bool
      *
      * @see https://pl.wikipedia.org/wiki/NIP#Znaczenie_numeru
      */
@@ -780,7 +732,6 @@ class Regex
      * Returns information if given phone number is valid
      *
      * @param string $phoneNumber The phone number to validate / verify
-     * @return bool
      */
     public static function isValidPhoneNumber(string $phoneNumber): bool
     {
@@ -793,7 +744,6 @@ class Regex
      * Returns information if given tax ID is valid (in Poland it's named "NIP")
      *
      * @param string $taxIdString Tax ID (NIP) string
-     * @return bool
      */
     public static function isValidTaxId(string $taxIdString): bool
     {
@@ -847,7 +797,6 @@ class Regex
      * @param string $url             The url to validate / verify
      * @param bool   $requireProtocol (optional) If is set to true, the protocol is required to be passed in the url.
      *                                Otherwise - not.
-     * @return bool
      */
     public static function isValidUrl(string $url, bool $requireProtocol = false): bool
     {
@@ -860,7 +809,6 @@ class Regex
      * Returns information if given path is a Windows-based path, e.g. "C:\path\to\file.jpg"
      *
      * @param string $path The path to verify
-     * @return bool
      */
     public static function isWindowsBasedPath(string $path): bool
     {
@@ -877,7 +825,6 @@ class Regex
      * @param string       $subject      The string to check
      * @param bool         $mustAllMatch (optional) If is set to true, $subject must match all $patterns. Otherwise -
      *                                   not (default behaviour).
-     * @return bool
      */
     public static function pregMultiMatch($patterns, string $subject, bool $mustAllMatch = false): bool
     {
@@ -917,13 +864,12 @@ class Regex
      *
      * @param string $string    String to check
      * @param string $beginning The beginning of string, one or more characters
-     * @return bool
      */
     public static function startsWith(string $string, string $beginning): bool
     {
         if (!empty($string) && !empty($beginning)) {
             if (1 === strlen($beginning) && !self::isLetterOrDigit($beginning)) {
-                $beginning = '\\'.$beginning;
+                $beginning = '\\' . $beginning;
             }
 
             $pattern = sprintf('|^%s|', $beginning);
@@ -940,7 +886,6 @@ class Regex
      * @param string $string    String that may contain a directory's separator at the start / beginning
      * @param string $separator (optional) The directory's separator, e.g. "/". If is empty (not provided), system's
      *                          separator is used.
-     * @return bool
      */
     public static function startsWithDirectorySeparator(string $string, string $separator = ''): bool
     {

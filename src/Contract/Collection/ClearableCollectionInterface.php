@@ -20,8 +20,6 @@ interface ClearableCollectionInterface
 {
     /**
      * Removes all elements of the collection
-     *
-     * @return void
      */
     public function clear(): void;
 }

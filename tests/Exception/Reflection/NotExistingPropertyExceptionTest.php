@@ -10,11 +10,9 @@ declare(strict_types=1);
 
 namespace Meritoo\Test\Common\Exception\Reflection;
 
-use Generator;
 use Meritoo\Common\Enums\OopVisibility;
 use Meritoo\Common\Exception\Reflection\NotExistingPropertyException;
 use Meritoo\Common\Test\Base\BaseTestCase;
-use stdClass;
 
 /**
  * Class NotExistingPropertyExceptionTest
@@ -27,36 +25,36 @@ use stdClass;
  */
 class NotExistingPropertyExceptionTest extends BaseTestCase
 {
-    public function provideObjectPropertyAndMessage(): ?Generator
+    public function provideObjectPropertyAndMessage(): ?\Generator
     {
         $template = 'Property \'%s\' does not exist in instance of class \'%s\'. Did you use proper name of property?';
 
         yield [
             'An empty string as name of property',
-            new stdClass(),
+            new \stdClass(),
             '',
-            sprintf($template, '', get_class(new stdClass())),
+            sprintf($template, '', get_class(new \stdClass())),
         ];
 
         yield [
             'Null as name of property',
-            new stdClass(),
+            new \stdClass(),
             null,
-            sprintf($template, '', get_class(new stdClass())),
+            sprintf($template, '', get_class(new \stdClass())),
         ];
 
         yield [
             'String with spaces as name of property',
-            new stdClass(),
+            new \stdClass(),
             'This is test',
-            sprintf($template, 'This is test', get_class(new stdClass())),
+            sprintf($template, 'This is test', get_class(new \stdClass())),
         ];
 
         yield [
             'String without spaces as name of property',
-            new stdClass(),
+            new \stdClass(),
             'ThisIsTest',
-            sprintf($template, 'ThisIsTest', get_class(new stdClass())),
+            sprintf($template, 'ThisIsTest', get_class(new \stdClass())),
         ];
     }
 

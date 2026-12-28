@@ -18,7 +18,7 @@ Development-related information
 2. Rebuild project by running command (installs packages, prepares required directories and runs tests):
 
    ```bash
-   docker-compose exec php phing
+   docker-compose exec php bash -c 'XDEBUG_MODE=coverage phing'
    ```
 
 > [What is Docker?](https://www.docker.com/what-docker)
@@ -96,7 +96,7 @@ docker-compose run --rm phpunit --verbose
 or
 
 ```bash
-docker-compose exec php phing -f phing/tests.xml test:phpunit
+docker-compose exec php bash -c 'XDEBUG_MODE=coverage phing -f phing/tests.xml test:phpunit'
 ```
 
 ##### Quick (without code coverage)

@@ -10,7 +10,6 @@ declare(strict_types=1);
 
 namespace Meritoo\Test\Common\ValueObject;
 
-use Generator;
 use Meritoo\Common\Enums\OopVisibility;
 use Meritoo\Common\Test\Base\BaseTestCase;
 use Meritoo\Common\Utilities\Reflection;
@@ -30,7 +29,7 @@ class VersionTest extends BaseTestCase
     /**
      * Provide version as array and expected instance of version
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideAsArray()
     {
@@ -85,7 +84,7 @@ class VersionTest extends BaseTestCase
     /**
      * Provide version as string and expected instance of version
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideAsString()
     {
@@ -123,7 +122,7 @@ class VersionTest extends BaseTestCase
     /**
      * Provide instance of version and expected version converted to string
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideConvertedToString()
     {
@@ -154,7 +153,7 @@ class VersionTest extends BaseTestCase
      *
      * @dataProvider  provideAsArray
      */
-    public function testFromArray(array $version, Version $expected = null)
+    public function testFromArray(array $version, ?Version $expected = null)
     {
         static::assertEquals($expected, Version::fromArray($version));
     }
@@ -165,7 +164,7 @@ class VersionTest extends BaseTestCase
      *
      * @dataProvider provideAsString
      */
-    public function testFromString($version, Version $expected = null)
+    public function testFromString($version, ?Version $expected = null)
     {
         static::assertEquals($expected, Version::fromString($version));
     }

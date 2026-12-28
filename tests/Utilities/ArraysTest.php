@@ -8,7 +8,6 @@
 
 namespace Meritoo\Test\Common\Utilities;
 
-use Generator;
 use Meritoo\Common\Test\Base\BaseTestCase;
 use Meritoo\Common\Utilities\Arrays;
 use Meritoo\Common\Utilities\Locale;
@@ -104,7 +103,7 @@ class ArraysTest extends BaseTestCase
         ];
     }
 
-    public function provideArrayToRemoveMarginalElement(): Generator
+    public function provideArrayToRemoveMarginalElement(): \Generator
     {
         yield [
             'An empty array - remove last element',
@@ -259,7 +258,7 @@ class ArraysTest extends BaseTestCase
         ];
     }
 
-    public function provideArrayToReplaceKeys(): Generator
+    public function provideArrayToReplaceKeys(): \Generator
     {
         yield [
             'An empty array',
@@ -311,7 +310,7 @@ class ArraysTest extends BaseTestCase
         ];
     }
 
-    public function provideArrayToVerifyIfContainsEmptyStringsOnly(): ?Generator
+    public function provideArrayToVerifyIfContainsEmptyStringsOnly(): ?\Generator
     {
         yield [
             [],
@@ -353,7 +352,7 @@ class ArraysTest extends BaseTestCase
         ];
     }
 
-    public function provideArrayValues2csv(): ?Generator
+    public function provideArrayValues2csv(): ?\Generator
     {
         yield [
             'An empty array',
@@ -817,7 +816,7 @@ class ArraysTest extends BaseTestCase
     /**
      * Provides an array with duplicated values to set/replace values with keys
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideArrayWithDuplicatedValuesToSetKeysAsValues()
     {
@@ -872,7 +871,7 @@ class ArraysTest extends BaseTestCase
         ];
     }
 
-    public function provideFirstElement(): ?Generator
+    public function provideFirstElement(): ?\Generator
     {
         yield [
             'An empty array (first level only)',
@@ -946,7 +945,7 @@ class ArraysTest extends BaseTestCase
         ];
     }
 
-    public function provideIsFirstElement(): ?Generator
+    public function provideIsFirstElement(): ?\Generator
     {
         yield [
             'An empty array (first level only)',
@@ -1183,7 +1182,7 @@ class ArraysTest extends BaseTestCase
         ];
     }
 
-    public function provideIsLastElement(): ?Generator
+    public function provideIsLastElement(): ?\Generator
     {
         yield [
             'An empty array (first level only)',
@@ -1420,7 +1419,7 @@ class ArraysTest extends BaseTestCase
         ];
     }
 
-    public function provideLastElement(): ?Generator
+    public function provideLastElement(): ?\Generator
     {
         yield [
             'An empty array (first level only)',
@@ -1516,7 +1515,7 @@ class ArraysTest extends BaseTestCase
         ];
     }
 
-    public function provideLastRow(): ?Generator
+    public function provideLastRow(): ?\Generator
     {
         yield [
             'An empty array',
@@ -1593,7 +1592,7 @@ class ArraysTest extends BaseTestCase
     /**
      * Provides simple array to set/replace values with keys
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideSimpleArrayToSetKeysAsValues()
     {
@@ -1633,10 +1632,8 @@ class ArraysTest extends BaseTestCase
     /**
      * Provides patterns of keys or paths that matched will stop the process and the expected array for the
      * getLastElementsPaths() method
-     *
-     * @return Generator
      */
-    public function provideStopIfMatchedByForGetLastElementsPaths(): ?Generator
+    public function provideStopIfMatchedByForGetLastElementsPaths(): ?\Generator
     {
         // Special exception: do not use, stop recursive on the "diam" key
         yield [
@@ -1845,7 +1842,7 @@ class ArraysTest extends BaseTestCase
         ];
     }
 
-    public function provideValueToIsEmptyArray(): ?Generator
+    public function provideValueToIsEmptyArray(): ?\Generator
     {
         yield [
             'An empty string',
@@ -1892,7 +1889,7 @@ class ArraysTest extends BaseTestCase
         ];
     }
 
-    public function provideValueToIsNotEmptyArray(): ?Generator
+    public function provideValueToIsNotEmptyArray(): ?\Generator
     {
         yield [
             'An empty string',
@@ -1941,10 +1938,8 @@ class ArraysTest extends BaseTestCase
 
     /**
      * Provide values to filter and get non-empty values
-     *
-     * @return Generator
      */
-    public function provideValuesToFilterNonEmpty(): ?Generator
+    public function provideValuesToFilterNonEmpty(): ?\Generator
     {
         $simpleObject = new SimpleToString('1234');
 
@@ -2036,7 +2031,7 @@ class ArraysTest extends BaseTestCase
     /**
      * Provide values to filter and get non-empty values concatenated by given separator
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideValuesToFilterNonEmptyAsString()
     {
@@ -2118,7 +2113,7 @@ class ArraysTest extends BaseTestCase
     /**
      * Provide values to filter and get non-empty values concatenated by default separator
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideValuesToFilterNonEmptyAsStringUsingDefaultSeparator()
     {
@@ -2416,9 +2411,6 @@ letsTest[2] = value_2;';
     }
 
     /**
-     * @param array $array
-     * @param bool  $expected
-     *
      * @dataProvider provideArrayToVerifyIfContainsEmptyStringsOnly
      */
     public function testContainsEmptyStringsOnly(array $array, bool $expected): void
@@ -2851,11 +2843,6 @@ letsTest[2] = value_2;';
     }
 
     /**
-     * @param string    $description
-     * @param           $expected
-     * @param array     $array
-     * @param null|bool $firstLevelOnly
-     *
      * @dataProvider provideFirstElement
      */
     public function testGetFirstElement(
@@ -2896,11 +2883,6 @@ letsTest[2] = value_2;';
     }
 
     /**
-     * @param string    $description
-     * @param           $expected
-     * @param array     $array
-     * @param null|bool $firstLevelOnly
-     *
      * @dataProvider provideLastElement
      */
     public function testGetLastElement(
@@ -2996,10 +2978,6 @@ letsTest[2] = value_2;';
     }
 
     /**
-     * @param string     $description
-     * @param null|array $expected
-     * @param array      $array
-     *
      * @dataProvider provideLastRow
      */
     public function testGetLastRow(string $description, ?array $expected, array $array): void
@@ -3145,9 +3123,9 @@ letsTest[2] = value_2;';
 
         // An array with elements that contain separator
         $array = [
-            'lorem'.$separator,
+            'lorem' . $separator,
             'ipsum',
-            $separator.'dolor',
+            $separator . 'dolor',
         ];
 
         self::assertEquals(implode($separator, [
@@ -3211,12 +3189,6 @@ letsTest[2] = value_2;';
     }
 
     /**
-     * @param string $description
-     * @param bool   $expected
-     * @param array  $array
-     * @param        $element
-     * @param bool   $firstLevelOnly
-     *
      * @dataProvider provideIsFirstElement
      */
     public function testIsFirstElement(
@@ -3236,12 +3208,6 @@ letsTest[2] = value_2;';
     }
 
     /**
-     * @param string    $description
-     * @param bool      $expected
-     * @param array     $array
-     * @param           $element
-     * @param null|bool $firstLevelOnly
-     *
      * @dataProvider provideIsLastElement
      */
     public function testIsLastElement(
@@ -3891,9 +3857,6 @@ letsTest[2] = value_2;';
         );
     }
 
-    /**
-     * {@inheritdoc}
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -4001,9 +3964,6 @@ letsTest[2] = value_2;';
         ];
     }
 
-    /**
-     * {@inheritdoc}
-     */
     protected function tearDown(): void
     {
         parent::tearDown();

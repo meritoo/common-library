@@ -16,7 +16,7 @@ use Exception;
  * @author    Meritoo <github@meritoo.pl>
  * @copyright Meritoo <http://www.meritoo.pl>
  */
-class CannotResolveClassNameException extends Exception
+class CannotResolveClassNameException extends \Exception
 {
     /**
      * Creates exception
@@ -24,7 +24,6 @@ class CannotResolveClassNameException extends Exception
      * @param string $source   Source of name of the class or trait
      * @param bool   $forClass (optional) If is set to true, message of this exception for class is prepared. Otherwise
      *                         - for trait.
-     * @return CannotResolveClassNameException
      */
     public static function create(string $source, bool $forClass = true): CannotResolveClassNameException
     {

@@ -10,7 +10,6 @@ namespace Meritoo\Common\Utilities;
 
 use Doctrine\ORM\EntityRepository;
 use Doctrine\ORM\QueryBuilder;
-use ReflectionException;
 
 /**
  * Useful methods for repository
@@ -36,8 +35,8 @@ class Repository
      *
      * @param EntityRepository $repository Repository of the entity
      * @param string           $property   (optional) Name of property used by the ORDER BY clause
-     * @param string           $direction  (optional) Direction used by the ORDER BY clause ("ASC" or "DESC")
-     * @return QueryBuilder
+     * @param string           $direction  (optional) Direction used by the ORDER BY clause ("ASC" or "DESC",
+     *                                     case-insensitive). If empty, "ASC" is used.
      */
     public static function getEntityOrderedQueryBuilder(
         EntityRepository $repository,
@@ -51,6 +50,9 @@ class Repository
             return $queryBuilder;
         }
 
+        // Doctrine ORM may reject an empty direction, so the default one should be used instead
+        $direction = strtoupper($direction ?: self::ORDER_BY_ASCENDING);
+
         return $queryBuilder->orderBy(sprintf('%s.%s', $alias, $property), $direction);
     }
 
@@ -59,8 +61,7 @@ class Repository
      *
      * @param array $items Objects who have "getPosition()" and "setPosition()" methods or arrays
      * @param bool  $max   (optional) If is set to true, maximum value is returned. Otherwise - minimum.
-     * @return int
-     * @throws ReflectionException
+     * @throws \ReflectionException
      */
     public static function getExtremePosition(array $items, bool $max = true): ?int
     {
@@ -120,7 +121,7 @@ class Repository
      * @param bool  $force  (optional) If is set to true, positions are set even there is no extreme position.
      *                      Otherwise - if extreme position is unknown (is null) replenishment is stopped / skipped
      *                      (default behaviour).
-     * @throws ReflectionException
+     * @throws \ReflectionException
      */
     public static function replenishPositions(array &$items, bool $asLast = true, bool $force = false): void
     {
@@ -187,19 +188,15 @@ class Repository
      * - object and has getPosition() and setPosition()
      *
      * @param mixed $item An item to verify (object who has "getPosition()" and "setPosition()" methods or an array)
-     * @return bool
-     * @throws ReflectionException
+     * @throws \ReflectionException
      */
     private static function isSortable($item): bool
     {
         return is_array($item)
-            ||
-            (
+            || (
                 is_object($item)
-                &&
-                Reflection::hasMethod($item, 'getPosition')
-                &&
-                Reflection::hasMethod($item, 'setPosition')
+                && Reflection::hasMethod($item, 'getPosition')
+                && Reflection::hasMethod($item, 'setPosition')
             );
     }
 
@@ -207,13 +204,11 @@ class Repository
      * Returns information if given item is sorted (position has been set)
      *
      * @param mixed $item An item to verify (object who has "getPosition()" and "setPosition()" methods or an array)
-     * @return bool
      */
     private static function isSorted($item): bool
     {
         return
             (is_object($item) && null !== $item->getPosition())
-            ||
-            (is_array($item) && isset($item[static::POSITION_KEY]));
+            || (is_array($item) && isset($item[static::POSITION_KEY]));
     }
 }

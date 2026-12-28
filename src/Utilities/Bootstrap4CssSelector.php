@@ -18,8 +18,6 @@ class Bootstrap4CssSelector
 {
     /**
      * Returns selector of container with field's validation error
-     *
-     * @return string
      */
     public static function getFieldErrorContainerSelector(): string
     {
@@ -31,7 +29,6 @@ class Bootstrap4CssSelector
      *
      * @param string $formName Name of form (value of the "name" attribute)
      * @param string $fieldId  ID of field (value of the "id" attribute)
-     * @return string
      */
     public static function getFieldErrorSelector(string $formName, string $fieldId): string
     {
@@ -50,7 +47,6 @@ class Bootstrap4CssSelector
      * Returns selector of field's group
      *
      * @param string $formName Name of form (value of the "name" attribute)
-     * @return string
      */
     public static function getFieldGroupSelector(string $formName): string
     {
@@ -68,7 +64,6 @@ class Bootstrap4CssSelector
      *
      * @param string $formName      Name of form (value of the "name" attribute)
      * @param int    $fieldSetIndex Index/Position of the field-set
-     * @return string
      */
     public static function getRadioButtonErrorSelector(string $formName, int $fieldSetIndex): string
     {

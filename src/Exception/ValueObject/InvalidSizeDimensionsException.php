@@ -16,14 +16,13 @@ use Exception;
  * @author    Meritoo <github@meritoo.pl>
  * @copyright Meritoo <http://www.meritoo.pl>
  */
-class InvalidSizeDimensionsException extends Exception
+class InvalidSizeDimensionsException extends \Exception
 {
     /**
      * Creates exception
      *
      * @param int $width  The width
      * @param int $height The height
-     * @return InvalidSizeDimensionsException
      */
     public static function create(int $width, int $height): InvalidSizeDimensionsException
     {

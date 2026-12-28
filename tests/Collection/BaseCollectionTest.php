@@ -8,9 +8,6 @@
 
 namespace Meritoo\Test\Common\Collection;
 
-use ArrayIterator;
-use DateTime;
-use Generator;
 use Meritoo\Common\Collection\BaseCollection;
 use Meritoo\Common\Collection\DateTimeCollection;
 use Meritoo\Common\Collection\StringCollection;
@@ -19,7 +16,6 @@ use Meritoo\Common\Enums\OopVisibility;
 use Meritoo\Common\Test\Base\BaseTestCase;
 use Meritoo\Test\Common\Collection\BaseCollection\FirstNamesCollection;
 use Meritoo\Test\Common\Collection\BaseCollection\User;
-use ReflectionClass;
 
 /**
  * Test case of the collection of elements
@@ -36,7 +32,7 @@ class BaseCollectionTest extends BaseTestCase
     private StringCollection $simpleCollection;
     private array $simpleElements;
 
-    public function provideElementGetByIndex(): ?Generator
+    public function provideElementGetByIndex(): ?\Generator
     {
         yield [
             'An empty collection and empty index',
@@ -85,12 +81,12 @@ class BaseCollectionTest extends BaseTestCase
         yield [
             'Collection with existing index (collection of objects)',
             new DateTimeCollection([
-                'x' => new DateTime(),
-                'y' => new DateTime('2001-01-01'),
-                'z' => new DateTime('yesterday'),
+                'x' => new \DateTime(),
+                'y' => new \DateTime('2001-01-01'),
+                'z' => new \DateTime('yesterday'),
             ]),
             'y',
-            new DateTime('2001-01-01'),
+            new \DateTime('2001-01-01'),
         ];
 
         yield [
@@ -104,7 +100,7 @@ class BaseCollectionTest extends BaseTestCase
         ];
     }
 
-    public function provideElementToAdd(): ?Generator
+    public function provideElementToAdd(): ?\Generator
     {
         yield [
             'This is test 1',
@@ -133,7 +129,7 @@ class BaseCollectionTest extends BaseTestCase
         ];
     }
 
-    public function provideElementToAddWithIndex(): Generator
+    public function provideElementToAddWithIndex(): \Generator
     {
         yield [
             'This is test 1',
@@ -203,7 +199,7 @@ class BaseCollectionTest extends BaseTestCase
         ];
     }
 
-    public function provideElementToAddWithInvalidType(): ?Generator
+    public function provideElementToAddWithInvalidType(): ?\Generator
     {
         yield [
             ['test'],
@@ -221,7 +217,7 @@ class BaseCollectionTest extends BaseTestCase
         ];
     }
 
-    public function provideElementsToValidateType(): ?Generator
+    public function provideElementsToValidateType(): ?\Generator
     {
         yield [
             'An empty array',
@@ -260,7 +256,7 @@ class BaseCollectionTest extends BaseTestCase
         ];
     }
 
-    public function provideResultOfLimit(): ?Generator
+    public function provideResultOfLimit(): ?\Generator
     {
         yield 'Negative value of maximum & negative offset' => [
             [],
@@ -318,7 +314,7 @@ class BaseCollectionTest extends BaseTestCase
         ];
     }
 
-    public function provideResultOfLimitWithDefaultOffset(): ?Generator
+    public function provideResultOfLimitWithDefaultOffset(): ?\Generator
     {
         yield 'Negative value of maximum' => [
             [],
@@ -410,6 +406,10 @@ class BaseCollectionTest extends BaseTestCase
 
     /**
      * @dataProvider provideElementToAddWithIndex
+     * @param mixed $element
+     * @param mixed $index
+     * @param mixed $expectedCount
+     * @param mixed $expectedIndex
      */
     public function testAddWithIndex(
         $element,
@@ -427,6 +427,7 @@ class BaseCollectionTest extends BaseTestCase
 
     /**
      * @dataProvider provideElementToAddWithInvalidType
+     * @param mixed $element
      */
     public function testAddWithInvalidType(
         $element,
@@ -441,6 +442,7 @@ class BaseCollectionTest extends BaseTestCase
 
     /**
      * @dataProvider provideElementToAdd
+     * @param mixed $element
      */
     public function testAddWithoutIndex(
         $element,
@@ -508,7 +510,7 @@ class BaseCollectionTest extends BaseTestCase
 
     public function testExistsVisibilityAndArguments(): void
     {
-        $reflectionClass = new ReflectionClass(BaseCollection::class);
+        $reflectionClass = new \ReflectionClass(BaseCollection::class);
         $method = $reflectionClass->getMethod('exists');
 
         static::assertMethodVisibility($method, OopVisibility::Private);
@@ -517,6 +519,8 @@ class BaseCollectionTest extends BaseTestCase
 
     /**
      * @dataProvider provideElementGetByIndex
+     * @param mixed $index
+     * @param mixed $expected
      */
     public function testGetByIndex(string $description, CollectionInterface $collection, $index, $expected): void
     {
@@ -524,10 +528,6 @@ class BaseCollectionTest extends BaseTestCase
     }
 
     /**
-     * @param string $description
-     * @param array  $elements
-     * @param array  $expected
-     *
      * @dataProvider provideElementsToValidateType
      */
     public function testGetElementsWithValidType(string $description, array $elements, array $expected): void
@@ -544,7 +544,7 @@ class BaseCollectionTest extends BaseTestCase
 
     public function testGetIterator(): void
     {
-        static::assertInstanceOf(ArrayIterator::class, $this->simpleCollection->getIterator());
+        static::assertInstanceOf(\ArrayIterator::class, $this->simpleCollection->getIterator());
     }
 
     public function testGetLast(): void
@@ -604,10 +604,6 @@ class BaseCollectionTest extends BaseTestCase
     }
 
     /**
-     * @param array $expected
-     * @param int   $max
-     * @param int   $offset
-     *
      * @dataProvider provideResultOfLimit
      */
     public function testLimit(array $expected, int $max, int $offset): void
@@ -623,9 +619,6 @@ class BaseCollectionTest extends BaseTestCase
     }
 
     /**
-     * @param array $expected
-     * @param int   $max
-     *
      * @dataProvider provideResultOfLimitWithDefaultOffset
      */
     public function testLimitWithDefaultOffset(array $expected, int $max): void
@@ -741,9 +734,6 @@ class BaseCollectionTest extends BaseTestCase
         static::assertSame($this->simpleElements, $this->simpleCollection->toArray());
     }
 
-    /**
-     * {@inheritdoc}
-     */
     protected function setUp(): void
     {
         parent::setUp();

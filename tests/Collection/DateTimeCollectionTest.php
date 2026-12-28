@@ -11,7 +11,6 @@ declare(strict_types=1);
 namespace Meritoo\Test\Common\Collection;
 
 use DateTime;
-use Generator;
 use Meritoo\Common\Collection\DateTimeCollection;
 use Meritoo\Common\Enums\OopVisibility;
 use Meritoo\Common\Test\Base\BaseTestCase;
@@ -27,7 +26,7 @@ use Meritoo\Common\Test\Base\BaseTestCase;
  */
 class DateTimeCollectionTest extends BaseTestCase
 {
-    public function provideDifferentTypesOfElements(): ?Generator
+    public function provideDifferentTypesOfElements(): ?\Generator
     {
         yield [
             'An empty array',
@@ -38,12 +37,12 @@ class DateTimeCollectionTest extends BaseTestCase
         yield [
             'Valid elements only',
             [
-                new DateTime('2001-01-01'),
-                new DateTime('2001-01-02'),
+                new \DateTime('2001-01-01'),
+                new \DateTime('2001-01-02'),
             ],
             [
-                new DateTime('2001-01-01'),
-                new DateTime('2001-01-02'),
+                new \DateTime('2001-01-01'),
+                new \DateTime('2001-01-02'),
             ],
         ];
 
@@ -52,15 +51,15 @@ class DateTimeCollectionTest extends BaseTestCase
             [
                 1,
                 'test',
-                new DateTime('2001-01-01'),
+                new \DateTime('2001-01-01'),
                 '',
                 [],
                 234,
-                new DateTime('2001-01-02'),
+                new \DateTime('2001-01-02'),
             ],
             [
-                2 => new DateTime('2001-01-01'),
-                6 => new DateTime('2001-01-02'),
+                2 => new \DateTime('2001-01-01'),
+                6 => new \DateTime('2001-01-02'),
             ],
         ];
     }

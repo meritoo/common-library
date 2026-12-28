@@ -25,7 +25,6 @@ class Uri
      *
      * @param string $url      Url string
      * @param string $protocol (optional) Protocol string
-     * @return string
      */
     public static function addProtocolToUrl(string $url, string $protocol = self::HTTP_PROTOCOL): string
     {
@@ -62,7 +61,6 @@ class Uri
      * Returns full uri string
      *
      * @param bool $withoutHost (optional) If is set to true, means that host / server name is omitted
-     * @return string
      */
     public static function getFullUri(bool $withoutHost = false): string
     {
@@ -84,13 +82,11 @@ class Uri
             return $requestedUrl;
         }
 
-        return self::getServerNameOrIp(true).$requestedUrl;
+        return self::getServerNameOrIp(true) . $requestedUrl;
     }
 
     /**
      * Returns protocol name
-     *
-     * @return string
      */
     public static function getProtocolName(): string
     {
@@ -113,8 +109,6 @@ class Uri
 
     /**
      * Returns http referer uri
-     *
-     * @return string
      */
     public static function getRefererUri(): string
     {
@@ -127,7 +121,6 @@ class Uri
      * @param string $url      A path / url to some resource, e.g. page, image, css file
      * @param string $user     (optional) User name used to log in
      * @param string $password (optional) User password used to log in
-     * @return string
      */
     public static function getSecuredUrl(string $url, string $user = '', string $password = ''): string
     {
@@ -146,7 +139,7 @@ class Uri
             $url = sprintf('/%s', $url);
         }
 
-        $url = $host.$url;
+        $url = $host . $url;
 
         if (!empty($user) && !empty($password)) {
             $url = sprintf('%s:%s@%s', $user, $password, $url);
@@ -159,7 +152,6 @@ class Uri
      * Returns server name or IP address
      *
      * @param bool $withProtocol (optional) If is set to true, protocol name is included. Otherwise isn't.
-     * @return string
      */
     public static function getServerNameOrIp(bool $withProtocol = false): string
     {
@@ -186,8 +178,6 @@ class Uri
 
     /**
      * Returns user's IP address
-     *
-     * @return string
      */
     public static function getUserAddressIp(): string
     {
@@ -196,8 +186,6 @@ class Uri
 
     /**
      * Returns name of user's operating system
-     *
-     * @return string
      */
     public static function getUserOperatingSystemName(): string
     {
@@ -251,7 +239,6 @@ class Uri
      *
      * @param bool $withVersion (optional) If is set to true, version of the browser is returned too. Otherwise -
      *                          name only.
-     * @return string
      */
     public static function getUserWebBrowserName(bool $withVersion = false): string
     {
@@ -286,7 +273,6 @@ class Uri
      * Returns information if given url is external, from another server / domain
      *
      * @param string $url The url to check
-     * @return bool
      */
     public static function isExternalUrl(string $url): bool
     {
@@ -321,8 +307,6 @@ class Uri
 
     /**
      * Returns information if running server is localhost
-     *
-     * @return bool
      */
     public static function isServerLocalhost(): bool
     {
@@ -341,7 +325,6 @@ class Uri
      * @param string $url      The url to check and replenish
      * @param string $protocol (optional) The protocol which is replenished. If is empty, protocol of current request
      *                         is used.
-     * @return string
      */
     public static function replenishProtocol(string $url, string $protocol = ''): string
     {

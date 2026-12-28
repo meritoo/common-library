@@ -2,6 +2,23 @@
 
 Common and useful classes, methods, exceptions etc.
 
+# 1.4.1
+
+1. The `gedmo/doctrine-extensions` package is not required anymore. If your project uses it, but does not require it
+   directly, run `composer require gedmo/doctrine-extensions`.
+2. The `Meritoo\Common\Utilities\Miscellaneous::getUniqueFileName()` method uses the `intl` extension, instead of
+   `Gedmo\Sluggable\Util\Urlizer`, to clear name of file. Some generated names are different:
+
+   | Original name | Before           | After          |
+   |---------------|------------------|----------------|
+   | `Größe Übung` | `groesse-uebung` | `grosse-ubung` |
+   | `it's me`     | `its-me`         | `it-s-me`      |
+   | `Привет мир`  | (empty)          | `privet-mir`   |
+
+3. The `Meritoo\Common\Utilities\Repository::getEntityOrderedQueryBuilder()` method always passes uppercase direction to
+   Doctrine, and uses `ASC` if the direction is empty. Fixes the `Invalid sort direction` exception thrown by newer
+   versions of Doctrine ORM.
+
 # 1.3.2
 
 1. All the `*Type` classes, that extend `Meritoo\Common\Type\Base\BaseType` class, have been replaced by enumerations

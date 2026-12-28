@@ -8,8 +8,6 @@
 
 namespace Meritoo\Common\Utilities;
 
-use JsonException;
-
 /**
  * Useful Composer-related methods (only static functions)
  *
@@ -30,8 +28,7 @@ class Composer
      *
      * @param string $composerJsonPath Path of composer.json file
      * @param string $nodeName         Name of node who value should be returned
-     * @return null|string
-     * @throws JsonException
+     * @throws \JsonException
      */
     public static function getValue(string $composerJsonPath, string $nodeName): ?string
     {

@@ -10,7 +10,6 @@ declare(strict_types=1);
 
 namespace Meritoo\Common\ValueObject;
 
-use DateTime;
 use Meritoo\Common\Utilities\Date;
 
 /**
@@ -22,28 +21,26 @@ use Meritoo\Common\Utilities\Date;
  */
 class DatePeriod
 {
-    public function __construct(private ?DateTime $startDate = null, private ?DateTime $endDate = null)
-    {
-    }
+    public function __construct(private ?\DateTime $startDate = null, private ?\DateTime $endDate = null) {}
 
-    public function getEndDate(): ?DateTime
+    public function getEndDate(): ?\DateTime
     {
         return $this->endDate;
     }
 
-    public function setEndDate(?DateTime $endDate = null): self
+    public function setEndDate(?\DateTime $endDate = null): self
     {
         $this->endDate = $endDate;
 
         return $this;
     }
 
-    public function getStartDate(): ?DateTime
+    public function getStartDate(): ?\DateTime
     {
         return $this->startDate;
     }
 
-    public function setStartDate(?DateTime $startDate = null): self
+    public function setStartDate(?\DateTime $startDate = null): self
     {
         $this->startDate = $startDate;
 

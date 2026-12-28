@@ -17,6 +17,4 @@ namespace Meritoo\Test\Common\Utilities\Reflection;
  *
  * @internal
  */
-trait E
-{
-}
+trait E {}

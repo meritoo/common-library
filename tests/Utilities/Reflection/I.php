@@ -17,6 +17,4 @@ namespace Meritoo\Test\Common\Utilities\Reflection;
  *
  * @internal
  */
-interface I
-{
-}
+interface I {}

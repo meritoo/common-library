@@ -22,7 +22,6 @@ interface RemovableCollectionInterface
      * Removes given element
      *
      * @param mixed $element The element to remove
-     * @return void
      */
     public function remove($element): void;
 }

@@ -8,13 +8,11 @@
 
 namespace Meritoo\Test\Common\Utilities;
 
-use Generator;
 use Meritoo\Common\Exception\Regex\IncorrectColorHexLengthException;
 use Meritoo\Common\Exception\Regex\InvalidColorHexValueException;
 use Meritoo\Common\Test\Base\BaseTestCase;
 use Meritoo\Common\Utilities\Locale;
 use Meritoo\Common\Utilities\Miscellaneous;
-use stdClass;
 
 /**
  * Test case of the Miscellaneous methods (only static functions)
@@ -121,7 +119,7 @@ class MiscellaneousTest extends BaseTestCase
     /**
      * Provides empty value used to fill missing zeros
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideEmptyValueToFillMissingZeros()
     {
@@ -207,10 +205,22 @@ class MiscellaneousTest extends BaseTestCase
         ];
     }
 
+    public function provideFileNameToSlugify(): iterable
+    {
+        yield 'Spaces and parentheses' => ['My File (1).jpg', 'my-file-1'];
+        yield 'Camel case' => ['CamelCase.jpg', 'camelcase'];
+        yield 'Underscore and dot' => ['a_b.c.jpg', 'a-b-c'];
+        yield 'Repeated and marginal special characters' => ['--100% & more!.jpg', '100-more'];
+        yield 'Apostrophe' => ["it's me.jpg", 'it-s-me'];
+        yield 'Polish characters' => ['Zażółć gęślą jaźń.jpg', 'zazolc-gesla-jazn'];
+        yield 'German characters' => ['Größe Übung.jpg', 'grosse-ubung'];
+        yield 'Cyrillic characters' => ['Привет мир.jpg', 'privet-mir'];
+    }
+
     /**
      * Provides names of files
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideFileNames()
     {
@@ -235,7 +245,7 @@ class MiscellaneousTest extends BaseTestCase
         ];
     }
 
-    public function provideFilePath(): ?Generator
+    public function provideFilePath(): ?\Generator
     {
         yield [
             'Path with file',
@@ -268,7 +278,7 @@ class MiscellaneousTest extends BaseTestCase
         ];
     }
 
-    public function provideGreatestCommonDivisor(): ?Generator
+    public function provideGreatestCommonDivisor(): ?\Generator
     {
         yield [
             0,
@@ -313,7 +323,7 @@ class MiscellaneousTest extends BaseTestCase
         ];
     }
 
-    public function provideLastElementOfString(): ?Generator
+    public function provideLastElementOfString(): ?\Generator
     {
         yield [
             'An empty string',
@@ -352,7 +362,7 @@ class MiscellaneousTest extends BaseTestCase
 
         yield [
             'A class namespace',
-            'This\\Is\\My\\Class\\For\\Testing',
+            'This\Is\My\Class\For\Testing',
             '\\',
             'Testing',
         ];
@@ -361,7 +371,7 @@ class MiscellaneousTest extends BaseTestCase
     /**
      * Provides number used to fill missing zeros
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideNumberToFillMissingZeros()
     {
@@ -425,7 +435,7 @@ class MiscellaneousTest extends BaseTestCase
     /**
      * Provides path used to remove the ending directory's separator
      *
-     * @return Generator
+     * @return \Generator
      */
     public function providePathsToRemoveEndingDirectorySeparator()
     {
@@ -469,7 +479,7 @@ class MiscellaneousTest extends BaseTestCase
     /**
      * Provides path used to remove the starting / beginning directory's separator
      *
-     * @return Generator
+     * @return \Generator
      */
     public function providePathsToRemoveStartingDirectorySeparator()
     {
@@ -486,7 +496,7 @@ class MiscellaneousTest extends BaseTestCase
         ];
 
         yield [
-            '\\lorem\ipsum\dolor',
+            '\lorem\ipsum\dolor',
             '\\',
             'lorem\ipsum\dolor',
         ];
@@ -597,7 +607,7 @@ class MiscellaneousTest extends BaseTestCase
         ];
     }
 
-    public function provideStringElements(): ?Generator
+    public function provideStringElements(): ?\Generator
     {
         yield [
             'An empty string',
@@ -645,7 +655,7 @@ class MiscellaneousTest extends BaseTestCase
 
         yield [
             'A class namespace',
-            'This\\Is\\My\\Class\\For\\Testing',
+            'This\Is\My\Class\For\Testing',
             '\\',
             [
                 'This',
@@ -661,7 +671,7 @@ class MiscellaneousTest extends BaseTestCase
     /**
      * Provides string to convert to camel case
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideStringToCamelCase()
     {
@@ -687,7 +697,7 @@ class MiscellaneousTest extends BaseTestCase
     /**
      * Provides string to convert characters to latin characters and lower cased and human-readable
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideStringToLatinLowerCaseHuman()
     {
@@ -781,10 +791,8 @@ class MiscellaneousTest extends BaseTestCase
 
     /**
      * Provides string to convert characters to latin characters and not lower cased and not human-readable
-     *
-     * @return Generator
      */
-    public function provideStringToLatinNotLowerCaseHuman(): ?Generator
+    public function provideStringToLatinNotLowerCaseHuman(): ?\Generator
     {
         yield [
             'asuo',
@@ -874,7 +882,7 @@ class MiscellaneousTest extends BaseTestCase
         ];
     }
 
-    public function provideStringToRemoveMarginalCharacter(): ?Generator
+    public function provideStringToRemoveMarginalCharacter(): ?\Generator
     {
         yield [
             'An empty string - remove last character',
@@ -994,10 +1002,6 @@ class MiscellaneousTest extends BaseTestCase
     }
 
     /**
-     * @param int $first
-     * @param int $second
-     * @param int $expected
-     *
      * @dataProvider provideGreatestCommonDivisor
      */
     public function testCalculateGreatestCommonDivisor(int $first, int $second, int $expected): void
@@ -1134,7 +1138,7 @@ class MiscellaneousTest extends BaseTestCase
 
     public function testGetDirectoryContent()
     {
-        $directoryPath = __DIR__.'/../';
+        $directoryPath = __DIR__ . '/../';
         $filePath = __FILE__;
 
         self::assertNull(Miscellaneous::getDirectoryContent(''));
@@ -1254,11 +1258,6 @@ class MiscellaneousTest extends BaseTestCase
     }
 
     /**
-     * @param string      $description
-     * @param string      $string
-     * @param string      $separator
-     * @param string|null $expected
-     *
      * @dataProvider provideLastElementOfString
      */
     public function testGetLastElementOfString(
@@ -1302,11 +1301,6 @@ class MiscellaneousTest extends BaseTestCase
     }
 
     /**
-     * @param string $description
-     * @param string $string
-     * @param string $separator
-     * @param array  $expected
-     *
      * @dataProvider provideStringElements
      */
     public function testGetStringElements(
@@ -1331,7 +1325,7 @@ class MiscellaneousTest extends BaseTestCase
         self::assertEquals('integer', Miscellaneous::getType(123));
         self::assertEquals('double', Miscellaneous::getType(1.23));
         self::assertEquals('array', Miscellaneous::getType([]));
-        self::assertEquals('stdClass', Miscellaneous::getType(new stdClass()));
+        self::assertEquals('stdClass', Miscellaneous::getType(new \stdClass()));
         self::assertEquals(__CLASS__, Miscellaneous::getType(new self()));
     }
 
@@ -1351,6 +1345,15 @@ class MiscellaneousTest extends BaseTestCase
 
         self::assertTrue($isCorrect1);
         self::assertTrue($isCorrect2);
+    }
+
+    /**
+     * @dataProvider provideFileNameToSlugify
+     */
+    public function testGetUniqueFileNameUsingSlug(string $originalFileName, string $expectedSlug): void
+    {
+        $pattern = sprintf('|^%s-[a-z0-9.]+-123\.jpg$|', $expectedSlug);
+        self::assertMatchesRegularExpression($pattern, Miscellaneous::getUniqueFileName($originalFileName, 123));
     }
 
     public function testGetUniqueString()
@@ -1464,8 +1467,8 @@ class MiscellaneousTest extends BaseTestCase
 
     public function testRemoveDirectoryUsingComplexDirectory()
     {
-        $directory1Path = sys_get_temp_dir().'/lorem/ipsum';
-        $directory2Path = sys_get_temp_dir().'/lorem/dolor/sit';
+        $directory1Path = sys_get_temp_dir() . '/lorem/ipsum';
+        $directory2Path = sys_get_temp_dir() . '/lorem/dolor/sit';
 
         // Directory does not exist? Let's create it
         // Required to avoid test failure
@@ -1479,12 +1482,12 @@ class MiscellaneousTest extends BaseTestCase
             mkdir($directory2Path, 0777, true);
         }
 
-        self::assertTrue(Miscellaneous::removeDirectory(sys_get_temp_dir().'/lorem'));
+        self::assertTrue(Miscellaneous::removeDirectory(sys_get_temp_dir() . '/lorem'));
     }
 
     public function testRemoveDirectoryUsingNoDirectory()
     {
-        $directoryPath = sys_get_temp_dir().'/ipsum.txt';
+        $directoryPath = sys_get_temp_dir() . '/ipsum.txt';
         touch($directoryPath);
         self::assertTrue(Miscellaneous::removeDirectory($directoryPath));
     }
@@ -1496,7 +1499,7 @@ class MiscellaneousTest extends BaseTestCase
 
     public function testRemoveDirectoryUsingSimpleDirectory()
     {
-        $directoryPath = sys_get_temp_dir().'/lorem/ipsum';
+        $directoryPath = sys_get_temp_dir() . '/lorem/ipsum';
         mkdir($directoryPath, 0777, true);
         self::assertTrue(Miscellaneous::removeDirectory($directoryPath));
     }
@@ -1559,8 +1562,8 @@ class MiscellaneousTest extends BaseTestCase
     {
         $suffix = '...';
 
-        self::assertEquals('Lorem ipsum'.$suffix, Miscellaneous::substringToWord($this->stringCommaSeparated, 20));
-        self::assertEquals('Lorem ipsum dolor sit'.$suffix, Miscellaneous::substringToWord($this->stringCommaSeparated, 25));
+        self::assertEquals('Lorem ipsum' . $suffix, Miscellaneous::substringToWord($this->stringCommaSeparated, 20));
+        self::assertEquals('Lorem ipsum dolor sit' . $suffix, Miscellaneous::substringToWord($this->stringCommaSeparated, 25));
 
         self::assertEquals('Lorem ipsum dolor', Miscellaneous::substringToWord($this->stringCommaSeparated, 20, ''));
         self::assertEquals('Lorem ipsum dolor sit amet, consectetur', Miscellaneous::substringToWord($this->stringCommaSeparated, 40, ''));
@@ -1628,9 +1631,6 @@ class MiscellaneousTest extends BaseTestCase
         self::assertEquals(111, Miscellaneous::value2NonNegativeInteger('-4', 111));
     }
 
-    /**
-     * {@inheritdoc}
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -1640,9 +1640,6 @@ class MiscellaneousTest extends BaseTestCase
         $this->stringWithoutSpaces = 'LoremIpsumDolorSitAmetConsecteturAdipiscingElit';
     }
 
-    /**
-     * {@inheritdoc}
-     */
     protected function tearDown(): void
     {
         parent::tearDown();

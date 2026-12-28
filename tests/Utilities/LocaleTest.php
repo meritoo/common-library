@@ -8,10 +8,8 @@
 
 namespace Meritoo\Test\Common\Utilities;
 
-use Generator;
 use Meritoo\Common\Test\Base\BaseTestCase;
 use Meritoo\Common\Utilities\Locale;
-use ReflectionException;
 
 /**
  * Test case of the useful locale methods
@@ -27,7 +25,7 @@ class LocaleTest extends BaseTestCase
     /**
      * Provides category
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideCategoryLanguageCodeAndExpectedLocale()
     {
@@ -98,7 +96,7 @@ class LocaleTest extends BaseTestCase
     /**
      * Provides language, encoding and country code
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideLanguageEncodingAndCountryCode()
     {
@@ -153,7 +151,7 @@ class LocaleTest extends BaseTestCase
     }
 
     /**
-     * @throws ReflectionException
+     * @throws \ReflectionException
      */
     public function testConstructor()
     {
