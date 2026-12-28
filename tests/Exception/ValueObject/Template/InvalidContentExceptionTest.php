@@ -10,7 +10,6 @@ declare(strict_types=1);
 
 namespace Meritoo\Test\Common\Exception\ValueObject\Template;
 
-use Generator;
 use Meritoo\Common\Enums\OopVisibility;
 use Meritoo\Common\Exception\ValueObject\Template\InvalidContentException;
 use Meritoo\Common\Test\Base\BaseTestCase;
@@ -26,7 +25,7 @@ use Meritoo\Common\Test\Base\BaseTestCase;
  */
 class InvalidContentExceptionTest extends BaseTestCase
 {
-    public function provideContent(): ?Generator
+    public function provideContent(): ?\Generator
     {
         $template = 'Content of template \'%s\' is invalid. Did you use string with 1 placeholder at least?';
 

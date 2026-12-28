@@ -10,7 +10,6 @@ declare(strict_types=1);
 
 namespace Meritoo\Test\Common\Exception\Regex;
 
-use Generator;
 use Meritoo\Common\Enums\OopVisibility;
 use Meritoo\Common\Exception\Regex\InvalidColorHexValueException;
 use Meritoo\Common\Test\Base\BaseTestCase;
@@ -29,7 +28,7 @@ class InvalidColorHexValueExceptionTest extends BaseTestCase
     /**
      * Provides invalid hexadecimal value of color and expected exception's message
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideColor()
     {

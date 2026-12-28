@@ -10,7 +10,6 @@ declare(strict_types=1);
 
 namespace Meritoo\Test\Common\Exception\Bundle;
 
-use Generator;
 use Meritoo\Common\Enums\OopVisibility;
 use Meritoo\Common\Exception\Bundle\IncorrectBundleNameException;
 use Meritoo\Common\Test\Base\BaseTestCase;
@@ -26,10 +25,10 @@ use Meritoo\Common\Test\Base\BaseTestCase;
  */
 class IncorrectBundleNameExceptionTest extends BaseTestCase
 {
-    public function provideBundleNameAndMessage(): Generator
+    public function provideBundleNameAndMessage(): \Generator
     {
         $template = 'Name of bundle \'%s\' is incorrect. It should start with big letter and end with "Bundle". Is'
-            .' there everything ok?';
+            . ' there everything ok?';
 
         yield [
             'An empty string as name of bundle',

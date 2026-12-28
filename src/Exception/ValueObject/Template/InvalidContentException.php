@@ -18,13 +18,12 @@ use Exception;
  * @author    Meritoo <github@meritoo.pl>
  * @copyright Meritoo <http://www.meritoo.pl>
  */
-class InvalidContentException extends Exception
+class InvalidContentException extends \Exception
 {
     /**
      * Creates an exception
      *
      * @param string $content Invalid content of template
-     * @return InvalidContentException
      */
     public static function create(string $content): InvalidContentException
     {

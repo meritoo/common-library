@@ -10,7 +10,6 @@ declare(strict_types=1);
 
 namespace Meritoo\Test\Common\Collection;
 
-use Generator;
 use Meritoo\Common\Collection\Templates;
 use Meritoo\Common\Enums\OopVisibility;
 use Meritoo\Common\Exception\ValueObject\Template\TemplateNotFoundException;
@@ -28,7 +27,7 @@ use Meritoo\Common\ValueObject\Template;
  */
 class TemplatesTest extends BaseTestCase
 {
-    public function provideArrayWithTemplates(): ?Generator
+    public function provideArrayWithTemplates(): ?\Generator
     {
         yield [
             'An empty array',
@@ -61,7 +60,7 @@ class TemplatesTest extends BaseTestCase
         ];
     }
 
-    public function provideTemplatesToFind(): ?Generator
+    public function provideTemplatesToFind(): ?\Generator
     {
         yield [
             '2 templates only',
@@ -86,7 +85,7 @@ class TemplatesTest extends BaseTestCase
         ];
     }
 
-    public function provideTemplatesWithNotExistingIndex(): ?Generator
+    public function provideTemplatesWithNotExistingIndex(): ?\Generator
     {
         $template = 'Template with \'%s\' index was not found. Did you provide all required templates?';
 

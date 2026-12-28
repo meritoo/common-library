@@ -56,7 +56,6 @@ class Size
      * @param array  $array The size represented as array
      * @param string $unit  (optional) Unit used when width or height should be returned with unit. Default: "px".
      *
-     * @return null|Size
      * @throws InvalidSizeDimensionsException
      */
     public static function fromArray(array $array, string $unit = 'px'): ?Size
@@ -84,7 +83,6 @@ class Size
      * @param string $unit      (optional) Unit used when width or height should be returned with unit. Default: "px".
      * @param string $separator (optional) Separator used to split width and height. Default: " x ".
      *
-     * @return null|Size
      * @throws InvalidSizeDimensionsException
      */
     public static function fromString(string $size, string $unit = 'px', string $separator = ' x '): ?Size

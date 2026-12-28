@@ -31,7 +31,6 @@ class QueryBuilderUtility
      * @param QueryBuilder          $queryBuilder The query builder
      * @param array|ArrayCollection $parameters   Parameters to add. Collection of Doctrine\ORM\Query\Parameter
      *                                            instances or an array with key-value pairs.
-     * @return QueryBuilder
      */
     public static function addParameters(QueryBuilder $queryBuilder, $parameters): QueryBuilder
     {
@@ -65,7 +64,6 @@ class QueryBuilderUtility
      * @param array|ArrayCollection $entities      The entities to delete
      * @param bool                  $flushDeleted  (optional) If is set to true, flushes the deleted objects (default
      *                                             behaviour). Otherwise - not.
-     * @return bool
      * @throws ORMException
      * @throws OptimisticLockException
      */
@@ -99,7 +97,6 @@ class QueryBuilderUtility
      *
      * @param QueryBuilder $queryBuilder The query builder to verify
      * @param string       $property     Name of property that maybe is joined
-     * @return null|string
      */
     public static function getJoinedPropertyAlias(QueryBuilder $queryBuilder, string $property): ?string
     {
@@ -135,7 +132,6 @@ class QueryBuilderUtility
      * If null is returned, alias was not found.
      *
      * @param QueryBuilder $queryBuilder The query builder to retrieve root alias
-     * @return null|string
      */
     public static function getRootAlias(QueryBuilder $queryBuilder): ?string
     {
@@ -159,7 +155,7 @@ class QueryBuilderUtility
      * @param array        $criteria     (optional) The criteria used in WHERE clause. It may be simple array with pairs
      *                                   key-value or an array of arrays where second element of sub-array is the
      *                                   comparison operator. Example below.
-     * @param string|null  $alias        (optional) Alias used in the query
+     * @param null|string  $alias        (optional) Alias used in the query
      * @return QueryBuilder
      *
      * Example of the $criteria argument:

@@ -16,13 +16,12 @@ use Exception;
  * @author    Meritoo <github@meritoo.pl>
  * @copyright Meritoo <http://www.meritoo.pl>
  */
-class InvalidHtmlAttributesException extends Exception
+class InvalidHtmlAttributesException extends \Exception
 {
     /**
      * Creates exception
      *
      * @param string $htmlAttributes Invalid html attributes
-     * @return InvalidHtmlAttributesException
      */
     public static function create(string $htmlAttributes): InvalidHtmlAttributesException
     {

@@ -10,7 +10,6 @@ declare(strict_types=1);
 
 namespace Meritoo\Common\Contract\Collection;
 
-use ArrayAccess;
 use IteratorAggregate;
 
 /**
@@ -19,14 +18,10 @@ use IteratorAggregate;
  * @author    Meritoo <github@meritoo.pl>
  * @copyright Meritoo <http://www.meritoo.pl>
  */
-interface CollectionInterface extends ArrayAccess, IteratorAggregate, AddableCollectionInterface,
-    RemovableCollectionInterface, CountableCollectionInterface, ClearableCollectionInterface,
-    GettableCollectionInterface, VerifiableCollectionInterface, ReducibleCollectionInterface
+interface CollectionInterface extends \ArrayAccess, IteratorAggregate, AddableCollectionInterface, RemovableCollectionInterface, CountableCollectionInterface, ClearableCollectionInterface, GettableCollectionInterface, VerifiableCollectionInterface, ReducibleCollectionInterface
 {
     /**
      * Returns representation of object as array
-     *
-     * @return array
      */
     public function toArray(): array;
 }

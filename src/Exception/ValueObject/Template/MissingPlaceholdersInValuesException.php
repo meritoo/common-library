@@ -16,19 +16,18 @@ use Exception;
  * @author    Meritoo <github@meritoo.pl>
  * @copyright Meritoo <http://www.meritoo.pl>
  */
-class MissingPlaceholdersInValuesException extends Exception
+class MissingPlaceholdersInValuesException extends \Exception
 {
     /**
      * Creates an exception
      *
      * @param string $content             Content of template
      * @param array  $missingPlaceholders Missing placeholders in provided values, iow. placeholders without values
-     * @return MissingPlaceholdersInValuesException
      */
     public static function create(string $content, array $missingPlaceholders): MissingPlaceholdersInValuesException
     {
         $template = 'Cannot fill template \'%s\', because of missing values for placeholder(s): %s. Did you provide all'
-            .' required values?';
+            . ' required values?';
         $message = sprintf($template, $content, implode(', ', $missingPlaceholders));
 
         return new self($message);

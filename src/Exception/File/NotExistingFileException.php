@@ -16,13 +16,12 @@ use Exception;
  * @author    Meritoo <github@meritoo.pl>
  * @copyright Meritoo <http://www.meritoo.pl>
  */
-class NotExistingFileException extends Exception
+class NotExistingFileException extends \Exception
 {
     /**
      * Creates exception
      *
      * @param string $notExistingFilePath Path of not existing (or not readable) file
-     * @return NotExistingFileException
      */
     public static function create(string $notExistingFilePath): NotExistingFileException
     {

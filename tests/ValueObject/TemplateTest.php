@@ -10,7 +10,6 @@ declare(strict_types=1);
 
 namespace Meritoo\Test\Common\ValueObject;
 
-use Generator;
 use Meritoo\Common\Enums\OopVisibility;
 use Meritoo\Common\Exception\ValueObject\Template\InvalidContentException;
 use Meritoo\Common\Exception\ValueObject\Template\MissingPlaceholdersInValuesException;
@@ -29,7 +28,7 @@ use Meritoo\Common\ValueObject\Template;
  */
 class TemplateTest extends BaseTestCase
 {
-    public function provideInvalidContent(): ?Generator
+    public function provideInvalidContent(): ?\Generator
     {
         $template = 'Content of template \'%s\' is invalid. Did you use string with 1 placeholder at least?';
 
@@ -54,7 +53,7 @@ class TemplateTest extends BaseTestCase
         ];
     }
 
-    public function provideTemplateToFill(): ?Generator
+    public function provideTemplateToFill(): ?\Generator
     {
         yield [
             'Template with 1 placeholder',
@@ -123,10 +122,10 @@ class TemplateTest extends BaseTestCase
         ];
     }
 
-    public function provideTemplateToFillUsingIncorrectValues(): ?Generator
+    public function provideTemplateToFillUsingIncorrectValues(): ?\Generator
     {
         $template = 'Cannot fill template \'%s\', because of missing values for placeholder(s): %s. Did you provide all'
-            .' required values?';
+            . ' required values?';
 
         yield [
             new Template('%test%'),
@@ -188,7 +187,7 @@ class TemplateTest extends BaseTestCase
         ];
     }
 
-    public function provideValidContent(): ?Generator
+    public function provideValidContent(): ?\Generator
     {
         yield [
             'Template with 1 placeholder',

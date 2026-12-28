@@ -16,18 +16,17 @@ use Exception;
  * @author    Meritoo <github@meritoo.pl>
  * @copyright Meritoo <http://www.meritoo.pl>
  */
-class IncorrectColorHexLengthException extends Exception
+class IncorrectColorHexLengthException extends \Exception
 {
     /**
      * Creates exception
      *
      * @param string $color Incorrect hexadecimal value of color
-     * @return IncorrectColorHexLengthException
      */
     public static function create(string $color): IncorrectColorHexLengthException
     {
         $template = 'Length of hexadecimal value of color \'%s\' is incorrect. It\'s %d, but it should be 3 or 6.'
-            .' Is there everything ok?';
+            . ' Is there everything ok?';
 
         $message = sprintf($template, $color, strlen($color));
 

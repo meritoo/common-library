@@ -22,14 +22,11 @@ interface VerifiableCollectionInterface
      * Returns information if given element exists in collection
      *
      * @param mixed $element The element to verify
-     * @return bool
      */
     public function has($element): bool;
 
     /**
      * Returns information if collection is empty (has not any element)
-     *
-     * @return bool
      */
     public function isEmpty(): bool;
 
@@ -37,7 +34,6 @@ interface VerifiableCollectionInterface
      * Returns information if given element is the first element in collection
      *
      * @param mixed $element The element to verify
-     * @return bool
      */
     public function isFirst($element): bool;
 
@@ -45,7 +41,6 @@ interface VerifiableCollectionInterface
      * Returns information if given element is the last element in collection
      *
      * @param mixed $element The element to verify
-     * @return bool
      */
     public function isLast($element): bool;
 }

@@ -21,10 +21,9 @@ class GeneratorUtility
     /**
      * Returns elements of generator
      *
-     * @param Generator $generator The generator who elements should be returned
-     * @return array
+     * @param \Generator $generator The generator who elements should be returned
      */
-    public static function getGeneratorElements(Generator $generator): array
+    public static function getGeneratorElements(\Generator $generator): array
     {
         $elements = [];
 

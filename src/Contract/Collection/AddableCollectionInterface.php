@@ -23,7 +23,6 @@ interface AddableCollectionInterface
      *
      * @param mixed $element The element to add
      * @param mixed $index   (optional) Index / key of the element
-     * @return void
      */
     public function add($element, $index = null): void;
 
@@ -33,7 +32,6 @@ interface AddableCollectionInterface
      * @param array|CollectionInterface $elements   The elements to add
      * @param bool                      $useIndexes (optional) If is set to true, indexes of given elements will be
      *                                              used in this collection. Otherwise - not.
-     * @return void
      */
     public function addMultiple(array $elements, bool $useIndexes = false): void;
 
@@ -41,7 +39,6 @@ interface AddableCollectionInterface
      * Appends given element (adds given element at the end of collection)
      *
      * @param mixed $element The element to add at the end
-     * @return void
      */
     public function append($element): void;
 
@@ -49,7 +46,6 @@ interface AddableCollectionInterface
      * Prepends given element (adds given element at the beginning of collection)
      *
      * @param mixed $element The element to add at the beginning
-     * @return void
      */
     public function prepend($element): void;
 }

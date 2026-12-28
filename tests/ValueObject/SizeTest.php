@@ -8,7 +8,6 @@
 
 namespace Meritoo\Test\Common\ValueObject;
 
-use Generator;
 use Meritoo\Common\Enums\OopVisibility;
 use Meritoo\Common\Exception\ValueObject\InvalidSizeDimensionsException;
 use Meritoo\Common\Test\Base\BaseTestCase;
@@ -28,7 +27,7 @@ class SizeTest extends BaseTestCase
     /**
      * Provides invalid size (as an array)
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideInvalidSizeAsArray()
     {
@@ -787,7 +786,7 @@ class SizeTest extends BaseTestCase
         ];
     }
 
-    public function provideSizeToSetHeight(): Generator
+    public function provideSizeToSetHeight(): \Generator
     {
         yield [
             'Negative value',
@@ -820,7 +819,7 @@ class SizeTest extends BaseTestCase
         ];
     }
 
-    public function provideSizeToSetWidth(): Generator
+    public function provideSizeToSetWidth(): \Generator
     {
         yield [
             'Negative value',

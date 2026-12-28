@@ -8,9 +8,7 @@
 
 namespace Meritoo\Common\Utilities;
 
-use DateInterval;
 use DateTime;
-use Exception;
 use Meritoo\Common\Enums\Date\DatePart;
 use Meritoo\Common\Enums\Date\DatePeriod as DatePeriodEnum;
 use Meritoo\Common\Exception\Date\InvalidDatePartException;
@@ -72,11 +70,10 @@ class Date
      *
      * @param string $format (optional) Format of returned value. A string acceptable by the DateTime::format()
      *                       method.
-     * @return null|string
      */
     public static function generateRandomTime(string $format = self::TIME_FORMAT): ?string
     {
-        $dateTime = new DateTime();
+        $dateTime = new \DateTime();
 
         /*
          * Format is empty or incorrect?
@@ -116,12 +113,11 @@ class Date
     /**
      * Returns current day of week
      *
-     * @return int
      * @throws InvalidDatePartException
      */
     public static function getCurrentDayOfWeek(): int
     {
-        $now = new DateTime();
+        $now = new \DateTime();
 
         $year = (int) $now->format('Y');
         $month = (int) $now->format('m');
@@ -132,12 +128,10 @@ class Date
 
     /**
      * Returns based on locale name of current weekday
-     *
-     * @return string
      */
     public static function getCurrentDayOfWeekName(): string
     {
-        $now = new DateTime();
+        $now = new \DateTime();
 
         $year = (int) $now->format('Y');
         $month = (int) $now->format('m');
@@ -161,14 +155,14 @@ class Date
      * If the unit of date difference is null, all units are returned in array (units are keys of the array).
      * Otherwise - one, integer value is returned.
      *
-     * @param DateTime|string $dateStart      The start date
-     * @param DateTime|string $dateEnd        The end date
-     * @param string|null     $differenceUnit (optional) Unit of date difference. One of this class
+     * @param \DateTime|string $dateStart      The start date
+     * @param \DateTime|string $dateEnd        The end date
+     * @param null|string     $differenceUnit (optional) Unit of date difference. One of this class
      *                                        DATE_DIFFERENCE_UNIT_* constants. If is set to null all units are
      *                                        returned as array.
      * @return array|int
      */
-    public static function getDateDifference($dateStart, $dateEnd, string $differenceUnit = null)
+    public static function getDateDifference($dateStart, $dateEnd, ?string $differenceUnit = null)
     {
         $validDateStart = self::isValidDate($dateStart, true);
         $validDateEnd = self::isValidDate($dateEnd, true);
@@ -292,7 +286,7 @@ class Date
      * @param string $dateFormat           (optional) Format of date used to verify if given value is actually a date.
      *                                     It should match given value, e.g. "Y-m-d H:i" for "2015-01-01 10:00" value.
      *                                     Default: "Y-m-d".
-     * @return bool|DateTime
+     * @return bool|\DateTime
      */
     public static function getDateTime(
         $value,
@@ -311,7 +305,7 @@ class Date
          * Instance of DateTime class?
          * Nothing to do :)
          */
-        if ($value instanceof DateTime) {
+        if ($value instanceof \DateTime) {
             return $value;
         }
 
@@ -321,13 +315,13 @@ class Date
                  * Pass the value to the constructor. Maybe it's one of the allowed relative formats.
                  * Examples: "now", "last day of next month"
                  */
-                $date = new DateTime($value);
+                $date = new \DateTime($value);
 
                 /*
                  * Instance of the DateTime class was created.
                  * Let's verify if given value is really proper date.
                  */
-                $dateFromFormat = DateTime::createFromFormat($dateFormat, $value);
+                $dateFromFormat = \DateTime::createFromFormat($dateFormat, $value);
 
                 if (false === $dateFromFormat) {
                     /*
@@ -373,7 +367,7 @@ class Date
                 elseif ($dateFromFormat->format($dateFormat) === $value) {
                     return $date;
                 }
-            } catch (Exception $exception) {
+            } catch (\Exception $exception) {
                 if (!$allowCompoundFormats) {
                     return false;
                 }
@@ -383,12 +377,12 @@ class Date
              * Does the value is a string that may be used to format date?
              * Example: "Y-m-d"
              */
-            $dateString = (new DateTime())->format($value);
+            $dateString = (new \DateTime())->format($value);
 
             if ($dateString !== (string) $value) {
-                return new DateTime($dateString);
+                return new \DateTime($dateString);
             }
-        } catch (Exception $exception) {
+        } catch (\Exception $exception) {
         }
 
         return false;
@@ -398,16 +392,15 @@ class Date
      * Returns collection / set of dates for given start date and count of dates.
      * Start from given date, add next, iterated value to given date interval and returns requested count of dates.
      *
-     * @param DateTime $startDate        The start date. Start of the collection / set.
+     * @param \DateTime $startDate        The start date. Start of the collection / set.
      * @param int      $datesCount       Count of dates in resulting collection / set
      * @param string   $intervalTemplate (optional) Template used to build date interval. It should contain "%d" as the
      *                                   placeholder which is replaced with a number that represents each iteration.
      *                                   Default: interval for days.
-     * @return array
-     * @throws Exception
+     * @throws \Exception
      */
     public static function getDatesCollection(
-        DateTime $startDate,
+        \DateTime $startDate,
         int $datesCount,
         string $intervalTemplate = 'P%dD'
     ): array {
@@ -434,7 +427,7 @@ class Date
             if ($matchCount > 0 && (!empty($matches[1]) || !empty($matches[2]))) {
                 for ($index = 1; $index <= $datesCount; ++$index) {
                     $date = clone $startDate;
-                    $dates[$index] = $date->add(new DateInterval(sprintf($intervalTemplate, $index)));
+                    $dates[$index] = $date->add(new \DateInterval(sprintf($intervalTemplate, $index)));
                 }
             }
         }
@@ -447,7 +440,6 @@ class Date
      *
      * @param DatePeriodEnum $period The date period
      *
-     * @return null|DatePeriod
      * @throws \DateInvalidOperationException
      * @throws \DateMalformedStringException
      */
@@ -458,33 +450,33 @@ class Date
 
         switch ($period) {
             case DatePeriodEnum::LastWeek:
-                $thisWeekStart = new DateTime('this week');
+                $thisWeekStart = new \DateTime('this week');
 
                 $dateStart = clone $thisWeekStart;
                 $dateEnd = clone $thisWeekStart;
 
-                $dateStart->sub(new DateInterval('P7D'));
-                $dateEnd->sub(new DateInterval('P1D'));
+                $dateStart->sub(new \DateInterval('P7D'));
+                $dateEnd->sub(new \DateInterval('P1D'));
 
                 break;
             case DatePeriodEnum::ThisWeek:
-                $dateStart = new DateTime('this week');
+                $dateStart = new \DateTime('this week');
 
                 $dateEnd = clone $dateStart;
-                $dateEnd->add(new DateInterval('P6D'));
+                $dateEnd->add(new \DateInterval('P6D'));
 
                 break;
             case DatePeriodEnum::NextWeek:
-                $dateStart = new DateTime('this week');
-                $dateStart->add(new DateInterval('P7D'));
+                $dateStart = new \DateTime('this week');
+                $dateStart->add(new \DateInterval('P7D'));
 
                 $dateEnd = clone $dateStart;
-                $dateEnd->add(new DateInterval('P6D'));
+                $dateEnd->add(new \DateInterval('P6D'));
 
                 break;
             case DatePeriodEnum::LastMonth:
-                $dateStart = new DateTime('first day of last month');
-                $dateEnd = new DateTime('last day of last month');
+                $dateStart = new \DateTime('first day of last month');
+                $dateEnd = new \DateTime('last day of last month');
 
                 break;
             case DatePeriodEnum::ThisMonth:
@@ -495,7 +487,7 @@ class Date
                     $dateStart = $lastMonth->getEndDate();
 
                     if (null !== $dateStart) {
-                        $dateStart->add(new DateInterval('P1D'));
+                        $dateStart->add(new \DateInterval('P1D'));
                     }
                 }
 
@@ -503,21 +495,21 @@ class Date
                     $dateEnd = $nextMonth->getStartDate();
 
                     if (null !== $dateEnd) {
-                        $dateEnd->sub(new DateInterval('P1D'));
+                        $dateEnd->sub(new \DateInterval('P1D'));
                     }
                 }
 
                 break;
             case DatePeriodEnum::NextMonth:
-                $dateStart = new DateTime('first day of next month');
-                $dateEnd = new DateTime('last day of next month');
+                $dateStart = new \DateTime('first day of next month');
+                $dateEnd = new \DateTime('last day of next month');
 
                 break;
             case DatePeriodEnum::LastYear:
             case DatePeriodEnum::ThisYear:
             case DatePeriodEnum::NextYear:
-                $dateStart = new DateTime();
-                $dateEnd = new DateTime();
+                $dateStart = new \DateTime();
+                $dateEnd = new \DateTime();
 
                 $yearPeriod = [
                     DatePeriodEnum::LastYear,
@@ -565,7 +557,6 @@ class Date
      * @param int $month The month value
      * @param int $day   The day value
      *
-     * @return int
      * @throws InvalidDatePartException
      */
     public static function getDayOfWeek(int $year, int $month, int $day): int
@@ -596,7 +587,6 @@ class Date
      * @param int $year  The year value
      * @param int $month The month value
      * @param int $day   The day value
-     * @return string
      */
     public static function getDayOfWeekName(int $year, int $month, int $day): string
     {
@@ -619,7 +609,7 @@ class Date
     /**
      * Returns random date based on given start date
      *
-     * @param DateTime|null $startDate        (optional) Beginning of the random date. If not provided, current date
+     * @param null|\DateTime $startDate        (optional) Beginning of the random date. If not provided, current date
      *                                        will be used (default behaviour).
      * @param int           $start            (optional) Start of random partition. If not provided, 1 will be used
      *                                        (default behaviour).
@@ -628,17 +618,16 @@ class Date
      * @param string        $intervalTemplate (optional) Template used to build date interval. The placeholder is
      *                                        replaced with next, iterated value. If not provided, "P%sD" will be used
      *                                        (default behaviour).
-     * @return DateTime
-     * @throws Exception
+     * @throws \Exception
      */
     public static function getRandomDate(
-        DateTime $startDate = null,
+        ?\DateTime $startDate = null,
         int $start = 1,
         int $end = 100,
         string $intervalTemplate = 'P%sD'
-    ): DateTime {
+    ): \DateTime {
         if (null === $startDate) {
-            $startDate = new DateTime();
+            $startDate = new \DateTime();
         }
 
         /*
@@ -650,7 +639,7 @@ class Date
         }
 
         $randomDate = clone $startDate;
-        $randomInterval = new DateInterval(sprintf($intervalTemplate, random_int($start, $end)));
+        $randomInterval = new \DateInterval(sprintf($intervalTemplate, random_int($start, $end)));
 
         return $randomDate->add($randomInterval);
     }
@@ -662,18 +651,16 @@ class Date
      * @param bool  $allowCompoundFormats (optional) If is set to true, the compound formats used to create an
      *                                    instance of DateTime class are allowed (e.g. "now", "last day of next
      *                                    month", "yyyy"). Otherwise - not and every incorrect value is refused.
-     * @return bool
      */
     public static function isValidDate($value, bool $allowCompoundFormats = false): bool
     {
-        return self::getDateTime($value, $allowCompoundFormats) instanceof DateTime;
+        return self::getDateTime($value, $allowCompoundFormats) instanceof \DateTime;
     }
 
     /**
      * Returns information if given format of date is valid
      *
      * @param string $format The validated format of date
-     * @return bool
      */
     public static function isValidDateFormat(string $format): bool
     {
@@ -681,7 +668,7 @@ class Date
             return false;
         }
 
-        $formatted = (new DateTime())->format($format);
+        $formatted = (new \DateTime())->format($format);
 
         // Formatted date it's the format who is validated?
         // The format is invalid
@@ -690,11 +677,11 @@ class Date
         }
 
         // Validate the format used to create the datetime
-        $fromFormat = DateTime::createFromFormat($format, $formatted);
+        $fromFormat = \DateTime::createFromFormat($format, $formatted);
 
         // It's instance of DateTime?
         // The format is valid
-        return $fromFormat instanceof DateTime;
+        return $fromFormat instanceof \DateTime;
     }
 
     /**

@@ -10,7 +10,6 @@ declare(strict_types=1);
 
 namespace Meritoo\Test\Common\Exception\File;
 
-use Generator;
 use Meritoo\Common\Enums\OopVisibility;
 use Meritoo\Common\Exception\File\EmptyFileException;
 use Meritoo\Common\Test\Base\BaseTestCase;
@@ -29,7 +28,7 @@ class EmptyFileExceptionTest extends BaseTestCase
     /**
      * Provides path of the empty file and expected exception's message
      *
-     * @return Generator
+     * @return \Generator
      */
     public function providePathOfFile()
     {

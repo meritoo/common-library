@@ -10,7 +10,6 @@ declare(strict_types=1);
 
 namespace Meritoo\Test\Common\Exception\ValueObject\Template;
 
-use Generator;
 use Meritoo\Common\Enums\OopVisibility;
 use Meritoo\Common\Exception\ValueObject\Template\TemplateNotFoundException;
 use Meritoo\Common\Test\Base\BaseTestCase;
@@ -26,7 +25,7 @@ use Meritoo\Common\Test\Base\BaseTestCase;
  */
 class TemplateNotFoundExceptionTest extends BaseTestCase
 {
-    public function provideIndexAndException(): ?Generator
+    public function provideIndexAndException(): ?\Generator
     {
         $template = 'Template with \'%s\' index was not found. Did you provide all required templates?';
 

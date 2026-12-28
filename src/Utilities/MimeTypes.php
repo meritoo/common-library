@@ -8,8 +8,6 @@
 
 namespace Meritoo\Common\Utilities;
 
-use finfo;
-
 /**
  * Useful methods for mime types of files
  *
@@ -701,7 +699,6 @@ class MimeTypes
      * @param array $mimesTypes  The mimes types, e.g. ['video/mpeg', 'image/jpeg']
      * @param bool  $asUpperCase (optional) If is set to true, extensions are returned as upper case. Otherwise - lower
      *                           case.
-     * @return array
      */
     public static function getExtensions(array $mimesTypes, bool $asUpperCase = false): array
     {
@@ -742,7 +739,7 @@ class MimeTypes
      * Returns mime type of given file
      *
      * @param string $filePath Path of the file to check
-     * @return string|false
+     * @return false|string
      */
     public static function getMimeType(string $filePath)
     {
@@ -754,14 +751,13 @@ class MimeTypes
             return '';
         }
 
-        return (new finfo())->file($filePath, FILEINFO_MIME_TYPE);
+        return (new \finfo())->file($filePath, FILEINFO_MIME_TYPE);
     }
 
     /**
      * Returns information whether the given file type is an image
      *
      * @param string $mimeType The mime type of file
-     * @return bool
      */
     public static function isImage(string $mimeType): bool
     {
@@ -776,7 +772,6 @@ class MimeTypes
      * Returns information whether file with the given path is an image
      *
      * @param string $path Path of the file to check
-     * @return bool
      */
     public static function isImagePath(string $path): bool
     {

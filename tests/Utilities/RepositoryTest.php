@@ -12,11 +12,9 @@ use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
 use Doctrine\ORM\Query\Expr\OrderBy;
 use Doctrine\ORM\QueryBuilder;
-use Generator;
 use Meritoo\Common\Test\Base\BaseTestCase;
 use Meritoo\Common\Utilities\Repository;
 use Meritoo\Test\Common\Utilities\Repository\Sortable;
-use stdClass;
 
 /**
  * Test case of the useful methods for repository
@@ -32,7 +30,7 @@ class RepositoryTest extends BaseTestCase
     /**
      * Provides arrays with extreme position used to replenish positions of them
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideArraysWithExtremePosition()
     {
@@ -128,7 +126,7 @@ class RepositoryTest extends BaseTestCase
     /**
      * Provides arrays with extreme position used to get extreme position
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideArraysWithExtremePositionToGetExtremePosition()
     {
@@ -214,7 +212,7 @@ class RepositoryTest extends BaseTestCase
     /**
      * Provides arrays without extreme position used to replenish positions of them
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideArraysWithoutExtremePosition()
     {
@@ -314,7 +312,7 @@ class RepositoryTest extends BaseTestCase
     /**
      * Provides arrays without extreme position used to get extreme position
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideArraysWithoutExtremePositionToGetExtremePosition()
     {
@@ -368,7 +366,7 @@ class RepositoryTest extends BaseTestCase
     /**
      * Provides objects with extreme position used to replenish positions of them
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideObjectsWithExtremePosition()
     {
@@ -418,7 +416,7 @@ class RepositoryTest extends BaseTestCase
     /**
      * Provides objects with extreme position used to get extreme position
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideObjectsWithExtremePositionToGetExtremePosition()
     {
@@ -446,7 +444,7 @@ class RepositoryTest extends BaseTestCase
     /**
      * Provides objects without extreme position used to replenish positions of them
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideObjectsWithoutExtremePosition()
     {
@@ -482,7 +480,7 @@ class RepositoryTest extends BaseTestCase
     /**
      * Provides objects without extreme position used to get extreme position
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideObjectsWithoutExtremePositionToGetExtremePosition()
     {
@@ -522,7 +520,7 @@ class RepositoryTest extends BaseTestCase
     /**
      * Provide name of property, direction and expected ORDER BY clause used to get query builder
      *
-     * @return Generator
+     * @return \Generator
      */
     public function providePropertyAndDirectionToGetEntityOrderedQueryBuilder()
     {
@@ -838,15 +836,15 @@ class RepositoryTest extends BaseTestCase
     public function testReplenishPositionsUsingNotSortableObjects()
     {
         $before = [
-            new stdClass(),
-            new stdClass(),
-            new stdClass(),
+            new \stdClass(),
+            new \stdClass(),
+            new \stdClass(),
         ];
 
         $after = [
-            new stdClass(),
-            new stdClass(),
-            new stdClass(),
+            new \stdClass(),
+            new \stdClass(),
+            new \stdClass(),
         ];
 
         // Using defaults

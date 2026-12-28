@@ -10,8 +10,6 @@ declare(strict_types=1);
 
 namespace Meritoo\Test\Common\Test\Base;
 
-use DateTime;
-use Generator;
 use Meritoo\Common\Enums\OopVisibility;
 use Meritoo\Common\Test\Base\BaseTestCase;
 use Meritoo\Common\Utilities\GeneratorUtility;
@@ -32,7 +30,7 @@ class BaseTestCaseTest extends BaseTestCase
     /**
      * Provides name of file and path of directory containing the file
      *
-     * @return Generator
+     * @return \Generator
      */
     public function provideFileNameAndDirectoryPath()
     {
@@ -96,32 +94,32 @@ class BaseTestCaseTest extends BaseTestCase
         $dateFormat = 'Y-m-d H:i';
 
         $expectedElements = [
-            [new DateTime()],
-            [new DateTime('yesterday')],
-            [new DateTime('now')],
-            [new DateTime('tomorrow')],
+            [new \DateTime()],
+            [new \DateTime('yesterday')],
+            [new \DateTime('now')],
+            [new \DateTime('tomorrow')],
         ];
 
         $generator = $this->instance->provideDateTimeInstance();
         $generatedElements = GeneratorUtility::getGeneratorElements($generator);
 
-        /** @var DateTime $instance1 */
+        /** @var \DateTime $instance1 */
         $instance1 = $generatedElements[0][0];
 
-        /** @var DateTime $instance2 */
+        /** @var \DateTime $instance2 */
         $instance2 = $generatedElements[1][0];
 
-        /** @var DateTime $instance3 */
+        /** @var \DateTime $instance3 */
         $instance3 = $generatedElements[2][0];
 
-        /** @var DateTime $instance4 */
+        /** @var \DateTime $instance4 */
         $instance4 = $generatedElements[3][0];
 
         self::assertCount(count($expectedElements), $generatedElements);
-        self::assertEquals($instance1->format($dateFormat), (new DateTime())->format($dateFormat));
-        self::assertEquals($instance2->format($dateFormat), (new DateTime('yesterday'))->format($dateFormat));
-        self::assertEquals($instance3->format($dateFormat), (new DateTime('now'))->format($dateFormat));
-        self::assertEquals($instance4->format($dateFormat), (new DateTime('tomorrow'))->format($dateFormat));
+        self::assertEquals($instance1->format($dateFormat), (new \DateTime())->format($dateFormat));
+        self::assertEquals($instance2->format($dateFormat), (new \DateTime('yesterday'))->format($dateFormat));
+        self::assertEquals($instance3->format($dateFormat), (new \DateTime('now'))->format($dateFormat));
+        self::assertEquals($instance4->format($dateFormat), (new \DateTime('tomorrow'))->format($dateFormat));
     }
 
     public function testProvideDateTimeRelativeFormat()
@@ -188,6 +186,4 @@ class BaseTestCaseTest extends BaseTestCase
  * @internal
  * @coversNothing
  */
-class SimpleTestCase extends BaseTestCase
-{
-}
+class SimpleTestCase extends BaseTestCase {}
