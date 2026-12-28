@@ -10,11 +10,9 @@ declare(strict_types=1);
 
 namespace Meritoo\Test\Common\Exception\Reflection;
 
-use Generator;
 use Meritoo\Common\Enums\OopVisibility;
 use Meritoo\Common\Exception\Reflection\CannotResolveClassNameException;
 use Meritoo\Common\Test\Base\BaseTestCase;
-use stdClass;
 
 /**
  * Test case of an exception used while name of class or trait cannot be resolved
@@ -30,10 +28,8 @@ class CannotResolveClassNameExceptionTest extends BaseTestCase
     /**
      * Provides source of the class's / trait's name, information if message of this exception should be prepared for
      * class and the expected exception's message
-     *
-     * @return Generator
      */
-    public function provideClassName(): Generator
+    public function provideClassName(): \Generator
     {
         yield [
             'Not\Existing\Class',
@@ -48,7 +44,7 @@ class CannotResolveClassNameExceptionTest extends BaseTestCase
         ];
 
         yield [
-            stdClass::class,
+            \stdClass::class,
             true,
             'Name of class from given \'string\' stdClass cannot be resolved. Is there everything ok?',
         ];
@@ -79,7 +75,7 @@ class CannotResolveClassNameExceptionTest extends BaseTestCase
 
     public function testCreateUsingDefaults(): void
     {
-        $exception = CannotResolveClassNameException::create(stdClass::class);
+        $exception = CannotResolveClassNameException::create(\stdClass::class);
         $expectedMessage = 'Name of class from given \'string\' stdClass cannot be resolved. Is there everything ok?';
 
         static::assertSame($expectedMessage, $exception->getMessage());

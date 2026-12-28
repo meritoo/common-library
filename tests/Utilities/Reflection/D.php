@@ -18,6 +18,4 @@ namespace Meritoo\Test\Common\Utilities\Reflection;
  * @internal
  * @coversNothing
  */
-class D
-{
-}
+class D {}

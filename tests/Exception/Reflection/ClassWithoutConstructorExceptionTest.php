@@ -10,7 +10,6 @@ declare(strict_types=1);
 
 namespace Meritoo\Test\Common\Exception\Reflection;
 
-use Generator;
 use Meritoo\Common\Enums\OopVisibility;
 use Meritoo\Common\Exception\Reflection\ClassWithoutConstructorException;
 use Meritoo\Common\Test\Base\BaseTestCase;
@@ -27,7 +26,7 @@ use Meritoo\Common\Utilities\Arrays;
  */
 class ClassWithoutConstructorExceptionTest extends BaseTestCase
 {
-    public function provideClassName(): Generator
+    public function provideClassName(): \Generator
     {
         $template = 'Oops, class \'%s\' hasn\'t constructor. Did you use proper class?';
 

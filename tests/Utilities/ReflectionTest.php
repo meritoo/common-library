@@ -8,8 +8,6 @@
 
 namespace Meritoo\Test\Common\Utilities;
 
-use DateTime;
-use Generator;
 use Meritoo\Common\Collection\BaseCollection;
 use Meritoo\Common\Collection\Templates;
 use Meritoo\Common\Exception\Reflection\CannotResolveClassNameException;
@@ -29,8 +27,6 @@ use Meritoo\Test\Common\Utilities\Reflection\H;
 use Meritoo\Test\Common\Utilities\Reflection\I;
 use Meritoo\Test\Common\Utilities\Reflection\J;
 use Meritoo\Test\Common\Utilities\Reflection\ObjectsCollection;
-use ReflectionProperty;
-use stdClass;
 
 /**
  * Test case of the useful reflection methods
@@ -43,7 +39,7 @@ use stdClass;
  */
 class ReflectionTest extends BaseTestCase
 {
-    public function provideClassNameOfExistingClass(): Generator
+    public function provideClassNameOfExistingClass(): \Generator
     {
         yield [
             self::class,
@@ -57,28 +53,28 @@ class ReflectionTest extends BaseTestCase
         ];
 
         yield [
-            DateTime::class,
-            DateTime::class,
+            \DateTime::class,
+            \DateTime::class,
         ];
 
         yield [
-            DateTime::class,
-            new DateTime(),
+            \DateTime::class,
+            new \DateTime(),
         ];
 
         yield [
-            DateTime::class,
-            new DateTime(),
+            \DateTime::class,
+            new \DateTime(),
             true,
         ];
 
         yield [
-            DateTime::class,
-            new DateTime('yesterday'),
+            \DateTime::class,
+            new \DateTime('yesterday'),
         ];
     }
 
-    public function provideClassNamespaceOfExistingClass(): Generator
+    public function provideClassNamespaceOfExistingClass(): \Generator
     {
         yield [
             'Meritoo\Test\Common\Utilities',
@@ -86,25 +82,25 @@ class ReflectionTest extends BaseTestCase
         ];
 
         yield [
-            DateTime::class,
-            new DateTime(),
+            \DateTime::class,
+            new \DateTime(),
         ];
 
         yield [
-            DateTime::class,
-            new DateTime('yesterday'),
+            \DateTime::class,
+            new \DateTime('yesterday'),
         ];
     }
 
-    public function provideClassToGetConstants(): ?Generator
+    public function provideClassToGetConstants(): ?\Generator
     {
         yield [
-            new stdClass(),
+            new \stdClass(),
             [],
         ];
 
         yield [
-            stdClass::class,
+            \stdClass::class,
             [],
         ];
 
@@ -119,7 +115,7 @@ class ReflectionTest extends BaseTestCase
         ];
     }
 
-    public function provideInvalidClassAndTrait(): ?Generator
+    public function provideInvalidClassAndTrait(): ?\Generator
     {
         yield [
             '',
@@ -142,10 +138,10 @@ class ReflectionTest extends BaseTestCase
         ];
     }
 
-    public function provideObjectAndNotExistingProperties(): ?Generator
+    public function provideObjectAndNotExistingProperties(): ?\Generator
     {
         yield [
-            new stdClass(),
+            new \stdClass(),
             [
                 'test' => 1,
             ],
@@ -166,10 +162,10 @@ class ReflectionTest extends BaseTestCase
         ];
     }
 
-    public function provideObjectAndNotExistingProperty(): ?Generator
+    public function provideObjectAndNotExistingProperty(): ?\Generator
     {
         yield [
-            new stdClass(),
+            new \stdClass(),
             'test',
         ];
 
@@ -184,7 +180,7 @@ class ReflectionTest extends BaseTestCase
         ];
     }
 
-    public function provideObjectAndPropertiesValues(): ?Generator
+    public function provideObjectAndPropertiesValues(): ?\Generator
     {
         yield [
             new A(),
@@ -250,7 +246,7 @@ class ReflectionTest extends BaseTestCase
         ];
     }
 
-    public function provideObjectPropertyAndValue(): ?Generator
+    public function provideObjectPropertyAndValue(): ?\Generator
     {
         yield [
             new A(),
@@ -310,7 +306,7 @@ class ReflectionTest extends BaseTestCase
     /**
      * @dataProvider provideInvalidClassAndTrait
      */
-    public function testGetChildClassesOfInvalidClass(string|int|float $class): void
+    public function testGetChildClassesOfInvalidClass(float|int|string $class): void
     {
         $this->expectException(CannotResolveClassNameException::class);
         self::assertNull(Reflection::getChildClasses($class));
@@ -336,7 +332,7 @@ class ReflectionTest extends BaseTestCase
     /**
      * @dataProvider provideInvalidClassAndTrait
      */
-    public function testGetClassNameOfInvalidClass(string|int|float $class): void
+    public function testGetClassNameOfInvalidClass(float|int|string $class): void
     {
         self::assertNull(Reflection::getClassName($class));
     }
@@ -399,6 +395,7 @@ class ReflectionTest extends BaseTestCase
 
     /**
      * @dataProvider provideClassToGetConstants
+     * @param mixed $class
      */
     public function testGetConstants($class, array $expected): void
     {
@@ -460,17 +457,17 @@ class ReflectionTest extends BaseTestCase
     {
         self::assertCount(
             1,
-            Reflection::getProperties(B::class, ReflectionProperty::IS_PROTECTED)
+            Reflection::getProperties(B::class, \ReflectionProperty::IS_PROTECTED)
         );
 
         self::assertCount(
             0,
-            Reflection::getProperties(B::class, ReflectionProperty::IS_PRIVATE)
+            Reflection::getProperties(B::class, \ReflectionProperty::IS_PRIVATE)
         );
 
         self::assertCount(
             1,
-            Reflection::getProperties(B::class, ReflectionProperty::IS_PRIVATE, true)
+            Reflection::getProperties(B::class, \ReflectionProperty::IS_PRIVATE, true)
         );
     }
 
@@ -481,18 +478,18 @@ class ReflectionTest extends BaseTestCase
 
     public function testGetPropertyUsingClassWithPrivateProperty(): void
     {
-        $property = Reflection::getProperty(A::class, 'count', ReflectionProperty::IS_PRIVATE);
+        $property = Reflection::getProperty(A::class, 'count', \ReflectionProperty::IS_PRIVATE);
 
-        static::assertInstanceOf(ReflectionProperty::class, $property);
+        static::assertInstanceOf(\ReflectionProperty::class, $property);
         static::assertTrue($property->isPrivate());
         static::assertSame('count', $property->getName());
     }
 
     public function testGetPropertyUsingClassWithProtectedProperty(): void
     {
-        $property = Reflection::getProperty(B::class, 'name', ReflectionProperty::IS_PROTECTED);
+        $property = Reflection::getProperty(B::class, 'name', \ReflectionProperty::IS_PROTECTED);
 
-        static::assertInstanceOf(ReflectionProperty::class, $property);
+        static::assertInstanceOf(\ReflectionProperty::class, $property);
         static::assertTrue($property->isProtected());
         static::assertSame('name', $property->getName());
     }
@@ -701,6 +698,7 @@ class ReflectionTest extends BaseTestCase
 
     /**
      * @dataProvider provideObjectAndPropertiesValues
+     * @param mixed $object
      */
     public function testSetPropertiesValues($object, array $propertiesValues): void
     {
@@ -714,6 +712,7 @@ class ReflectionTest extends BaseTestCase
 
     /**
      * @dataProvider provideObjectAndNotExistingProperties
+     * @param mixed $object
      */
     public function testSetPropertiesValuesUsingNotExistingProperties($object, array $propertiesValues): void
     {
@@ -732,6 +731,9 @@ class ReflectionTest extends BaseTestCase
 
     /**
      * @dataProvider provideObjectPropertyAndValue
+     * @param mixed $object
+     * @param mixed $property
+     * @param mixed $value
      */
     public function testSetPropertyValue($object, $property, $value): void
     {
@@ -745,6 +747,8 @@ class ReflectionTest extends BaseTestCase
 
     /**
      * @dataProvider provideObjectAndNotExistingProperty
+     * @param mixed $object
+     * @param mixed $property
      */
     public function testSetPropertyValueUsingNotExistingProperty($object, $property): void
     {
@@ -771,7 +775,7 @@ class ReflectionTest extends BaseTestCase
     /**
      * @dataProvider provideInvalidClassAndTrait
      */
-    public function testUsesTraitOfInvalidClass(string|int|float $class, string|int|float $trait): void
+    public function testUsesTraitOfInvalidClass(float|int|string $class, float|int|string $trait): void
     {
         $this->expectException(CannotResolveClassNameException::class);
         self::assertNull(Reflection::usesTrait($class, $trait));
@@ -780,9 +784,9 @@ class ReflectionTest extends BaseTestCase
     /**
      * @dataProvider provideInvalidClassAndTrait
      */
-    public function testUsesTraitOfInvalidTrait(string|int|float $trait): void
+    public function testUsesTraitOfInvalidTrait(float|int|string $trait): void
     {
         $this->expectException(CannotResolveClassNameException::class);
-        Reflection::usesTrait(DateTime::class, $trait);
+        Reflection::usesTrait(\DateTime::class, $trait);
     }
 }

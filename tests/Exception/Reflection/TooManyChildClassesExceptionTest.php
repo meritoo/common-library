@@ -10,12 +10,10 @@ declare(strict_types=1);
 
 namespace Meritoo\Test\Common\Exception\Reflection;
 
-use Generator;
 use Meritoo\Common\Enums\OopVisibility;
 use Meritoo\Common\Exception\Reflection\TooManyChildClassesException;
 use Meritoo\Common\Test\Base\BaseTestCase;
 use Meritoo\Test\Common\ValueObject\AddressTest;
-use stdClass;
 
 /**
  * Test case of an exception used while given class has more than one child class
@@ -31,35 +29,33 @@ class TooManyChildClassesExceptionTest extends BaseTestCase
     /**
      * Provides name of class that has more than one child class, but it shouldn't, child classes, and expected
      * exception's message
-     *
-     * @return Generator
      */
-    public function provideParentAndChildClasses(): ?Generator
+    public function provideParentAndChildClasses(): ?\Generator
     {
         yield [
             BaseTestCase::class,
             [
-                stdClass::class,
+                \stdClass::class,
                 AddressTest::class,
             ],
-            "The Meritoo\Common\Test\Base\BaseTestCase class requires one child class at most who will extend her,"
-            ." but more than one child class was found:\n"
-            ."- stdClass\n"
-            ."- Meritoo\Test\Common\ValueObject\AddressTest\n"
-            ."\n"
-            ."Why did you create more than one classes that extend Meritoo\Common\Test\Base\BaseTestCase class?",
+            'The Meritoo\\Common\\Test\\Base\\BaseTestCase class requires one child class at most who will extend her,'
+            . " but more than one child class was found:\n"
+            . "- stdClass\n"
+            . "- Meritoo\\Test\\Common\\ValueObject\\AddressTest\n"
+            . "\n"
+            . 'Why did you create more than one classes that extend Meritoo\\Common\\Test\\Base\\BaseTestCase class?',
         ];
 
         yield [
             TooManyChildClassesException::class,
             [
-                stdClass::class,
+                \stdClass::class,
             ],
-            "The Meritoo\Common\Exception\Reflection\TooManyChildClassesException class requires one child class at most who will extend her,"
-            ." but more than one child class was found:\n"
-            ."- stdClass\n"
-            ."\n"
-            ."Why did you create more than one classes that extend Meritoo\Common\Exception\Reflection\TooManyChildClassesException class?",
+            'The Meritoo\\Common\\Exception\\Reflection\\TooManyChildClassesException class requires one child class at most who will extend her,'
+            . " but more than one child class was found:\n"
+            . "- stdClass\n"
+            . "\n"
+            . 'Why did you create more than one classes that extend Meritoo\\Common\\Exception\\Reflection\\TooManyChildClassesException class?',
         ];
     }
 

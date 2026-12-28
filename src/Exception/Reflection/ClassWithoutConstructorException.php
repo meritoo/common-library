@@ -16,13 +16,12 @@ use Exception;
  * @author    Meritoo <github@meritoo.pl>
  * @copyright Meritoo <http://www.meritoo.pl>
  */
-class ClassWithoutConstructorException extends Exception
+class ClassWithoutConstructorException extends \Exception
 {
     /**
      * Creates exception
      *
      * @param string $className Fully-qualified name of class that hasn't constructor
-     * @return ClassWithoutConstructorException
      */
     public static function create(string $className): ClassWithoutConstructorException
     {
