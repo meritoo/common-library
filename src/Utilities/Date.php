@@ -445,108 +445,30 @@ class Date
      */
     public static function getDatesForPeriod(DatePeriodEnum $period): ?DatePeriod
     {
-        $dateStart = null;
-        $dateEnd = null;
+        [$start, $end] = match ($period) {
+            DatePeriodEnum::LastWeek => ['monday last week', 'sunday last week'],
+            DatePeriodEnum::ThisWeek => ['monday this week', 'sunday this week'],
+            DatePeriodEnum::NextWeek => ['monday next week', 'sunday next week'],
+            DatePeriodEnum::LastMonth => ['first day of last month', 'last day of last month'],
+            DatePeriodEnum::ThisMonth => ['first day of this month', 'last day of this month'],
+            DatePeriodEnum::NextMonth => ['first day of next month', 'last day of next month'],
+            DatePeriodEnum::LastYear => ['1 January last year', '31 December last year'],
+            DatePeriodEnum::ThisYear => ['1 January this year', '31 December this year'],
+            DatePeriodEnum::NextYear => ['1 January next year', '31 December next year'],
+            default => [null, null],
+        };
 
-        switch ($period) {
-            case DatePeriodEnum::LastWeek:
-                $thisWeekStart = new \DateTime('this week');
-
-                $dateStart = clone $thisWeekStart;
-                $dateEnd = clone $thisWeekStart;
-
-                $dateStart->sub(new \DateInterval('P7D'));
-                $dateEnd->sub(new \DateInterval('P1D'));
-
-                break;
-            case DatePeriodEnum::ThisWeek:
-                $dateStart = new \DateTime('this week');
-
-                $dateEnd = clone $dateStart;
-                $dateEnd->add(new \DateInterval('P6D'));
-
-                break;
-            case DatePeriodEnum::NextWeek:
-                $dateStart = new \DateTime('this week');
-                $dateStart->add(new \DateInterval('P7D'));
-
-                $dateEnd = clone $dateStart;
-                $dateEnd->add(new \DateInterval('P6D'));
-
-                break;
-            case DatePeriodEnum::LastMonth:
-                $dateStart = new \DateTime('first day of last month');
-                $dateEnd = new \DateTime('last day of last month');
-
-                break;
-            case DatePeriodEnum::ThisMonth:
-                $lastMonth = self::getDatesForPeriod(DatePeriodEnum::LastMonth);
-                $nextMonth = self::getDatesForPeriod(DatePeriodEnum::NextMonth);
-
-                if (null !== $lastMonth) {
-                    $dateStart = $lastMonth->getEndDate();
-
-                    if (null !== $dateStart) {
-                        $dateStart->add(new \DateInterval('P1D'));
-                    }
-                }
-
-                if (null !== $nextMonth) {
-                    $dateEnd = $nextMonth->getStartDate();
-
-                    if (null !== $dateEnd) {
-                        $dateEnd->sub(new \DateInterval('P1D'));
-                    }
-                }
-
-                break;
-            case DatePeriodEnum::NextMonth:
-                $dateStart = new \DateTime('first day of next month');
-                $dateEnd = new \DateTime('last day of next month');
-
-                break;
-            case DatePeriodEnum::LastYear:
-            case DatePeriodEnum::ThisYear:
-            case DatePeriodEnum::NextYear:
-                $dateStart = new \DateTime();
-                $dateEnd = new \DateTime();
-
-                $yearPeriod = [
-                    DatePeriodEnum::LastYear,
-                    DatePeriodEnum::NextYear,
-                ];
-
-                if (in_array($period, $yearPeriod, true)) {
-                    $yearDifference = 1;
-
-                    if (DatePeriodEnum::LastYear === $period) {
-                        $yearDifference *= -1;
-                    }
-
-                    $modifyString = sprintf('%s year', $yearDifference);
-                    $dateStart->modify($modifyString);
-                    $dateEnd->modify($modifyString);
-                }
-
-                $year = (int) $dateStart->format('Y');
-                $dateStart->setDate($year, 1, 1);
-                $dateEnd->setDate($year, 12, 31);
-
-                break;
-        }
-
-        /*
-         * Start or end date is unknown?
-         * Nothing to do
-         */
-        if (null === $dateStart || null === $dateEnd) {
+        if (null === $start || null === $end) {
             return null;
         }
 
-        $dateStart->setTime(0, 0);
-        $dateEnd->setTime(23, 59, 59);
+        $dateStart = new \DateTime();
+        $dateEnd = clone $dateStart;
 
-        return new DatePeriod($dateStart, $dateEnd);
+        return new DatePeriod(
+            $dateStart->modify($start)->setTime(0, 0),
+            $dateEnd->modify($end)->setTime(23, 59, 59)
+        );
     }
 
     /**
