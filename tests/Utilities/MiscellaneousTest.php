@@ -1288,16 +1288,26 @@ class MiscellaneousTest extends BaseTestCase
         self::assertNotEmpty(Miscellaneous::getProjectRootPath());
     }
 
-    public function testGetSafelyGlobalVariable()
+    /**
+     * @backupGlobals enabled
+     */
+    public function testGetSafelyGlobalVariable(): void
     {
-        self::assertEquals('', Miscellaneous::getSafelyGlobalVariable(INPUT_GET, 'lorem'));
-        self::assertEquals('', Miscellaneous::getSafelyGlobalVariable(INPUT_POST, 'lorem'));
-        self::assertEquals('', Miscellaneous::getSafelyGlobalVariable(INPUT_COOKIE, 'lorem'));
-        self::assertEquals('', Miscellaneous::getSafelyGlobalVariable(INPUT_SERVER, 'lorem'));
-        self::assertEquals('', Miscellaneous::getSafelyGlobalVariable(INPUT_ENV, 'lorem'));
+        foreach ([INPUT_GET, INPUT_POST, INPUT_COOKIE, INPUT_SERVER, INPUT_ENV] as $source) {
+            self::assertNull(Miscellaneous::getSafelyGlobalVariable($source, 'lorem'));
+        }
 
         $_GET['lorem'] = 123;
-        self::assertEquals(123, Miscellaneous::getSafelyGlobalVariable(INPUT_GET, 'lorem'));
+        $_POST['lorem'] = 0;
+        $_COOKIE['lorem'] = '';
+        $_SERVER['lorem'] = 'server';
+        $_ENV['lorem'] = 'environment';
+
+        self::assertSame(123, Miscellaneous::getSafelyGlobalVariable(INPUT_GET, 'lorem'));
+        self::assertSame(0, Miscellaneous::getSafelyGlobalVariable(INPUT_POST, 'lorem'));
+        self::assertSame('', Miscellaneous::getSafelyGlobalVariable(INPUT_COOKIE, 'lorem'));
+        self::assertSame('server', Miscellaneous::getSafelyGlobalVariable(INPUT_SERVER, 'lorem'));
+        self::assertSame('environment', Miscellaneous::getSafelyGlobalVariable(INPUT_ENV, 'lorem'));
     }
 
     /**

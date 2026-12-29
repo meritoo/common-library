@@ -567,38 +567,20 @@ class Miscellaneous
     {
         $value = filter_input($globalSourceType, $variableName);
 
-        if (null === $value) {
-            $globalSource = null;
-
-            switch ($globalSourceType) {
-                case INPUT_GET:
-                    $globalSource = $_GET;
-
-                    break;
-                case INPUT_POST:
-                    $globalSource = $_POST;
-
-                    break;
-                case INPUT_COOKIE:
-                    $globalSource = $_COOKIE;
-
-                    break;
-                case INPUT_SERVER:
-                    $globalSource = $_SERVER;
-
-                    break;
-                case INPUT_ENV:
-                    $globalSource = $_ENV;
-
-                    break;
-            }
-
-            if (null !== $globalSource && isset($globalSource[$variableName])) {
-                $value = $globalSource[$variableName];
-            }
+        if (null !== $value) {
+            return $value;
         }
 
-        return $value;
+        $globalSource = match ($globalSourceType) {
+            INPUT_GET => $_GET,
+            INPUT_POST => $_POST,
+            INPUT_COOKIE => $_COOKIE,
+            INPUT_SERVER => $_SERVER,
+            INPUT_ENV => $_ENV,
+            default => null,
+        };
+
+        return $globalSource[$variableName] ?? null;
     }
 
     /**

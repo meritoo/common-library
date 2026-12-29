@@ -179,20 +179,11 @@ trait BaseTestCaseTrait
      */
     protected static function assertMethodVisibility(\ReflectionMethod $method, OopVisibility $visibilityType): void
     {
-        switch ($visibilityType) {
-            case OopVisibility::Public:
-                static::assertTrue($method->isPublic());
-
-                break;
-            case OopVisibility::Protected:
-                static::assertTrue($method->isProtected());
-
-                break;
-            case OopVisibility::Private:
-                static::assertTrue($method->isPrivate());
-
-                break;
-        }
+        static::assertTrue(match ($visibilityType) {
+            OopVisibility::Public => $method->isPublic(),
+            OopVisibility::Protected => $method->isProtected(),
+            OopVisibility::Private => $method->isPrivate(),
+        });
     }
 
     /**
